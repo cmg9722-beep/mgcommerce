@@ -1,0 +1,10 @@
+동글분식 녹음 효과음 라이선스 장부 (2026-11-28)
+게임에는 아래 원본을 모노 44.1kHz OGG(vorbis q3)로 변환·음량 조정한 파일만 들어 있다. 원본 파일은 재배포하지 않는다.
+변환 스크립트: tools/sfx_convert.py
+
+sfx_order.ogg   ← Kenney "Jingles" jingles_PIZZA10.ogg   — CC0 1.0 (www.kenney.nl)
+sfx_win.ogg     ← Kenney "Jingles" jingles_PIZZA02.ogg   — CC0 1.0 (www.kenney.nl)
+sfx_fail.ogg    ← Kenney "Jingles" jingles_PIZZA01.ogg   — CC0 1.0 (www.kenney.nl)
+sfx_coin.ogg    ← Fantasy GUI Sounds "Coins 1"           — Unity Asset Store 표준 EULA(구매 라이선스, 게임에 포함해 배포 가능·원본 단독 재배포 금지)
+sfx_sparkle.ogg ← Fantasy GUI Sounds "Magical Element 7" — Unity Asset Store 표준 EULA(동일), 1초에서 자르고 0.3초 페이드
+sfx_click.ogg   ← Fantasy GUI Sounds "Dull Wood 3"       — Unity Asset Store 표준 EULA(동일)

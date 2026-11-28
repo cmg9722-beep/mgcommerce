@@ -1,0 +1,298 @@
+:root{--paper:#f4ecdc;--ink:#3b2f22;--red:#c8553d;--teal:#2f6f6a;--gold:#e8b04a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Gowun Dodum","Noto Sans KR",sans-serif;overflow:hidden;touch-action:none}
+#app{position:relative;height:100%;width:100%;margin:0 auto;display:flex;flex-direction:column}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column}
+.hide{display:none!important}
+#hud{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;height:auto}
+.ico{width:44px;height:44px;border:0;border-radius:12px;background:#fff8;font-size:22px;color:var(--ink);position:relative}
+#dots{flex:1;display:flex;gap:6px;justify-content:center}
+#dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--red);display:block;transition:.2s}
+#dots i.on{background:var(--red);transform:scale(1.15)}
+#score{min-width:56px;text-align:right;font-weight:700;font-size:18px}
+#hintBadge{position:absolute;right:-4px;top:-4px;background:var(--teal);color:#fff;font-size:11px;border-radius:9px;padding:1px 5px}
+#hintBadge.ad::after{content:"▶"}
+#boards{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 8px 8px}
+.board{position:relative;width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px #0002;background:#ddd}
+.board canvas{position:absolute;inset:0;width:100%;height:100%}
+.board canvas.fx{pointer-events:none}
+#sinmyeong{position:absolute;inset:0;pointer-events:none;border:6px solid transparent;border-image:linear-gradient(90deg,#2a6fd6,#e23b3b,#f2c230,#f7f7f7,#222) 1;animation:spin 1s linear infinite}
+#sinmyeong span{position:absolute;top:64px;left:50%;transform:translateX(-50%);background:#e23b3b;color:#fff;padding:4px 14px;border-radius:14px;font-weight:700}
+@keyframes spin{50%{filter:hue-rotate(90deg)}}
+#combo{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);font-size:40px;font-weight:800;color:var(--gold);text-shadow:0 2px 0 #7a4a10;pointer-events:none;animation:pop .6s ease-out forwards}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}30%{transform:translate(-50%,-50%) scale(1.2);opacity:1}100%{transform:translate(-50%,-80%) scale(1);opacity:0}}
+#lock{position:absolute;inset:0;background:#0003}
+#result{background:#0006;align-items:center;justify-content:center}
+#result .card{background:var(--paper);border-radius:18px;padding:24px;width:86%;text-align:center}
+#stars{font-size:44px;color:var(--gold);letter-spacing:6px}
+#resScore{font-size:28px;font-weight:800;margin:8px 0}
+.big{width:100%;height:56px;border:0;border-radius:14px;background:var(--red);color:#fff;font-size:26px;margin-top:12px}
+/* ---- 화면들 ---- */
+#title{align-items:center;justify-content:center;gap:10px;padding:24px;background:radial-gradient(circle at 50% 30%,#fff8e8,#efe0c4)}
+.logo{text-align:center;margin-bottom:18px}.logo img{width:150px;height:auto}
+.logo h1{margin:4px 0;font-size:34px;color:var(--red);line-height:1.1}.logo small{font-size:15px;color:#8a6a45;letter-spacing:1px}
+.row{display:flex;gap:10px;width:100%}
+.mid{flex:1;width:100%;height:50px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-size:17px;margin-top:6px}
+.mid.alt{background:#5a7fb0}.mid.ghost{background:#fff9;color:var(--ink)}
+#title .big,#title>.mid{width:100%;flex:none}
+.bar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;font-weight:700;font-size:18px}
+.bar em{margin-left:auto;font-style:normal;font-size:14px;color:#8a6a45}
+#mapList,#albumList{flex:1;overflow-y:auto;padding:0 14px 24px;touch-action:pan-y}
+#mapList h3{margin:16px 0 8px}
+.node{position:relative;width:calc(16.66% - 8px);aspect-ratio:1;margin:0 4px 8px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0002;font-size:16px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink)}
+.node span{font-size:9px;color:var(--gold)}.node.lock{opacity:.35}.node.boss{background:#e9f6ef}.node.transform{background:#fbeede}
+.node .moon{position:absolute;right:-4px;top:-4px;background:#2b3a67;color:#ffe9a8;border-radius:50%;width:22px;height:22px;font-style:normal;font-size:13px;line-height:22px}
+.node .moon.on{background:#f2c230;color:#2b3a67}
+#albumList{display:block}
+.acard{border-radius:10px;padding:12px 10px;min-height:96px;background:#fff;box-shadow:0 2px 6px #0002;border:6px solid #fff;outline:2px dashed #d9c39b;outline-offset:-10px}
+.acard.post{background:#fdf6e6}.acard.empty{background:#ece3d2;color:#b9a888;display:flex;align-items:center;justify-content:center;font-size:28px}
+.acard b{display:block;font-size:15px}.acard p{margin:6px 0 0;font-size:12px;color:#6a5a45}
+.set{padding:8px 18px;display:flex;flex-direction:column;gap:14px}
+.set label{display:flex;justify-content:space-between;align-items:center;font-size:17px;background:#fff9;padding:12px;border-radius:10px}
+.set input[type=checkbox]{width:24px;height:24px}.lic{color:#8a6a45;font-size:13px}
+#result .row .mid{height:44px}
+.newcard{margin:10px 0;padding:12px;border-radius:10px;background:#fff;border:2px dashed #d9c39b}.newcard small{color:var(--red);font-weight:700}
+.newcard b{display:block;font-size:20px;margin-top:4px}.newcard p{margin:4px 0 0;font-size:13px;color:#6a5a45}
+#story{position:absolute;inset:0;background:#0005;display:flex;align-items:flex-end;padding:20px;z-index:20}
+#story .bubble{position:relative;width:100%;background:#fffaf0;border-radius:16px;padding:16px 16px 20px;min-height:110px}
+#story[data-who=kk] .bubble{border-left:8px solid #8fd3b6}#story[data-who=me] .bubble{border-left:8px solid var(--red)}
+#story b{color:var(--teal)}#story p{font-size:20px;margin:8px 0 0}
+#stSkip{position:absolute;right:10px;top:10px;border:0;background:#0001;border-radius:8px;padding:4px 10px;font-size:16px}
+#toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:#3b2f22e6;color:#fff;padding:10px 16px;border-radius:20px;font-size:15px;z-index:30;white-space:normal;word-break:keep-all;text-align:center;line-height:1.35;width:max-content;max-width:calc(100vw - 32px);pointer-events:none}   /* 11/08 실기: 판 위 탭을 막고 화면 밖으로 넘치던 문제 */
+#dots i.kk{border-color:#3aa57a;border-style:dashed}#dots i.kk.on{background:#3aa57a}
+#dots i.p1.on{background:#c8553d}#dots i.p2.on{background:#3d7fc8}
+/* 밤 모드 */
+#play.night .board canvas:not(.fx){filter:brightness(.6) saturate(.7) contrast(1.08)}
+#play.night .board::after{content:"";position:absolute;inset:0;background:#2a3a8a;mix-blend-mode:multiply;opacity:.4;pointer-events:none}
+#play.night{background:#1e2440;color:#eee}#play.night .ico{background:#fff2;color:#eee}
+/* 변신 판: 그림 한 장 */
+#play.tf #bA{display:none}#play.tf #boards{justify-content:center}
+/* 2인: 가로 화면 좌우 나눔. 세로로 들고 있으면 판 전체를 90° 돌린다 */
+#play.duo #boards{flex-direction:row;gap:6px;padding:6px}
+#play.duo .board{flex:1;width:auto}
+#play.duo #bA{outline:4px solid #c8553d}#play.duo #bB{outline:4px solid #3d7fc8}
+@media (orientation:portrait){
+  #play.duo{width:100vh;height:100vw;transform:rotate(90deg) translateY(-100%);transform-origin:top left;inset:auto;top:0;left:0}
+}
+/* 타이머 */
+#timer{display:flex;align-items:center;gap:8px;margin:0 12px 6px}
+#timerBar{position:relative;flex:1;height:12px;border-radius:6px;background:#0002;overflow:hidden}
+#timerFill{height:100%;width:100%;background:linear-gradient(90deg,#3aa57a,#e8b04a);transition:width .1s linear}
+#play.hurry #timerFill{background:#e0412f;animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+#combo.minus{color:#e0412f;text-shadow:0 2px 0 #7a1a10}
+#timeup{position:absolute;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:15}
+#timeup .card{background:var(--paper);border-radius:18px;padding:22px;width:84%;text-align:center}#timeup b{font-size:24px}
+/* 2인 장난 */
+.item{position:absolute;bottom:10px;width:56px;height:56px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0004;font-size:28px;z-index:12}
+#itemL{left:10px}#itemR{right:10px}.item.clear{background:#cfe8ff;animation:blink .4s steps(2) infinite}
+.board.iced::after{content:"";position:absolute;inset:0;border:10px solid #bfe4ff;box-shadow:inset 0 0 24px #e8f6ff;pointer-events:none;border-radius:10px}
+
+#stFace{position:absolute;left:24px;bottom:150px;width:84px;height:auto;filter:drop-shadow(0 2px 4px #0003)}
+#creditsBody p{margin:0;background:#fff9;padding:12px;border-radius:10px;font-size:15px;line-height:1.5}
+
+/* ---- 11/07 쾌감 강화 ---- */
+.board.punch{animation:punch .16s ease-out}
+@keyframes punch{0%{transform:scale(1)}40%{transform:scale(1.035)}100%{transform:scale(1)}}
+.fly{position:fixed;z-index:40;pointer-events:none;font-weight:800;font-size:20px;color:#f2c230;text-shadow:0 2px 0 #7a4a10,0 0 6px #fff8;transform:translate(-50%,-50%);transition:transform .5s cubic-bezier(.5,-0.2,.6,1),opacity .5s}
+#score.bump{animation:bump .25s ease-out}
+@keyframes bump{50%{transform:scale(1.3);color:#c8553d}}
+#sinmyeong.fire{box-shadow:inset 0 0 28px 8px rgba(255,120,20,.75),inset 0 0 60px 18px rgba(255,200,60,.35);animation:spin 1s linear infinite,flame .18s steps(2) infinite}
+@keyframes flame{50%{box-shadow:inset 0 0 34px 11px rgba(255,90,10,.8),inset 0 0 70px 22px rgba(255,210,80,.4)}}
+#kkCorner{position:absolute;left:8px;bottom:calc(env(safe-area-inset-bottom) + 6px);width:58px;height:auto;z-index:11;pointer-events:none;filter:drop-shadow(0 2px 3px #0004);transition:transform .2s}
+#kkCorner.caught{animation:caught .5s ease-out}
+@keyframes caught{0%{transform:scale(1)}20%{transform:scale(1.25) rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-8deg)}100%{transform:none}}
+#kkCorner.give{transform:rotate(-14deg) translateY(6px);filter:grayscale(.2) drop-shadow(0 2px 3px #0004)}
+#kkSay{position:absolute;left:62px;bottom:calc(env(safe-area-inset-bottom) + 44px);z-index:11;background:#fffaf0;border-radius:12px;padding:5px 10px;font-size:14px;font-weight:700;color:#3b2f22;box-shadow:0 2px 6px #0003;pointer-events:none;white-space:nowrap}
+#play.duo #kkCorner,#play.duo #kkSay{display:none}
+#stars .st{display:inline-block;opacity:0;transform:scale(2.4);animation:starIn .35s cubic-bezier(.2,1.6,.4,1) forwards}
+#stars .st:not(.on){color:#cdbb9a}
+@keyframes starIn{to{opacity:1;transform:scale(1)}}
+.flip{perspective:800px;margin:10px auto 0;width:100%;max-width:300px;height:230px;cursor:pointer}
+.flip .fin{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.open .fin{transform:rotateY(180deg)}
+.flip .fback,.flip .ffront{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 10px #0003}
+.flip .fback{background:repeating-linear-gradient(45deg,#c8553d 0 10px,#b44a34 10px 20px);color:#fff}
+.flip .fback b{font-size:22px}.flip .fback small{margin-top:6px;opacity:.85}
+.flip .ffront{transform:rotateY(180deg);background:#fff;border:6px solid #fff;outline:2px dashed #d9c39b;outline-offset:-10px;padding:6px}
+.flip .ffront img{width:100%;height:140px;object-fit:cover;border-radius:6px}
+.flip .ffront b{margin-top:6px;font-size:17px}.flip .ffront p{margin:3px 0 0;font-size:12px;color:#6a5a45;text-align:center}
+
+/* ---- 11/07 긴장·팡 ---- */
+#timeNum{min-width:30px;text-align:right;font-size:20px;font-weight:800;color:#3b2f22;font-variant-numeric:tabular-nums}
+#play.hurry #timeNum{color:#e0412f}
+#timeNum.shk{animation:shk .35s ease-out}
+@keyframes shk{20%{transform:translateX(-3px) scale(1.25)}40%{transform:translateX(3px) scale(1.2)}60%{transform:translateX(-2px)}100%{transform:none}}
+#play.hurry::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:30;box-shadow:inset 0 0 0 0 rgba(224,40,30,0);animation:beat .75s ease-out infinite}
+#play.panic::after{animation-duration:.42s}
+@keyframes beat{0%{box-shadow:inset 0 0 30px 10px rgba(224,40,30,.55)}25%{box-shadow:inset 0 0 12px 3px rgba(224,40,30,.15)}40%{box-shadow:inset 0 0 26px 8px rgba(224,40,30,.45)}100%{box-shadow:inset 0 0 0 0 rgba(224,40,30,0)}}
+#timerBar .chip{position:absolute;top:0;height:100%;background:#e0412f;border-radius:3px;animation:chip .7s ease-in forwards;transform:translateX(-100%)}
+@keyframes chip{0%{transform:translateX(-100%) translateY(0)}100%{transform:translateX(-100%) translateY(26px) rotate(25deg);opacity:0}}
+#timer.hit{animation:shk .3s ease-out}
+#play.boom .board{animation:punch .22s ease-out}
+#play.boom::before{content:'';position:fixed;inset:0;z-index:29;pointer-events:none;background:radial-gradient(circle,rgba(255,190,60,.55),rgba(255,120,20,0) 70%);animation:flashOut .5s ease-out forwards}
+@keyframes flashOut{to{opacity:0}}
+#pang{position:fixed;inset:0;z-index:35;pointer-events:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(255,250,220,.9),rgba(255,220,120,0) 65%);animation:flashOut 1.1s ease-out forwards}
+#pang.snow{background:radial-gradient(circle,rgba(255,255,255,.95),rgba(200,230,255,0) 65%)}
+#pang i{position:absolute;width:10px;height:10px;border-radius:50%;font-style:normal;color:#fff;font-size:16px;line-height:10px;animation:fly 1s cubic-bezier(.1,.8,.3,1) forwards}
+#pang.snow i{background:none!important;width:auto;height:auto;text-shadow:0 0 4px #9cd}
+@keyframes fly{0%{transform:translate(0,0) scale(1.4)}100%{transform:translate(var(--x),var(--y)) scale(.6);opacity:0}}
+#resScore .tb{display:block;font-size:14px;font-weight:700;color:#8a6a3a}
+#resScore .tb.done{color:#3aa57a;font-size:18px}
+#combo.big{font-size:54px}
+#resScore.bump{animation:bump .3s ease-out}
+
+/* ---- 11/07 상점 ---- */
+.mid.shop{background:linear-gradient(135deg,#e0412f,#f2a03a);font-weight:800;font-size:19px;height:58px}
+.mid.gold{background:linear-gradient(135deg,#3aa57a,#2f7fa8);font-weight:800;font-size:19px;height:58px}
+#shop{padding:0 0 16px;overflow-y:auto}
+#shopList{padding:8px 14px;display:flex;flex-direction:column;gap:10px}
+.sitem{display:flex;align-items:center;gap:10px;background:#fffaf0;border-radius:14px;padding:10px;box-shadow:0 2px 6px #0002}
+.sitem img{width:64px;height:64px;object-fit:contain;flex:none;border-radius:10px;background:#f3e6cc}
+.sitem .sinfo{flex:1;min-width:0}.sitem b{font-size:16px}.sitem p{margin:2px 0 0;font-size:12px;color:#6a5a45}
+.sitem .sbuy{flex:none;min-width:78px;height:42px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:800;font-size:15px}
+.sitem.has .sbuy{background:#cdbb9a;color:#5a4a35}
+.sitem.adfree,.sitem.bundle{border:2px solid #f2c230}
+.skinrow{display:flex;gap:8px;overflow-x:auto;padding:4px 0 6px}
+.skinrow .skin{flex:none;width:76px;border:2px solid transparent;border-radius:12px;background:#fff9;padding:4px;display:flex;flex-direction:column;align-items:center}
+.skinrow .skin img{width:60px;height:60px;object-fit:contain}
+.skinrow .skin small{font-size:11px}
+.skinrow .skin.on{border-color:#e0412f}.skinrow .skin.lock img{filter:grayscale(.8) opacity(.6)}
+.skinprev{position:fixed;inset:0;z-index:90;background:#000a;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.skinprev img{width:60vw;max-width:280px}
+.lnkAdfree{display:block;margin:10px auto 0;border:0;background:none;color:#c8553d;font-weight:800;font-size:15px;text-decoration:underline}
+#btnRestore{display:block;width:calc(100% - 28px);margin:6px 14px}
+
+/* ---- 11/07 차별 재미 ---- */
+#kkCorner.heat1{filter:sepia(.3) saturate(1.6) hue-rotate(-15deg) drop-shadow(0 2px 3px #0004)}
+#kkCorner.heat2{filter:sepia(.5) saturate(2.4) hue-rotate(-25deg) drop-shadow(0 0 6px #ff9a6a)}
+#kkCorner.heat3{filter:sepia(.7) saturate(3.2) hue-rotate(-35deg) drop-shadow(0 0 10px #ff6a3a)}
+#kkCorner.heat2::after,#kkCorner.heat3::after{content:''}
+#kkCorner.stomp{animation:stomp .16s ease-in-out 8}
+@keyframes stomp{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px) rotate(4deg)}}
+#pang.conf{background:none}
+#pang.conf i{width:9px;height:6px;border-radius:2px}
+.runner{position:absolute;left:-70px;width:56px;z-index:12;pointer-events:none;animation:run .9s linear forwards}
+@keyframes run{to{transform:translateX(calc(100vw + 140px))}}
+#bB{position:relative;overflow:hidden}
+
+/* ---- 11/07 아이템 ---- */
+#items{display:flex;gap:8px;justify-content:center;margin:0 12px 6px}
+#items button{display:flex;align-items:center;gap:4px;height:34px;padding:0 12px;border:0;border-radius:17px;background:#fffaf0;box-shadow:0 1px 4px #0003;font-size:18px}
+#items button b{font-size:14px;color:#3b2f22;min-width:10px}
+#items button.zero{opacity:.55}
+#items button.zero b::after{content:'+';color:#c8553d}
+#play.duo #items{display:none}
+
+/* ---- 11/07 도감 ---- */
+.dextabs{display:flex;gap:8px;padding:6px 0 4px}
+.dextabs button{flex:1;height:40px;border:0;border-radius:10px;background:#fff9;font-weight:800;font-size:15px}
+.dextabs button.on{background:var(--red);color:#fff}
+.dexch{margin:12px 2px 6px;font-size:16px}.dexch.gold{color:#b8860b}.dexch.gold::before{content:'★ '}
+.dexgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dcard{background:#fffaf0;border-radius:10px;padding:5px;text-align:center;box-shadow:0 1px 4px #0002}
+.dcard img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#efe3cb}
+.dcard.kk img{aspect-ratio:1;object-fit:contain}
+.dcard b{display:block;font-size:12px;margin-top:3px}
+.dcard.empty img{filter:brightness(0) opacity(.22)}
+.dcard.goldframe{outline:3px solid #e2b93b;outline-offset:-1px}
+
+.fly .coin{display:inline-block;width:14px;height:14px;margin-right:3px;border-radius:50%;background:radial-gradient(circle,#7a5a10 0 22%,#f2c230 24% 100%);box-shadow:0 0 0 2px #b8860b inset;vertical-align:-1px}
+
+/* ---- 11/08 크기별 화면: 메뉴는 가운데 560px, 판 화면은 꽉 채움(그림 크기는 game.js fitBoards 가 계산) ---- */
+#title,#map,#album,#settings,#shop,#credits,#result{max-width:560px;width:100%;margin-left:auto;margin-right:auto}
+#play #boards{min-height:0;overflow:hidden;align-items:center}
+#play #boards.row{flex-direction:row}
+#play .board{flex:none}
+
+/* 11/08 반전 이벤트: 깨비가 그림을 뒤집음 */
+#bA.flipping,#bB.flipping{animation:kkFlip .6s ease-in-out}
+@keyframes kkFlip{0%{transform:scaleX(1)}50%{transform:scaleX(0) rotate(2deg)}100%{transform:scaleX(1)}}
+#combo{word-break:keep-all;overflow-wrap:normal;max-width:92vw;text-align:center}
+
+/* ---- 11/10 출시 후 수정: 아이템·힌트는 아래 막대(엄지 닿는 곳), 깨비는 그림을 가리지 않게 막대 안에만 ---- */
+#botbar{position:relative;flex:none;display:flex;align-items:center;gap:8px;min-height:64px;padding:6px 10px calc(env(safe-area-inset-bottom) + 6px) 70px}
+#botbar #kkCorner{position:absolute;left:8px;bottom:calc(env(safe-area-inset-bottom) + 4px);width:auto;height:60px;max-width:56px;object-fit:contain}
+#botbar #kkSay{position:absolute;left:62px;bottom:calc(env(safe-area-inset-bottom) + 30px);z-index:13}
+#botbar #items{flex:1;margin:0;justify-content:center;gap:6px}
+#botbar #items button{height:44px;padding:0 12px;border-radius:22px;font-size:20px}
+#botbar #btnHint{flex:none;background:#fffaf0;box-shadow:0 1px 4px #0003}
+#play #boards{padding-bottom:4px}
+#play.duo #botbar{justify-content:center;padding-left:10px}
+#botbar .runner.barRun{top:auto;bottom:calc(env(safe-area-inset-bottom) + 4px);width:auto;height:56px;z-index:14}
+/* 11/10 다 찾으면: 위 그림·아래 막대 감추고 완성 그림 하나를 화면 가득, 확 커지며 등장 */
+#play.reveal #bA,#play.reveal #botbar,#play.reveal #items{display:none!important}
+#play.reveal #boards{justify-content:center}
+#play.reveal #bB{animation:revealZoom .7s cubic-bezier(.2,1.4,.4,1);box-shadow:0 6px 30px #0005}
+@keyframes revealZoom{from{transform:scale(.55);opacity:.6}to{transform:scale(1);opacity:1}}
+/* 11/10 가로로 눕힌 낮은 화면(폰 가로·폴더블 가로): 위아래 막대를 얇게 해서 그림 높이를 더 준다 */
+@media (max-height:520px){
+  #hud{padding:calc(env(safe-area-inset-top) + 4px) 10px 4px}
+  #hud .ico{width:38px;height:38px}
+  #botbar{min-height:48px;padding:4px 10px calc(env(safe-area-inset-bottom) + 4px) 58px}
+  #botbar #kkCorner{height:44px}
+  #botbar #kkSay{left:50px;bottom:calc(env(safe-area-inset-bottom) + 24px)}
+  #botbar #items button{height:38px}
+  #botbar #btnHint{width:38px;height:38px}
+}
+/* 11/10 완성 연출: 완성 그림이 화면 전체를 덮음. 세로 화면은 좌→우로 천천히 훑고, 가로 화면은 살짝 다가감 */
+#revealOv{position:absolute;inset:0;z-index:20;pointer-events:none;background:#000 center/cover no-repeat;animation:revIn .5s ease-out both}
+#revealOv.pan{animation:revIn .5s ease-out both,revPan 3.4s ease-in-out .3s both}
+#revealOv.zoom{background-size:contain;background-color:#2a2018;animation:revIn .6s ease-out both}
+@keyframes revIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes revPan{from{background-position:0% 50%}to{background-position:100% 50%}}
+@keyframes revZoom{from{background-size:100% auto}to{background-size:112% auto}}
+/* 11/10 가로로 눕힌 낮은 화면: 결과 창이 화면보다 길어 별·버튼이 잘림 → 카드는 왼쪽, 별·점수·버튼은 오른쪽 */
+@media (max-height:520px){
+  #result{max-width:none}
+  #result .card{width:min(94%,780px);display:grid;grid-template-columns:auto 1fr;grid-template-areas:"c s" "c n" "c x" "c r" "c a";column-gap:22px;row-gap:6px;align-items:center;padding:12px 20px;max-height:calc(100% - 12px);overflow:auto}
+  #result #stars{grid-area:s}#result #resScore{grid-area:n}#result #resCard{grid-area:c;max-width:40vw}
+  #result #btnNext{grid-area:x;margin:0}#result .row{grid-area:r;margin:0}#result .lnkAdfree{grid-area:a;margin:0}
+  #result #resCard img{max-height:52vh;width:auto;max-width:100%}
+  #timeup .card{max-height:calc(100% - 12px);overflow:auto;padding:14px}
+}
+/* 11/10 첫 화면·설정이 짧은 화면에서 잘림(360x640 에서도 설정 버튼이 화면 밖) → 넘치면 위부터 보이고 스크롤, 짧으면 로고를 줄임 */
+#title{overflow-y:auto;justify-content:safe center}
+#settings{justify-content:flex-start;overflow-y:auto}
+#settings .set{flex:none}
+@media (max-height:720px){
+  #title{gap:6px;padding:14px 22px}
+  .logo{margin-bottom:6px}.logo img{width:104px}.logo h1{font-size:28px}
+  #title .big{height:50px;margin-top:4px}
+  #title .mid{height:46px;margin-top:4px}#title .mid.shop,#title .mid.gold{height:50px}
+}
+/* 가로로 눕힌 낮은 화면: 로고는 왼쪽, 버튼은 오른쪽 */
+@media (max-height:520px) and (orientation:landscape){
+  #title{max-width:none;display:grid;grid-template-columns:1fr minmax(280px,1.2fr);column-gap:28px;align-content:center;padding:10px 28px}
+  #title .logo{grid-column:1;grid-row:1 / span 5;margin:0}
+  #title>*:not(.logo){grid-column:2}
+  .logo img{width:120px}
+}
+
+/* 11/10 시간 없는 판 안내(막대 자리, 같은 높이) */
+#noTime{margin:0 12px 6px;height:18px;line-height:18px;text-align:center;font-size:13px;font-weight:700;color:#6b5a44;background:#fff8;border-radius:9px}
+@media (max-height:520px){#noTime{height:14px;line-height:14px;font-size:11px;margin-bottom:3px}}
+.xpromo{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.55)}
+.xpromo b{font-size:15px}.xpromo a{color:#7a4a12;text-decoration:none;font-size:15px;padding:6px 2px}
+
+/* 261117 배너가 떠 있으면 처음·지도·결과 화면의 아래를 배너 높이만큼 비운다 */
+body.ck-bnr-on #title, body.ck-bnr-on #map, body.ck-bnr-on #result { bottom: calc(var(--ck-bnr, 0px) + env(safe-area-inset-bottom, 0px)); }
+/* 261117 보상형 제안 단추를 눈에 띄게 */
+button.ck-adoffer { background: linear-gradient(180deg, #f0b43c, #c27a12) !important; color: #3a1d00 !important; border: 2px solid #8a4f05 !important; font-weight: 800; animation: ckAdPulse 1.8s ease-in-out infinite; }
+@keyframes ckAdPulse { 0%, 100% { box-shadow: 0 0 6px rgba(240,180,60,.35); } 50% { box-shadow: 0 0 18px rgba(240,180,60,.8); } }
+
+.bar .shuffle{margin-left:auto;height:34px;padding:0 12px;border:0;border-radius:17px;background:linear-gradient(135deg,#e0412f,#f2a03a);color:#fff;font-weight:800;font-size:14px}
+
+.dextabs button{white-space:nowrap;font-size:14px;padding:0 6px}
+
+#noTime{white-space:normal!important;height:auto!important;line-height:1.35;overflow:visible!important;text-overflow:clip!important}
+
+/* ---- 11/27 포털 QA 사소 ---- */
+@font-face{font-family:'JuaTitle';src:url('fonts/jua-latin-400-normal.woff2') format('woff2');font-display:swap;unicode-range:U+0000-00FF}
+#title h1{font-family:'JuaTitle',"Gowun Dodum","Noto Sans KR",sans-serif}
+@media (pointer:fine){.touchOnly{display:none!important}}
+#stSkip{min-width:44px;min-height:44px;padding:6px 12px;font-size:20px}
+#combo{top:58px;transform:translate(-50%,0);font-size:30px;opacity:.92;text-shadow:0 2px 0 #7a4a10,0 0 8px #fff8}
+#combo.big{font-size:36px}
+@keyframes popTop{0%{transform:translate(-50%,0) scale(.5);opacity:0}25%{transform:translate(-50%,0) scale(1.15);opacity:1}80%{opacity:1}100%{transform:translate(-50%,-14px) scale(1);opacity:0}}
+#combo{animation-name:popTop}

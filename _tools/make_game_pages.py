@@ -77,13 +77,13 @@ small{color:#666}"""
 
 def page(g):
     url = f'{SITE}/games/{g["slug"]}/'
-    play = f'https://play.google.com/store/apps/details?id={g["pkg"]}'
+    play = f'https://play.google.com/store/apps/details?id={g["pkg"]}&amp;referrer=utm_source%3Dmgcommerce_web%26utm_medium%3Dweb_ko%26utm_campaign%3D{g["slug"]}_2611'  # 261128 홍보팀 utm
     e = html.escape
     title = f'{g["full"]} — 무료 모바일 게임 | 구글 플레이'
     desc = f'{g["name"]} — {g["genre"]}. {g["lead"]} 구글 플레이에서 무료로 받으세요.'
     ld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": g["full"], "alternateName": g["name"],
           "operatingSystem": "ANDROID", "applicationCategory": "GameApplication", "genre": g["genre"], "inLanguage": ["ko", "en"],
-          "description": g["lead"], "url": url, "installUrl": play, "downloadUrl": play, "image": f'{SITE}/img/{g["icon"]}',
+          "description": g["lead"], "url": url, "installUrl": play.split("&amp;")[0], "downloadUrl": play.split("&amp;")[0], "image": f'{SITE}/img/{g["icon"]}',
           "screenshot": [f'{SITE}/img/shots/{g["slug"]}-{i}.webp' for i in (1, 2, 3)],
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
           "author": {"@type": "Organization", "name": "MG Commerce(앰지커머스)", "url": SITE + '/'},
@@ -104,6 +104,8 @@ def page(g):
 <meta name="description" content="{e(desc)}">
 <meta name="keywords" content="{e(g["kw"])}">
 <link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="en" href="{SITE}/play/{g["slug"]}/">
+<link rel="alternate" hreflang="ko" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(g["full"])}">
@@ -118,7 +120,7 @@ def page(g):
 <div class="top"><a href="/">MG Commerce 게임</a> › {e(g["name"])}</div>
 <div class="hero"><img src="/img/{g["icon"]}" alt="{e(g["name"])} 아이콘" width="96" height="96">
 <div><h1>{e(g["full"])}</h1><div class="genre">{e(g["genre"])} · 무료 · Android</div></div></div>
-<a class="btn" href="{play}">Google Play에서 무료로 받기</a>
+<a class="btn" href="{play}">Google Play에서 무료로 받기</a> <a class="btn" style="background:#1f2937" href="/play/{g["slug"]}/">▶ 설치 없이 웹에서 바로 해 보기</a>
 <p>{e(g["lead"])}</p>
 <div class="shots">{shots}</div>
 <h2>{e(g["name"])}의 특징</h2>

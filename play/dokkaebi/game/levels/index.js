@@ -1,0 +1,2 @@
+// 자동 생성: 그림이 준비된 장면 목록 (없는 장면의 판은 지도에서 숨김)
+const LEVELS_READY = ["s1_alley", "s1_gate", "s1_palace", "s1_pond", "s1_stonewall", "s2_hanbok", "s2_maru", "s2_restyard", "s2_stream", "s2_village", "s3_beach", "s3_harbor", "s3_lighthouse", "s3_village", "s4_haenyeo", "s4_market", "s4_tangerine", "s5_cafestreet", "s5_observatory", "s5_tombpark", "s5_village", "s6_snowvillage", "w1_bukchon", "w2_palacejang", "w3_wintermarket", "w4_sled", "w5_xmasstreet", "w6_xmascafe", "w7_kimjang", "w8_sunrise"];

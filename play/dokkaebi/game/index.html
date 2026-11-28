@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>도깨비 여행 틀린그림</title>
+<link rel="stylesheet" href="style.css?v=32">
+<style>#btnShop,.lnkAdfree,#rowNoti,#btnPrivacy,#btnRestore,.xpromo{display:none!important}#btnAlbum{flex:1}</style>
+</head><body>
+<div id="app">
+  <!-- 타이틀 -->
+  <section id="title" class="scr">
+    <div class="logo"><img id="kkHero" src="img/kkaebi.png" alt="" onerror="this.style.display='none'"><h1><span data-t="gTitle">도깨비 여행</span><br><small data-t="gSub">Spot the Difference</small></h1></div>
+    <button id="btnStart" class="big" data-t="start"></button>
+    <button id="btnDaily" class="mid" data-t="daily"></button>
+    <div class="row"><button id="btnDuoVs" class="mid alt" data-t="vs"></button><button id="btnDuoCoop" class="mid alt" data-t="coop"></button></div>
+    <div class="row"><button id="btnShop" class="mid shop" data-t="shop"></button><button id="btnAlbum" class="mid gold" data-t="dex"></button></div>
+    <button id="btnSettings" class="mid ghost" data-t="settings"></button>
+  </section>
+  <!-- 지도 -->
+  <section id="map" class="scr hide">
+    <header class="bar"><button class="ico btnHome">‹</button><span data-t="map"></span><button id="btnShuffle" class="shuffle" data-t="shuffle"></button></header>
+    <div id="mapList"></div>
+  </section>
+  <!-- 판 -->
+  <section id="play" class="scr hide">
+    <header id="hud">
+      <button id="btnBack" class="ico" aria-label="back">‹</button>
+      <div id="dots"></div>
+      <div id="score">0</div>
+    </header>
+    <div id="timer" class="hide"><div id="timerBar"><div id="timerFill"></div></div><b id="timeNum"></b></div>
+    <div id="noTime" class="hide"></div>
+    <div id="boards">
+      <div class="board" id="bA"><canvas id="cA"></canvas><canvas class="fx" id="fA"></canvas></div>
+      <div class="board" id="bB"><canvas id="cB"></canvas><canvas class="fx" id="fB"></canvas></div>
+    </div>
+    <!-- 11/10 아래 막대: 아이템·힌트를 엄지 닿는 아래로, 깨비도 그림 밖 이 막대 안에만 -->
+    <div id="botbar">
+      <img id="kkCorner" src="img/kkaebi_small.png" alt=""><div id="kkSay" class="hide"></div>
+      <div id="items"><button data-it="lens"><span>🔍</span><b></b></button><button data-it="glass"><span>⏳</span><b></b></button><button data-it="charm"><span>🪄</span><b></b></button></div>
+      <button id="btnHint" class="ico" aria-label="hint"><span id="hintBadge">1</span><svg viewBox="0 0 24 24" width="26" height="26"><rect x="10.5" y="11" width="3" height="11" rx="1.5" fill="#b5743a"/><ellipse cx="12" cy="8" rx="5" ry="6.5" fill="#d99550"/><circle cx="10" cy="6" r="1" fill="#f2d06b"/><circle cx="14" cy="8" r="1" fill="#f2d06b"/><circle cx="11" cy="10.5" r="1" fill="#f2d06b"/></svg></button>
+    </div>
+    <button id="itemL" class="item hide">✨</button><button id="itemR" class="item hide">✨</button>
+    <div id="timeup" class="hide"><div class="card"><b data-t="timeup"></b>
+      <button id="btnCont" class="big" data-t="cont"></button><button id="btnRetry" class="mid ghost" data-t="again"></button><button class="lnkAdfree" data-t="goAdfree"></button></div></div>
+    <div id="sinmyeong" class="hide"><span></span></div>
+    <div id="lock" class="hide"></div>
+    <div id="combo" class="hide"></div>
+  </section>
+  <!-- 결과 -->
+  <section id="result" class="scr hide">
+    <div class="card">
+      <div id="stars"></div>
+      <div id="resScore"></div>
+      <div id="resCard"></div>
+      <button id="btnAdGift" class="mid ck-adoffer hide"></button>
+      <button id="btnNext" class="big">▶</button>
+      <div class="row"><button id="btnAgain" class="mid ghost">↻</button><button id="btnMap" class="mid ghost">☰</button></div>
+      <button class="lnkAdfree" data-t="goAdfree"></button>
+    </div>
+  </section>
+  <!-- 수집첩 -->
+  <section id="album" class="scr hide">
+    <header class="bar"><button class="ico btnHome">‹</button><span data-t="dex"></span><em id="albumCount"></em></header>
+    <div id="albumList"></div>
+  </section>
+  <!-- 상점 -->
+  <section id="shop" class="scr hide">
+    <header class="bar"><button class="ico btnHome">‹</button><span data-t="shop"></span></header>
+    <div id="shopList"></div>
+    <button id="btnRestore" class="mid ghost" data-t="restore"></button>
+  </section>
+  <!-- 설정 -->
+  <section id="settings" class="scr hide">
+    <header class="bar"><button class="ico btnHome">‹</button><span data-t="settings"></span></header>
+    <div class="set">
+      <label><span data-t="bgm"></span><input type="checkbox" id="setBgm"></label>
+      <label><span data-t="sfx"></span><input type="checkbox" id="setSfx"></label>
+      <label><span data-t="lang"></span><select id="setLang"><option value="ko">한국어</option><option value="en">English</option></select></label>
+      <label><span data-t="prankOff"></span><input type="checkbox" id="setPrank"></label>
+      <label class="touchOnly"><span data-t="vib"></span><input type="checkbox" id="setVib"></label>
+      <label id="rowNoti" class="hide"><span data-t="noti"></span><input type="checkbox" id="setNoti"></label>
+      <button id="btnPrivacy" class="mid ghost" data-t="privacy"></button>
+      <button id="btnCredits" class="mid ghost" data-t="credits"></button>
+      
+      
+    </div>
+  </section>
+  <!-- 만든 사람들 -->
+  <section id="credits" class="scr hide">
+    <header class="bar"><button class="ico" id="btnCreditsBack">‹</button><span data-t="credits"></span></header>
+    <div class="set" id="creditsBody">
+      <p><b>앰지커머스 MG Commerce</b></p>
+      <p data-t="creditArt"></p>
+      <p data-t="creditSound"></p>
+      <p id="creditGugak">음악: 국립국악원 국악 디지털 음원 (공공누리 제1유형)<br>대금 박종현 · 가야금 윤다영 · 거문고 김서영 · 태평소 박새한<br><small>Music: National Gugak Center digital sound sources (KOGL Type 1)<br>Daegeum Park Jong-hyun · Gayageum Yun Da-young · Geomungo Kim Seo-young · Taepyeongso Park Sae-han</small></p>
+      <p data-t="creditFont"></p>
+    </div>
+  </section>
+  <!-- 이야기 -->
+  <div id="story" class="hide"><img id="stFace" src="img/kkaebi_small.png" alt=""><div class="bubble"><b id="stWho"></b><p id="stLine"></p><button id="stSkip">»</button></div></div>
+  <div id="toast" class="hide"></div>
+</div>
+<script src="portal.js"></script>
+<script src="shop.js.portal.js"></script>
+<script src="sound.js?v=32"></script>
+<script src="levels/index.js?v=32"></script>
+<script src="data.js?v=32"></script>
+<script src="scenes_meta.js?v=32"></script>
+<script src="game.js?v=32"></script>
+<script src="ads.js?v=32"></script>
+<script src="retention.js?v=32"></script>
+<script src="app.js?v=32"></script>
+</body></html>

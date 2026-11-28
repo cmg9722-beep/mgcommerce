@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robo Ssireum — Privacy Policy (Web)</title>
+<link rel="stylesheet" href="assets/fonts/jua/jua.css">
+<style>
+:root{--ink:#24304a;--dim:#6b7a90;--line:#dde6f0;--accent:#3d7be0}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f9fd;color:var(--ink);line-height:1.7;font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:28px 16px 64px}
+h1{font-family:'Jua',sans-serif;font-weight:400;font-size:28px;margin:0}
+.when{color:var(--dim);font-size:13px;margin:4px 0 20px}
+.lead{border-left:4px solid var(--accent);background:#e8f1fc;border-radius:0 12px 12px 0;padding:12px 14px;margin:0 0 24px}
+h2{font-size:17px;margin:28px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+.langs{display:flex;gap:8px;margin-bottom:20px}
+.langs a{font-size:13px;text-decoration:none;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:#fff}
+.langs a.on{color:var(--accent);border-color:var(--accent)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="t">Privacy Policy</h1>
+  <div class="when">Robo Ssireum: Down to the Sand! (web version) · Effective 2026-11-27</div>
+  <div class="langs"><a href="#en" id="len" class="on">English</a><a href="#ko" id="lko">한국어</a></div>
+
+  <section id="en">
+    <div class="lead"><b>This web version of the game collects no personal information.</b><br>
+      It has no ads, no purchases, no sign-in and no analytics. The game itself makes no network requests other than loading its own files.</div>
+    <h2>1. What is stored</h2>
+    <p>Your progress (coins, robots, items, settings such as sound and language) is saved only in your browser's local storage on your device.
+      It is never sent to the developer. You can delete it by clearing this site's data in your browser.</p>
+    <h2>2. The game portal</h2>
+    <p>The website that hosts this game (for example CrazyGames or itch.io) may collect data under its own privacy policy. Please see that site's policy.</p>
+    <h2>3. Children</h2>
+    <p>The game has no blood or injuries and collects no personal information from anyone, including children.</p>
+    <h2>4. Contact</h2>
+    <p>MG Commerce · <a href="mailto:contact@mgcommerce.net">contact@mgcommerce.net</a></p>
+  </section>
+
+  <section id="ko" hidden>
+    <div class="lead"><b>이 게임의 웹판은 개인정보를 수집하지 않습니다.</b><br>
+      광고·결제·로그인·분석 도구가 없고, 게임 자체 파일을 불러오는 것 말고는 인터넷 요청을 하지 않습니다.</div>
+    <h2>1. 저장하는 것</h2>
+    <p>진행 기록(코인·로봇·아이템, 소리·언어 같은 설정)은 이용자 기기의 브라우저 저장소에만 남고 개발자에게 보내지 않습니다. 브라우저에서 이 사이트 데이터를 지우면 삭제됩니다.</p>
+    <h2>2. 게임 포털</h2>
+    <p>이 게임을 올려 둔 사이트(CrazyGames·itch.io 등)는 그 사이트의 개인정보처리방침에 따라 정보를 수집할 수 있습니다. 해당 사이트의 방침을 확인해 주세요.</p>
+    <h2>3. 아동</h2>
+    <p>피·부상 표현이 없고, 아동을 포함한 누구의 개인정보도 수집하지 않습니다.</p>
+    <h2>4. 문의</h2>
+    <p>앰지커머스(MG Commerce) · <a href="mailto:contact@mgcommerce.net">contact@mgcommerce.net</a></p>
+  </section>
+</div>
+<script>
+function sync(){const ko=location.hash==="#ko";document.getElementById("en").hidden=ko;document.getElementById("ko").hidden=!ko;
+document.getElementById("len").className=ko?"":"on";document.getElementById("lko").className=ko?"on":"";
+document.getElementById("t").textContent=ko?"개인정보처리방침":"Privacy Policy";document.documentElement.lang=ko?"ko":"en";}
+addEventListener("hashchange",sync);sync();
+</script>
+</body>
+</html>
