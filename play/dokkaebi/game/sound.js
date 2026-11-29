@@ -1,4 +1,4 @@
-// 신작6 틀린그림 사운드: 전부 WebAudio 즉석 합성(외부 음원 없음, 저작권 깨끗)
+// 신작6 틀린그림 사운드: WebAudio 합성(국악) + 녹음 음원(국립국악원 배경, 11/28 효과음 일부 — 라이선스 장부 참고)
 // 국악 평조 5음(황·태·중·임·남 ≈ Eb F Ab Bb C)을 바탕으로 가야금·대금·장구·꽹과리·징을 흉내 낸다.
 const SND = (() => {
   let ctx = null, master, bgmBus, sfxBus, bgmTimer = null, bgmOn = true, sfxOn = true;
@@ -190,7 +190,12 @@ const SND = (() => {
 
   // ---------- 국립국악원 녹음 음원(공공누리 제1유형) — 없으면 합성음으로 대신 ----------
   const SAMPLES = { daegeum: 'audio/bgm_daegeum.ogg', geomungo: 'audio/bgm_geomungo.ogg', gayageum: 'audio/bgm_gayageum.ogg',
-                    sinmyeong: 'audio/sinmyeong.ogg', alive: 'audio/alive.ogg', gliss: 'audio/gliss.ogg' };
+                    sinmyeong: 'audio/sinmyeong.ogg', alive: 'audio/alive.ogg', gliss: 'audio/gliss.ogg',
+                    // 11/28 받아 둔 녹음 효과음(변환본만, 라이선스 장부 음원_원본/라이선스_장부.md): 도깨비 장난·보상·단추·판 결과
+                    ice: 'audio/sfx_ice.ogg', shake: 'audio/sfx_shake.ogg', fake: 'audio/sfx_fake.ogg', item: 'audio/sfx_item.ogg',
+                    coin: 'audio/sfx_coin.ogg', click: 'audio/sfx_click.ogg', jingle_1: 'audio/jingle_1.ogg', jingle_2: 'audio/jingle_2.ogg', jingle_3: 'audio/jingle_3.ogg' };
+  // 녹음 효과음 음량(옛 합성음과 같은 크기로 맞춤 — QA/소리_재활용_1128.md 측정값)
+  const SVOL = { ice: 1.24, shake: 0.85, fake: 0.87, item: 0.56, coin: 0.47, click: 0.4, jingle_1: 0.32, jingle_2: 0.67, jingle_3: 0.56 };   // 큰 쪽은 피크 -3dB 상한
   const buf = {};
   let loading = null;
   function loadSamples() {
@@ -324,6 +329,7 @@ const SND = (() => {
     },
     prank(kind) {               // ice 찡 / shake 부르르 / fake 뿅? / clear 탁 / item 얻음
       init(); const t = now();
+      if (buf[kind] && kind !== 'clear') { playBuf(kind, sfxBus, SVOL[kind]); return; }   // 11/28 녹음 효과음(없으면 아래 합성음)
       if (kind === 'ice') { [2400, 3100].forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f;
         g.gain.setValueAtTime(0.15, t + i * 0.05); g.gain.exponentialRampToValueAtTime(0.001, t + 0.6); o.connect(g); g.connect(sfxBus); g.connect(SND.rev); o.start(t); o.stop(t + 0.65); }); }
       else if (kind === 'shake') { const o = ctx.createOscillator(), g = ctx.createGain(), l = ctx.createOscillator(), lg = ctx.createGain();
@@ -333,12 +339,15 @@ const SND = (() => {
       else if (kind === 'clear') janggu('deok', t, 0.7);
       else if (kind === 'item') { gayageum(note(10), t, 0.5); gayageum(note(12), t + 0.08, 0.5); }
     },
-    coin() { init(); coin(now()); },
+    coin() { init(); if (buf.coin) { playBuf('coin', sfxBus, SVOL.coin); return; } coin(now()); },
+    click() { init(); if (buf.click) playBuf('click', sfxBus, SVOL.click); },
     // 결과 팡파르: 별 1·2·3
     fanfare(n = 1) {
       init(); const t = now() + 0.05;
       const seq = n >= 3 ? [0, 2, 3, 4, 5, 7] : n === 2 ? [0, 2, 4, 5] : [0, 3, 2];
-      seq.forEach((d, i) => gayageum(note(5 + d), t + i * 0.11, 0.55));
+      const jk = 'jingle_' + Math.max(1, Math.min(3, n));
+      if (buf[jk]) playBuf(jk, sfxBus, SVOL[jk]);                 // 11/28 판 결과 징글(녹음) — 꽹과리·징·방울(국악)은 그대로 얹음
+      else seq.forEach((d, i) => gayageum(note(5 + d), t + i * 0.11, 0.55));
       if (n >= 2) kkwaenggwari(t + seq.length * 0.11, 0.25, 0.2);
       if (n >= 3) { jing(t + seq.length * 0.11 + 0.1, 0.35); bangul(t + 0.2, 0.08); }
     },

@@ -529,3 +529,4 @@ const App = (() => {
   else title();
   return { map, startLevel, daily, duo, album, get save() { return save; } };
 })();
+
