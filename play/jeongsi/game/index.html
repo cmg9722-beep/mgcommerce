@@ -2200,6 +2200,15 @@ body:has(#ov.on) #tut #tutskip{min-height:36px;padding:4px 8px}
               kb: 0.6,  rc: 26, snk: 16, px: 8 }
   };
 
+  /* ── 261130 실제 사람 동작(모션 캡처) — Universal Animation Library 1(Quaternius, CC0)의 Walk_Loop·Walk_Formal_Loop·
+     Hit_Chest·Punch_Cross·Death01 에서 뼈 위치를 뽑아(AssetBake_cheonki JeongsiBake.Mocap → tools/mocap-to-js.py) 곡선표로.
+     그림은 그대로 두고 움직임만: 걷기는 발 앞뒤·발 들림·골반 출렁·팔 스윙·상체의 「모양」을 실제 걸음으로(크기는 체형별 st·lf·bn·arm 그대로),
+     피격·공격·쓰러짐은 기존 수식의 세기(k·b·f)를 실제 동작의 「타이밍」으로 바꾼다. 직급 높은 사람은 정장 걸음. */
+  const MOCAP={"walk":{"f2x":[-1.0,-0.882,-0.772,-0.647,-0.519,-0.397,-0.272,-0.159,-0.054,0.052,0.163,0.271,0.368,0.455,0.553,0.658,0.772,0.789,0.832,0.878,0.89,0.812,0.657,0.451,0.214,-0.032,-0.264,-0.48,-0.668,-0.8,-0.899,-0.97],"f1x":[0.834,0.841,0.845,0.849,0.85,0.799,0.659,0.446,0.21,-0.025,-0.26,-0.482,-0.668,-0.803,-0.908,-0.984,-1.0,-0.882,-0.772,-0.65,-0.526,-0.414,-0.302,-0.19,-0.078,0.034,0.15,0.262,0.37,0.48,0.599,0.716],"f2y":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.171,0.239,0.244,0.28,0.374,0.53,0.695,0.824,0.909,0.935,0.877,0.762,0.603,0.416,0.213,0.047,0.0],"f1y":[0.174,0.209,0.284,0.402,0.559,0.739,0.885,0.971,1.0,0.94,0.805,0.618,0.401,0.176,0.023,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.024,0.116],"bob":[-0.818,-0.989,-0.992,-0.851,-0.571,-0.224,0.145,0.511,0.795,0.985,1.0,0.853,0.583,0.229,-0.153,-0.514,-0.814,-0.969,-0.992,-0.851,-0.587,-0.233,0.149,0.513,0.814,0.985,1.0,0.853,0.583,0.229,-0.153,-0.517],"aF":[-0.678,-0.707,-0.72,-0.715,-0.687,-0.625,-0.534,-0.415,-0.273,-0.105,0.079,0.265,0.441,0.603,0.746,0.868,0.959,1.0,0.985,0.904,0.754,0.555,0.348,0.145,-0.039,-0.187,-0.307,-0.404,-0.482,-0.544,-0.595,-0.638],"aB":[0.956,1.0,0.986,0.909,0.765,0.568,0.361,0.158,-0.024,-0.163,-0.27,-0.359,-0.435,-0.5,-0.554,-0.599,-0.635,-0.66,-0.676,-0.681,-0.664,-0.612,-0.532,-0.427,-0.299,-0.152,0.007,0.174,0.345,0.513,0.675,0.824],"ln":[1.0,0.775,0.478,0.143,-0.198,-0.507,-0.736,-0.878,-0.866,-0.669,-0.307,0.055,0.352,0.551,0.68,0.717,0.672,0.501,0.238,-0.14,-0.53,-0.757,-0.859,-0.848,-0.727,-0.523,-0.274,0.019,0.308,0.581,0.799,0.95]},"walkF":{"f2x":[-1.0,-0.882,-0.774,-0.65,-0.523,-0.4,-0.274,-0.155,-0.04,0.067,0.17,0.263,0.355,0.452,0.551,0.659,0.774,0.788,0.82,0.878,0.896,0.816,0.659,0.45,0.211,-0.031,-0.263,-0.478,-0.665,-0.802,-0.901,-0.969],"f1x":[0.836,0.843,0.848,0.852,0.853,0.802,0.661,0.448,0.212,-0.024,-0.258,-0.478,-0.663,-0.806,-0.912,-0.965,-1.0,-0.882,-0.774,-0.65,-0.523,-0.413,-0.308,-0.201,-0.089,0.031,0.147,0.257,0.365,0.476,0.597,0.718],"f2y":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.049,0.182,0.242,0.244,0.268,0.375,0.538,0.699,0.827,0.906,0.933,0.882,0.767,0.609,0.422,0.218,0.049,0.0],"f1y":[0.177,0.209,0.284,0.404,0.56,0.741,0.888,0.973,1.0,0.94,0.808,0.627,0.412,0.18,0.024,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.022,0.115],"bob":[-1.0,-0.904,-0.678,-0.361,0.003,0.353,0.672,0.887,1.0,0.887,0.678,0.365,0.003,-0.357,-0.67,-0.9,-0.994,-0.887,-0.673,-0.358,-0.003,0.356,0.678,0.904,1.0,0.904,0.678,0.361,0.003,-0.361,-0.678,-0.904],"aF":[0.161,-0.058,-0.279,-0.495,-0.694,-0.848,-0.956,-1.0,-0.969,-0.831,-0.611,-0.373,-0.15,0.051,0.217,0.347,0.436,0.469,0.45,0.372,0.276,0.241,0.249,0.287,0.34,0.398,0.456,0.504,0.533,0.535,0.506,0.437],"aB":[0.585,0.642,0.666,0.663,0.638,0.601,0.56,0.52,0.49,0.481,0.484,0.457,0.388,0.282,0.147,-0.008,-0.181,-0.365,-0.554,-0.741,-0.902,-0.985,-1.0,-0.957,-0.863,-0.722,-0.552,-0.361,-0.155,0.052,0.254,0.436],"ln":[1.0,0.732,0.408,0.072,-0.272,-0.548,-0.754,-0.859,-0.824,-0.59,-0.202,0.164,0.433,0.617,0.715,0.713,0.601,0.406,0.114,-0.278,-0.668,-0.876,-0.939,-0.878,-0.723,-0.476,-0.188,0.124,0.416,0.678,0.883,0.999]},"hit":[0.0,0.028,0.057,0.096,0.143,0.192,0.251,0.31,0.374,0.438,0.502,0.566,0.629,0.686,0.742,0.79,0.832,0.871,0.898,0.926,0.946,0.964,0.979,0.99],"attack":[0.0,0.0,0.0,0.0,0.0,0.617,0.948,0.999,0.998,0.991,0.986,0.983,0.978,0.96,0.922,0.86,0.775,0.665,0.54,0.409,0.28,0.167,0.081,0.025],"die":{"b":[0.053,0.106,0.15,0.186,0.212,0.228,0.238,0.257,0.299,0.377,0.552,0.834,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"f":[0.079,0.079,0.079,0.079,0.097,0.131,0.17,0.213,0.26,0.317,0.381,0.452,0.533,0.618,0.705,0.788,0.859,0.919,0.957,0.973,0.973,0.973,0.973,0.973]}};
+  ["manager", "gm", "audit", "chief", "ceo", "hrteam"].forEach(function (k) { if (G[k]) G[k].fm = 1; });
+  function mcL(a, u) { var n = a.length, x = (u - Math.floor(u)) * n, i = Math.floor(x) % n, f = x - Math.floor(x); return a[i] * (1 - f) + a[(i + 1) % n] * f; }   // 한 바퀴(루프)
+  function mcE(a, u) { var n = a.length - 1, x = Math.max(0, Math.min(1, u)) * n, i = Math.min(n - 1, Math.floor(x)), f = x - i; return a[i] * (1 - f) + a[i + 1] * f; } // 처음→끝
+
   /* ── 동작 해석기: pose → 모든 관절 목표값 M ── */
   function motion(pose, gg) {
     var a = pose && pose.a, p = pose ? (+pose.p || 0) : 0, t = pose ? (+pose.t || 0) : 0;
@@ -2223,22 +2232,23 @@ body:has(#ov.on) #tut #tutskip{min-height:36px;padding:4px 8px}
       var ph = (p - Math.floor(p)) * 6.2831853;
       var s1 = Math.sin(ph), c1 = Math.cos(ph);
       var wc = gg.wc || 0;
-      /* 발 x = ±st·cos φ, 들기 = 전진 반주기에만 → 두 발이 동시에 뜨지 않는다 */
-      M.f1.x = wc + gg.st * (gg.dk ? 0.7 : 1) * c1;
-      M.f1.y = 34 - gg.lf * (gg.dk ? 1.25 : 1) * Math.max(0, s1);
-      M.f2.x = wc - gg.st * c1;
-      M.f2.y = 34 - gg.lf * (gg.dk ? 0.8 : 1) * Math.max(0, -s1);
-      M.oy = gg.bn * (0.35 - s1 * s1);    // sin² — 사이클당 두 번 출렁
+      var W = gg.fm ? MOCAP.walkF : MOCAP.walk, u = p - Math.floor(p);
+      /* 261130 실제 걸음 곡선(발이 앞으로 나갈 때만 뜨고, 디딘 발은 땅에 붙어 뒤로 밀린다) — 크기는 체형값 그대로 */
+      M.f1.x = wc + gg.st * (gg.dk ? 0.7 : 1) * mcL(W.f1x, u);
+      M.f1.y = 34 - gg.lf * (gg.dk ? 1.25 : 1) * mcL(W.f1y, u);
+      M.f2.x = wc + gg.st * mcL(W.f2x, u);
+      M.f2.y = 34 - gg.lf * (gg.dk ? 0.8 : 1) * mcL(W.f2y, u);
+      M.oy = -gg.bn * (0.15 + 0.5 * mcL(W.bob, u));   // 골반 출렁(위가 +) — 예전 sin² 와 같은 폭
       M.ox = (gg.sw || 0) * s1;           // gm 롤 · drunk 들썩임
-      M.lean = gg.ln + (gg.wob || 0) * Math.sin(ph + 0.5);
-      M.swF = -gg.arm * c1; M.swB = gg.arm * c1;   // 다리 반대 스윙
+      M.lean = gg.ln + (gg.wob || 0) * Math.sin(ph + 0.5) + 0.03 * mcL(W.ln, u);
+      M.swF = gg.arm * mcL(W.aF, u); M.swB = gg.arm * mcL(W.aB, u);   // 같은 쪽 다리 반대로 흔드는 실제 팔
       var q = Math.sin(ph - 0.8);
       M.hy = (gg.bn * (0.35 - q * q) - M.oy) * 0.7; // 머리는 반 박자 늦게
       M.hr = 0.03 * c1;
       if (gg.dk) { M.hx = 2.5 * Math.sin(ph + 1.1); M.hr = 0.10 * Math.sin(ph + 0.7); }
     } else if (a === "hit") {
       /* p=0.35 최대 반동, p=1 복귀 */
-      var k = p < 0.35 ? Math.sin(p / 0.35 * 1.5708)
+      var k = p < 0.35 ? mcE(MOCAP.hit, p / 0.35)              // 261130 젖혀지는 앞부분 = 실제 피격(Hit_Chest) 타이밍
                        : Math.cos((p - 0.35) / 0.65 * 1.5708);
       M.ox = (gg.hox != null ? gg.hox : 5) * k;  // 몸이 뒤로 밀리며
       M.oy = 1.8 * k;                            // 주저앉음
@@ -2248,14 +2258,16 @@ body:has(#ov.on) #tut #tutskip{min-height:36px;padding:4px 8px}
       M.f2.x = gg.f0[0] - 4.5 * k;         // 앞다리 버팀
       M.f1.x = gg.f0[1] + 2 * k;
     } else if (a === "attack") {
-      var k2 = p < 0.4 ? sstep(p / 0.4) : 1 - 0.75 * sstep((p - 0.4) / 0.6);
+      var k2 = mcE(MOCAP.attack, p);        // 261130 실제 주먹(Punch_Cross) — 확 뻗고 천천히 거둔다
       M.lean = gg.ln - (gg.alk != null ? gg.alk : 0.20) * k2;
       M.ox = -(gg.aox != null ? gg.aox : 2.5) * k2;
       M.swF = 1.5 * k2; M.swB = -0.6 * k2;
       M.f2.x = gg.f0[0] - 2.5 * k2;
     } else { /* die */
-      var b = sstep(p / 0.22);             // 무릎 꺾임
-      var f = sstep((p - 0.14) / 0.56);    // 뒤로 회전 (p=0.7 완료)
+      /* 261130 실제 쓰러짐(Death01) 곡선. 원본은 버티다 0.1초 만에 넘어가 0.4초 쓰러짐에 그대로 넣으면 한 칸만 움직였다(QA J-1) —
+         mocap-to-js.py 가 무릎 꺾임은 앞 50%, 눕기는 15~80% 에 펴 둔 표를 쓴다 */
+      var b = mcE(MOCAP.die.b, p);         // 무릎 꺾임
+      var f = mcE(MOCAP.die.f, p);         // 뒤로 회전
       var e = sstep((p - 0.68) / 0.32);    // 마지막 안착
       M.rot = 1.40 * f + 0.14 * e;         // 최종 ~88° — 지면선 위에 눕는다
       M.oy = 6 * b + gg.snk * f;           // 골반 침하 (구겨짐)
@@ -4159,7 +4171,7 @@ const L10N = { ko:null, en:{
   "Abstraction · Kenney — CC0 1.0 (상업 이용 가능)":"Abstraction · Kenney — CC0 1.0 (commercial use permitted)",
   "하루를 버틸 때마다 경력이 쌓입니다. 경력은 영구히 남습니다.":"Every day you survive builds career points. They stay with you forever.",
   "18:00까지 회사 건물을 뚫고 정문으로 나가는 게임입니다.":"Cut through the office building and reach the main entrance by 18:00.",
-  "이 줄어듭니다.\n        0이 되면 출구가 나타납니다.":"goes down. At zero, the exit appears.",
+  "이 줄어듭니다.\n        0이 되면 출구가 나타납니다.":" goes down. At zero, the exit appears.",
   "더 볼 것이 없습니다. 이제 기록을 깨는 일만 남았습니다.":"Nothing left to see. All that remains is beating your records.",
   "공격은 자동입니다. 내가 하는 건 이동뿐입니다.":"Attacks are automatic. All you do is move.",
   "지하주차장에서 출근해 아홉 개 구역을 지납니다.":"You clock in at the parking garage and pass through nine zones.",
@@ -4342,7 +4354,8 @@ const _tCache=new Map();
 const _trim = t => t.replace(/^[\s“"'(\[]+/,"").replace(/[\s+\-−·—.?!,:;”"')\]]+$/,"");
 function _segTable(d){
   const m=Object.create(null);
-  for(const k in d){ const a=_trim(k); if(a && !(a in m)) m[a]=_trim(d[k]); }
+  /* 261130 QA J-3: 값 앞 공백은 남긴다(한국어 조사는 붙여 쓰니 「 — you collapsed」의 앞 공백이 영어 띄어쓰기다). 「Hall— you」가 났다 */
+  for(const k in d){ const a=_trim(k); if(a && !(a in m)){ const v=String(d[k]); m[a]=(/^\s/.test(v)?" ":"")+_trim(v); } }
   return m;
 }
 /* 261128 영어 단수·복수 — 「1 runs」「1 days later」(QA). 숫자 1 바로 뒤 셀 수 있는 낱말만 단수로(조각 번역 「일 뒤」→「 days later」 등 조립된 문장도 잡는다).
@@ -4442,8 +4455,10 @@ function localizeData(){
      place −26.1 → −30
      levelup −14.4 → −24 · win −19.4 → −22 · lose −13.0 → −22
        (이 셋은 화면이 멈춘 뒤에 울리니 앞에 나와도 된다) */
-const SFX_GAIN={ hit:.237, kill:.478, killBoss:.437, coin:.478, place:.638,
-                 levelup:.331, win:.741, lose:.355 };
+const SFX_GAIN={ hit:.237, kill:.478, killBoss:.62 /* 261130 QA J-4: 파일 자체가 1.23 으로 찢어져 3.1dB 낮춰 다시 굽고 게인으로 보충 */, coin:.478, place:.638,
+                 levelup:.331, win:.741, lose:.355,
+                 /* 261128 녹음 추가(정규화는 옛 파일 기준: select·cash=place, doorOpen=kill). select 는 판·메뉴에서 37곳이라 place 보다 4dB 낮게 */
+                 select:.40, cash:.55, doorOpen:.45 };
 /* 같은 소리가 연달아 나면 귀가 기계음으로 듣는다. 재생 속도를 살짝 흔든다 */
 const SFX_VARY={ hit:.10, kill:.07, coin:.06 };
 /* 콤보 사다리 — 연속으로 처치할수록 처치음이 올라간다.
@@ -7940,7 +7955,7 @@ function bodyScale(g2, kind, size, ox, oy, fn){
   fn();
   g2.restore();
 }
-const FRAMES={ walk:8, hit:4, die:8, attack:4, idle:1 };
+const FRAMES={ walk:12, hit:4, die:8, attack:4, idle:1 };   // 261130 걷기 12칸 — 실제 걸음 곡선이 8칸이면 디딤·들림이 뭉개진다
 const BAKE=2;
 const _cache=new Map();
 function baked(kind,size,action,fi){
@@ -10560,7 +10575,7 @@ function renderStart(){
   { const b=$("#attBtn"); if(b) b.onclick=()=>{
       const n=attNext(); if(!n) return;
       SAVE.att={last:dayKey(), streak:n.streak}; SAVE.career+=n.amt; SAVE.earned=(SAVE.earned|0)+n.amt; writeSave(SAVE);
-      S("place"); renderStart();
+      S("cash"); renderStart();
     }; }
   { const ad=$("#adDaily"); if(ad) ad.onclick=()=>{
       if(AD.busy || SAVE.adDaily===dayKey()) return;
@@ -10568,7 +10583,7 @@ function renderStart(){
       adShowFor(r=>{
         if(r!=="ok"){ ad.disabled=false; ad.textContent=T(r==="skipped"?"광고를 끝까지 보면 받습니다":"광고를 불러오지 못했습니다"); return; }
         const n=adDailyAmt(); SAVE.adDaily=dayKey(); SAVE.career+=n; SAVE.earned=(SAVE.earned|0)+n; writeSave(SAVE);
-        S("place"); renderStart();
+        S("cash"); renderStart();
       });
     }; }
   /* 코드로 출근 — 여섯 자를 넣으면 그 판이 그대로 다시 열린다.
@@ -11168,6 +11183,7 @@ function renderEnd(g){
         const h=$("#earnHave"); if(h) h.textContent=TF("보유 {0}", SAVE.career.toLocaleString());
         const sb=$("#toShop span:last-child"); if(sb) sb.textContent=TF("경력 {0}", SAVE.career.toLocaleString());
         ab.textContent=TF("경력 +{0} 받았습니다", adBonus.toLocaleString());
+        S("cash");                                          // 261128 수당 동전 소리
         S("place");
       });
     }; }

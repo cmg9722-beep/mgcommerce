@@ -3,6 +3,17 @@
 상업 이용 가능한 것만 씁니다. CC0가 아니면 출처 표기 의무가 있으니
 게임 안(타이틀 또는 결과 화면)에도 넣어야 합니다.
 
+## 소리 추가 (261128) — 받아 둔 에셋 재활용
+
+| 게임 안 이름 | 원본 | 라이선스 | 변환 |
+|---|---|---|---|
+| `win` 정시 퇴근(교체) | Kenney Music Jingles · jingles_SAX03 | CC0 | 1.1초, 옛 win 과 같은 평균 dB(−15.3) |
+| `select` 메뉴·카드 고르기(새로, 전엔 합성음) | Kenney Interface Sounds · select_002 | CC0 | place 와 같은 평균 dB, 게인 .40 |
+| `cash` 수당(출근 도장·출근 수당·경력 보너스, 새로) | Fantasy RPG GUI Sounds · Coins 1 | Unity Asset Store 표준 EULA(구매) — 변환본만 | 0.55초, place 와 같은 평균 dB |
+| `doorOpen` 구역 문 열림·정문(새로, 전엔 합성음) | Fantasy RPG GUI Sounds · Metal Lock 1 | 같음 | 0.45초, kill 과 같은 평균 dB |
+- 원본 위치: `D:\GameAssets\sound_free\…`, `D:\GameAssets\sound_paid\gui\FantasyGUISounds\`. 장부: `Desktop\_신작7_진영전\라이선스_장부.md`.
+- 게임은 `_assets.js` 안 base64 를 튼다 — 파일을 바꾸면 그 안도 바꿀 것(tools/build-assets.mjs 또는 해당 키만 교체).
+
 ## 소리 교체 (261127) — Battle Sound Library – Magic & Melee (Unity Asset Store 구매, 표준 EULA)
 
 `hit`·`kill`·`killBoss` 세 개는 구매 에셋의 녹음 타격음으로 바꿨다(원본은 넣지 않고, 자르고 음량을 맞춘 변환본만).
@@ -11,7 +22,7 @@
 |---|---|---|
 | `hit` 명중 | Fist_On_Flesh_Fist_3 | 0.16초, 옛 파일과 같은 평균 dB(−16.5) |
 | `kill` 처치 | Club_On_Flesh_Impact_4 | 0.3초, −22.6 dB |
-| `killBoss` 보스 처치 | Metal_Armour_Break_3 | 0.62초, tanh 포화로 −11.5 dB(옛 파일과 같음) |
+| `killBoss` 보스 처치 | Metal_Armour_Break_3 | 0.62초, tanh 포화. 261130 압축 뒤 최고 1.23 으로 찢어져 −14.6 dB·최고 0.82 로 다시 굽고 SFX_GAIN .437→.62 로 같은 크기 |
 
 - 라이선스 장부: `Desktop\_신작7_진영전\라이선스_장부.md` 「다른 게임에 쓴 것」. 표준 EULA 라 출처 표기 의무는 없다.
 - 아래 Kenney 표의 hit·kill·killBoss 줄은 **옛 기록**(1.3.6까지).
