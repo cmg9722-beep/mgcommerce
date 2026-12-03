@@ -27,7 +27,7 @@ code{background:#eef4fa;border-radius:5px;padding:1px 5px;font-size:13px}
 <body>
 <div class="wrap">
   <h1 id="t">개인정보처리방침</h1>
-  <div class="when" id="sub">로봇씨름: 넘어뜨려라! (Robo Ssireum: Down to the Sand!) · 시행일 2026-11-15</div>
+  <div class="when" id="sub">로봇씨름: 넘어뜨려라! (Robo Ssireum: Down to the Sand!) · 시행일 2026-12-01 (2.0.0 3D판)</div>
   <div class="langs"><a href="#ko" id="lko" class="on">한국어</a><a href="#en" id="len">English</a></div>
 
   <section id="ko">
@@ -39,17 +39,19 @@ code{background:#eef4fa;border-radius:5px;padding:1px 5px;font-size:13px}
     <h2>2. 기기에 저장되는 것</h2>
     <table>
       <tr><th>저장 키</th><th>담는 것</th></tr>
-      <tr><td><code>robotssireum_v1</code></td><td>진행한 장과 별, 엽전, 가진 로봇과 꾸미기, 고른 언어·소리·진동 설정, 타이밍 보정값,
+      <tr><td>앱 저장 파일 (<code>save_v2.json</code>)</td><td>진행한 장과 별, 엽전, 가진 로봇과 꾸미기, 고른 언어·소리·진동 설정, 타이밍 보정값,
         손버릇 기록(막기 성공 수·밀기 횟수 같은 숫자 — 「거울 로봇」과 「모래판 겨루기」 상대를 만드는 데 기기 안에서만 씀), 산 상품 표시(광고 제거 등)</td></tr>
     </table>
     <p>「모래판 겨루기」의 상대는 앱 안에 들어 있는 가상 선수 기록이며, 다른 이용자의 정보가 아닙니다. 이 기록은 기기 밖으로 보내지 않습니다.</p>
+    <p>2.0.0(3D판)으로 업데이트할 때 예전 판(웹 화면)의 기록(<code>robotssireum_v1</code>)을 기기 안에서 한 번 옮겨 옵니다. 옮기는 동안에도 기기 밖으로 보내는 것은 없습니다. 알림 설정(켬·끔)과 광고 횟수 기록도 기기 안에만 저장합니다.</p>
     <p>지우는 방법: 휴대폰 설정에서 앱 저장공간 삭제, 또는 앱 삭제.</p>
     <h2>3. 권한</h2>
     <table>
       <tr><th>권한</th><th>쓰는 곳</th></tr>
       <tr><td>진동 (<code>VIBRATE</code>)</td><td>막기·밀기 때 짧은 진동. 설정에서 끌 수 있습니다</td></tr>
       <tr><td>인터넷 (<code>INTERNET</code>), 광고 ID (<code>AD_ID</code>)</td><td>광고 불러오기(4항)</td></tr>
-      <tr><td>Google Play 결제 (<code>BILLING</code>)</td><td>상점 「💎 특별」 상품 구매·복원(4-1항)</td></tr>
+      <tr><td>Google Play 결제 (<code>BILLING</code>)</td><td>상점 「특별」 상품 구매·복원(4-1항)</td></tr>
+      <tr><td>알림 (<code>POST_NOTIFICATIONS</code>), 재시작 뒤 알림 다시 예약 (<code>RECEIVE_BOOT_COMPLETED</code>)</td><td>매일 저녁 8시 「오늘의 경기」 알림. 이긴 결과 화면에서 한 번 묻고, 허용한 경우에만 보냅니다. 설정에서 끌 수 있으며, 기기 안에서 예약되고 서버를 거치지 않습니다</td></tr>
     </table>
     <h2>4. 광고 (Google AdMob)</h2>
     <p>보상형 광고(이용자가 직접 고를 때만 재생)와 경기 사이 전면 광고를 보여 줍니다. 이때 Google Mobile Ads SDK 가 다음을 Google 로 보냅니다:
@@ -87,11 +89,12 @@ code{background:#eef4fa;border-radius:5px;padding:1px 5px;font-size:13px}
     <p>We do not collect names, email, phone numbers, addresses, birth dates or location. There are no accounts, logins, nickname input or chat.
       The ad SDK (Google AdMob) sends data such as the advertising ID to Google, as explained in section 4.</p>
     <h2>2. Stored on your device</h2>
-    <p><code>robotssireum_v1</code>: chapters and stars, coins, robots and outfits, language/sound/vibration settings, timing calibration,
+    <p>App save file (<code>save_v2.json</code>): chapters and stars, coins, robots and outfits, language/sound/vibration settings, timing calibration,
       and play-style numbers (such as block and push counts) used only on the device to create the "Mirror Bot" and Sand Ring opponents, and which shop items you bought (such as Remove Ads).
-      Sand Ring opponents are built-in virtual players, not other users. Clear it by clearing the app's storage or uninstalling.</p>
+      Sand Ring opponents are built-in virtual players, not other users. When you update to 2.0.0 (3D), your old (web view) record <code>robotssireum_v1</code> is moved once, on the device only. Reminder on/off and ad-count records also stay on the device.
+      Clear it by clearing the app's storage or uninstalling.</p>
     <h2>3. Permissions</h2>
-    <p>Vibration (short haptics, can be turned off), Internet and Advertising ID (to load ads), Google Play Billing (to buy and restore "Special" shop items).</p>
+    <p>Vibration (short haptics, can be turned off), Internet and Advertising ID (to load ads), Google Play Billing (to buy and restore "Special" shop items), Notifications and boot-completed (a daily 8 PM "today's match" reminder, asked once on a winning result screen and sent only if you allow it; scheduled on the device, no server; can be turned off in Settings).</p>
     <h2>4. Advertising (Google AdMob)</h2>
     <p>We show rewarded ads (only when you choose) and interstitial ads between matches. The Google Mobile Ads SDK sends device identifiers
       (advertising ID, app set ID), IP address, ad interactions and diagnostics to Google LLC (USA), encrypted in transit, for ad delivery,
