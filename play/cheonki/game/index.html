@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <link rel="icon" href="data:,">
-<title>🌌 천기누설 天機漏洩 v19.2 — 하늘이 숨긴 운명을 폭로하라</title>
+<title>🌌 천기누설 天機漏洩 v20.0 — 하늘이 숨긴 운명을 폭로하라</title>
 <style>
 /* v14.1 — 구글 폰트 외부 요청 제거 (QA m-12). 앱이 켜질 때마다 fonts.googleapis.com 에
    요청이 나가 데이터 안전 「수집 없음」·오프라인과 어긋났다. Noto Sans KR 는 안드로이드
@@ -1344,9 +1344,11 @@ html[lang="en"] #guide-banner.compact .gb-msg{font-size:11.5px;line-height:1.2;t
   40%{transform:scale(2.5);opacity:.9;filter:brightness(1.8);}
   100%{transform:scale(0);opacity:0;filter:brightness(2.4);}
 }
-#s-over{background:radial-gradient(ellipse at 50% 30%,rgba(120,20,20,.35),#0a0005 75%);}
+#s-over{background:radial-gradient(ellipse at 50% 30%,rgba(120,20,20,.35),rgba(10,0,5,0) 75%),rgba(10,0,5,.95);}   /* 가운데가 비쳐 뒤 판의 글자와 겹쳐 읽혔다 */
 /* 261117 배너가 떠 있으면 시작·결과 화면의 아래를 배너 높이만큼 비운다(스크롤 영역이 배너 위에서 끝남) */
-body.ck-bnr-on #s-start,body.ck-bnr-on #s-over,body.ck-bnr-on #s-win{bottom:calc(var(--ck-bnr,0px) + env(safe-area-inset-bottom,0px));}
+body.ck-bnr-on #s-start{bottom:calc(var(--ck-bnr,0px) + env(safe-area-inset-bottom,0px));}
+/* 결과 화면은 배너 위아래 틈으로 뒤의 판이 비쳐, 자리를 띄우지 않고 테두리로 채운다(안쪽 배치는 같다) */
+body.ck-bnr-on #s-over,body.ck-bnr-on #s-win{border-bottom:calc(var(--ck-bnr,0px) + env(safe-area-inset-bottom,0px)) solid #07040f;}
 /* 261128 가로 창(PC·웹 포털)에선 결과 화면 아래 단추 띠는 그대로 두고 단추만 가운데 480px 폭으로(화면 끝까지 늘어나 보이던 것) */
 @media (min-aspect-ratio:4/3){ #s-over .res-btns,#s-win .res-btns{padding-left:max(20px,calc(50% - 240px));padding-right:max(20px,calc(50% - 240px));} }
 /* 261127 포털판 — 스토어 링크·교차 홍보·공유·광고 보상 단추·유료 상점 숨김 */
@@ -1373,7 +1375,8 @@ body .sbtn.sec.ck-adoffer{font-size:15px!important;font-weight:800;padding:11px 
   color:#fbbf24;font-size:22px;font-weight:900;margin:4px 0 10px;
   text-shadow:0 0 10px rgba(251,191,36,.55);
 }
-#s-win{background:radial-gradient(ellipse at 50% 30%,rgba(120,90,10,.4),#1a1000 75%);}
+#s-win #win-day2,#s-win #win-sub,#s-win #win-prestige-note{text-align:center;}
+#s-win{background:radial-gradient(ellipse at 50% 30%,rgba(120,90,10,.4),rgba(26,16,0,0) 75%),rgba(26,16,0,.95);}
 .win-title-v85{
   font-family:'Noto Serif KR',serif;font-size:34px;font-weight:900;
   background:linear-gradient(135deg,#fde047,#fbbf24,#f59e0b);
@@ -1411,7 +1414,11 @@ body .sbtn.sec.ck-adoffer{font-size:15px!important;font-weight:800;padding:11px 
   .res-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;position:sticky;bottom:0;z-index:3;width:calc(100% + 40px);margin:0 -20px;padding:12px 20px 6px;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.94) 10px);flex-shrink:0;}
   .res-btns .sbtn{margin:0 !important;}
   .res-btns .sbtn.gold,.res-btns .retry-main{flex:1 1 100%;font-size:18px !important;padding:9px 20px !important;}
-  .res-btns .sbtn.sec{flex:1 1 0;min-width:0;font-size:12px !important;padding:6px 4px !important;white-space:nowrap;}
+  .res-btns .sbtn.sec{flex:1 0 auto;min-width:0;font-size:12px !important;padding:6px 7px !important;white-space:nowrap;}
+  .res-btns .xpromo{margin-top:0 !important;}
+  .res-btns .xp-btn{padding:4px 8px 4px 6px;gap:5px;font-size:10.5px;line-height:1.2;max-width:172px;text-align:left;white-space:normal;word-break:keep-all;}
+  .res-btns .xp-mini{flex:none;}
+  .res-btns .xp-mini img:nth-child(n+4){display:none;}
   #s-win,#s-over{padding-top:10px;padding-bottom:0;}
   .res-emoji{font-size:34px !important;margin-bottom:0 !important;line-height:1.15;}
   #s-win .win-title-v85{font-size:26px;margin:2px 0;}
@@ -2441,6 +2448,9 @@ body.cutin-on #msg{visibility:hidden;}
   animation:rankupFlash 2.4s ease forwards;
   white-space:nowrap;
 }
+/* 19.4 — 시작·메인 화면에서 큰 글자가 뒤의 「일반 모드…」 같은 줄 글자와 겹쳐 둘 다 읽기 어려웠다: 글자 뒤에만 가장자리 흐린 어두운 띠(화면 전체 워시 아님). 전투 중 낮은 한 줄(rf-low)은 제외 */
+.rankup-flash:not(.rf-low){padding:12px 26px 14px;border-radius:22px;background:rgba(8,5,20,.88);
+  box-shadow:0 0 22px 16px rgba(8,5,20,.88);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}
 .rankup-flash .ruf-han{
   display:block;font-size:56px;line-height:1;margin-bottom:6px;
   text-shadow:0 0 30px rgba(251,191,36,1),0 0 8px #000;
@@ -3025,6 +3035,16 @@ var LANG = detectLang();
 try { document.documentElement.lang = LANG; } catch(e) {}   // 영어 길이 보정 CSS(html[lang="en"])가 따라온다
 
 var I18N_EN = {
+"도깨비가 숨긴 차이점 5곳 찾기 · 틀린그림찾기":"Find 5 differences the Dokkaebi hid · spot the difference",
+"같은 음식을 합치면 더 큰 요리로 · 한식 합치기 퍼즐":"Merge matching foods into bigger dishes · Korean food puzzle",
+"로봇끼리 맞붙는 한판 씨름 대결":"Robots clash in Korean ssireum wrestling bouts",
+"보스를 잡을 때마다 전투기가 합체 · 비행기 슈팅":"Your fighter fuses with every boss you beat · shoot 'em up",
+"부장님·인턴 사이를 뚫고 정시에 퇴근하기":"Dash past managers and interns to leave work on time",
+"정시 퇴근":"On-Time Departure",
+"도깨비 여행":"Dokkaebi Journey",
+"로봇씨름":"Robot Ssireum",
+"동글분식":"Donggeul Snack Shop",
+"Play 스토어에서 보기":"View on Google Play",
 "% 기, +":"% Qi, +",
 "% 더 세집니다. 대신 영구 보너스와 강화 포인트(PP)를 받습니다":"% stronger. In return you get a permanent bonus and Upgrade Points (PP)",
 "% 데미지 ·":"% damage ·",
@@ -3694,6 +3714,8 @@ var I18N_EN = {
 "오늘의 일진이 보내온 시험관":"An examiner sent by today's element",
 "오늘의 천기":"Today's Secret",
 "오늘의 천기 보상":"Today's reward",
+"돌아온 도사, 반가워요!":"Welcome back, Sage!",
+"운기 가득 회복 · 기(氣) +10":"Vigor fully restored · Qi +10",
 "오늘의 한 수가 내일의 운명을 가른다":"Today's move decides tomorrow's fate",
 "오방(五方)의 조화 속에 답이 있다":"The answer lies in the harmony of the five directions",
 "오방신장":"Five-Direction Generals",
@@ -3865,6 +3887,10 @@ var I18N_EN = {
 "중심의 흙 — 신뢰·안정운. 가끔은 변화도 OK.":"Earth of the Center — trust and stability. A little change is OK too.",
 "지금 시작하면 딱 좋은 스타터 팩!":"The perfect Starter Pack to begin with!",
 "지난주 모의대결":"Last week's mock duel",
+"☯ 오행 궁합 보기":"☯ Five-Element Match",
+"친구·연인·가족 생일로 나와의 오행 궁합을 봐요 (재미용)":"Enter a friend, partner or family birthday to see your match (just for fun)",
+"친구·연인 오행 궁합 보기":"Friend & Partner Match",
+"궁합 보기":"See Match",
 "지인 사주 풀이 (재미·공유)":"Friend's Saju (fun & sharing)",
 "지혜의 물 — 융통성·재물운. 우유부단은 주의.":"Water of Wisdom — flexibility and prosperity. Beware of indecision.",
 "진짜 보스 1마리 격파":"Defeat 1 real boss",
@@ -3891,7 +3917,7 @@ var I18N_EN = {
 "천기(天機)를 누설하면 운(運)이 깨진다 — 신중하라":"Leak Heaven's Secret and your fortune breaks — be careful",
 "천기(天機)를 해금하라!":"Unlock Heaven's Secret!",
 "천기누설":"Heaven's Secret",
-"천기누설 · v19.2":"Cheonki · v19.2",
+"천기누설 · v20.0":"Cheonki · v20.0",
 "천기누설 도인":"Master of Heaven's Secret",
 "천기누설 백업 데이터가 아닙니다.":"This isn't Cheonki backup data.",
 "천기누설 행운 — 기(氣) +30 ·":"Heaven's Secret bonus — Qi +30 ·",
@@ -4042,7 +4068,7 @@ var I18N_EN = {
 "🌌 전능":"🌌 Almighty",
 "🌌 천기":"🌌 Ascension",
 "🌌 천기 강화 트리":"🌌 Heaven's Upgrade Tree",
-"🌌 천기누설 天機漏洩 v19.2 — 하늘이 숨긴 운명을 폭로하라":"🌌 Cheonki 天機漏洩 v19.2 — Reveal the fate Heaven has hidden",
+"🌌 천기누설 天機漏洩 v20.0 — 하늘이 숨긴 운명을 폭로하라":"🌌 Cheonki 天機漏洩 v20.0 — Reveal the fate Heaven has hidden",
 "🌍 별자리 (Global)":"🌍 Zodiac (Global)",
 "🌐 언어: 한국어":"🌐 Language: English",
 "🌑 어둠 확산!":"🌑 Spreading Dark!",
@@ -4510,7 +4536,7 @@ function i18nToggleLang(){
 <!-- 인트로 화면 (단계 1: 로고 등장) -->
 <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━ -->
 <div class="screen v84-bg" id="s-intro" onclick="onIntroTap()">
-  <div class="intro-version">v19.2</div>
+  <div class="intro-version">v20.0</div>
   <div class="intro-title-wrap">
     <div class="intro-title v84-glow" id="intro-title-han">
       <span class="brush-char v84" style="animation-delay:0s">天</span>
@@ -4529,7 +4555,7 @@ function i18nToggleLang(){
 <div class="screen" id="s-saju" style="display:none">
   <button class="sbtn sec" id="saju-back-btn" onclick="cancelSaju()" style="position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:12px;min-height:44px;min-width:44px;padding:8px 14px;font-size:13px;margin:0">← 돌아가기</button>
   <h1 style="color:#c084fc;font-family:'Noto Serif KR',serif;font-size:24px">天機漏洩<br>
-    <span style="font-size:12px;color:#a78bfa;letter-spacing:4px">천기누설 · v19.2</span></h1>
+    <span style="font-size:12px;color:#a78bfa;letter-spacing:4px">천기누설 · v20.0</span></h1>
   <p style="color:#c4b5fd;font-size:13px"><span id="saju-intro-txt">생년만 입력하면 당신만의 강한 원소(용신)가 정해져요</span><br>
     <small style="color:#7c3aed">용신 타일 매칭 시 데미지 2.2배(+120%)!</small><br><small id="saju-fun-note" style="color:#8b84a8;font-size:11px">사주·용신은 게임을 위한 재미 요소입니다</small></p>
 
@@ -4613,7 +4639,7 @@ function i18nToggleLang(){
 
   <!-- v13.6 UI Zone B — 히어로: 타이틀 + 명언(1줄) + orbs -->
   <h1 class="hero-title" style="color:#c084fc;font-family:'Noto Serif KR',serif">天機漏洩<br>
-    <span style="font-size:14px;color:#a78bfa;letter-spacing:4px;display:inline-block;line-height:1.6;padding:2px 8px 4px;text-indent:4px">천기누설 · v19.2</span></h1>
+    <span style="font-size:14px;color:#a78bfa;letter-spacing:4px;display:inline-block;line-height:1.6;padding:2px 8px 4px;text-indent:4px">천기누설 · v20.0</span></h1>
 
   <!-- v9.2 사주 명언 — 1줄 말줄임, 탭하면 전체 토스트 -->
   <div class="saju-quote" id="saju-quote-box" onclick="try{showToast(document.getElementById('saju-quote-text').textContent)}catch(e){}">
@@ -4643,6 +4669,7 @@ function i18nToggleLang(){
 
   <button class="sbtn gold" id="resume-btn" onclick="resumeRun()" style="display:none;margin-bottom:6px;background:linear-gradient(135deg,#34d399,#059669)">▶ 이어하기 (진행 중인 판)</button>
   <button class="sbtn gold" id="start-run-btn" onclick="startRun()">새 런 시작<span class="run-bonus-hint" id="run-bonus-hint" style="display:none"></span></button>
+  <button type="button" id="map-card" data-noi18n onclick="openMap()" style="display:none"></button>   <!-- 20.0 천명도 -->
   <!-- 11차 D18: 첫 화면 접힌 영역 아래(y 2360)에 있던 「학습 건너뛰기」를 출격 CTA 바로 아래로 -->
   <button class="sbtn sec" id="skip-tuto-btn" onclick="skipTutorial()" style="display:none;font-size:12px;color:#93c5fd;padding:6px 16px">▶ 이미 해봤어요 — 학습 건너뛰기</button>
     <!-- v9.2 운기 부족 차단 박스 — 261009 P-15: 「새 런 시작」 아래로(접힘 위에 새 런 버튼이 남도록) -->
@@ -4692,8 +4719,10 @@ function i18nToggleLang(){
     <!-- 경쟁작 격차 C-2(페이블): 시작 화면 단추 18개가 한 줄로 늘어서 무엇부터 누를지 몰랐다 — 출격 CTA 아래 세 묶음으로 접는다 -->
     <details class="home-grp" open><summary>⚔ 도전</summary><div class="hg-body">
     <button class="sbtn iljin-boss" id="iljin-boss-btn" onclick="startIljinBoss()" style="display:none">⚡ 오늘의 일진 보스 도전</button>
+    <div id="iljin-fortune" style="display:none"></div>
     <button class="sbtn sec" id="endless-tower-btn" onclick="startEndlessRun()" style="display:none;color:#fde047"><span class="ic-han">塔</span>무한 심연 (엔드리스) <span id="endless-floor-badge" style="background:rgba(192,132,252,.18);padding:2px 8px;border-radius:10px;color:#e9d5ff;font-size:11px"></span></button>
     <button class="sbtn sec" id="duel-btn" onclick="startDuel()" style="font-size:13px;color:#fca5a5;padding:7px 16px">도사 모의대결 (1:1)</button>
+    <button class="sbtn sec" id="friend-saju-btn" onclick="openFriendSaju()" style="font-size:13px;color:#f0abfc;padding:7px 16px"><span class="ic-han">☯</span>친구·연인 오행 궁합 보기</button>
     <div id="duel-weekly-box"></div>
     </div></details>
     <details class="home-grp"><summary>🌱 성장·수집</summary><div class="hg-body">
@@ -4705,7 +4734,6 @@ function i18nToggleLang(){
     </div></details>
   </div>
   <details class="home-grp home-etc"><summary>⋯ 더보기</summary>
-  <button class="sbtn sec" id="friend-saju-btn" onclick="openFriendSaju()" style="font-size:12px;color:#f0abfc;padding:6px 16px"><span class="ic-han">☯</span>지인 사주 풀이 (재미·공유)</button>
   <button class="sbtn sec" onclick="openDataBackup()" style="font-size:12px;padding:8px 16px">데이터 백업 (내보내기/가져오기)</button>
   <button class="sbtn sec" id="lang-btn-home" onclick="i18nToggleLang()" style="font-size:12px;padding:8px 16px">🌐 언어: 한국어</button>
   <button class="sbtn sec" onclick="openPrivacy()" style="font-size:11px;padding:6px 14px;color:#9a93c0">개인정보처리방침</button>
@@ -4785,12 +4813,14 @@ function i18nToggleLang(){
   <!-- v13.6 최종 스퍼트 P1-6: 패배 화면 '다음 런 이득'(설욕의 기운) 예고 — 재도전 동기 사전 노출 -->
   <div id="over-pity-preview" style="color:#fb923c;font-size:13px;font-weight:800;margin-bottom:8px;display:none"><i class="ic ic-flame"></i>설욕의 기운: 다음 런 시작 게이지 +<span id="over-pity-val">0</span> · 최대 HP +<span id="over-pity-hp">0</span></div>
   <!-- v9.2: 재도전 버튼 강조 (goldenPulse) -->
+  <div id="over-day2" data-noi18n style="display:none;color:#93c5fd;font-size:13px;font-weight:700;margin-bottom:8px"></div>
   <div class="res-btns">
   <button class="sbtn gold retry-main" onclick="adBreak(retryAfterLoss)" style="animation:goldenPulse 1.4s ease-in-out infinite;font-size:22px;padding:18px 56px">재도전</button>
+  <button class="sbtn gold map-go" data-noi18n onclick="adBreak(openMap)" style="margin-top:8px;font-size:15px">천명도로 가기</button>
   <button class="sbtn sec" onclick="showMetaShop(true)" style="margin-top:8px"><i class="ic ic-shop"></i>기(氣) 상점</button>
   <button class="sbtn sec" onclick="shareResult()" style="margin-top:2px"><i class="ic ic-share"></i>결과 공유</button>
   <button class="sbtn sec" onclick="adBreak(goToStart)" style="font-size:11px;padding:6px 16px;margin-top:2px">메인으로</button>
-  <div class="xpromo" style="margin-top:10px;font-size:11px;color:#a5a0c8;text-align:center">앰지커머스의 다른 게임 <a href="https://play.google.com/store/apps/details?id=com.mgcommerce.jeongsi" style="color:#fcd34d;text-decoration:none;padding:12px 8px;display:inline-block">🏃 정시 퇴근</a><a href="https://play.google.com/store/apps/details?id=com.mgcommerce.fusionace" style="color:#7dd3fc;text-decoration:none;padding:12px 8px;display:inline-block">✈ FUSION ACE</a><a href="https://play.google.com/store/apps/details?id=com.mgcommerce.dokkaebi" style="color:#86efac;text-decoration:none;padding:12px 8px;display:inline-block">👹 도깨비 여행</a><a href="https://play.google.com/store/apps/details?id=com.mgcommerce.robotssireum" style="color:#93c5fd;text-decoration:none;padding:12px 8px;display:inline-block">🤖 로봇씨름</a><a href="https://play.google.com/store/apps/details?id=com.mgcommerce.donggeul" style="color:#fda4af;text-decoration:none;padding:12px 8px;display:inline-block">🍢 동글분식</a></div><!-- 261106 수익 — 세 게임 교차 홍보(스토어 페이지로) -->
+  <div class="xpromo" style="margin-top:10px;text-align:center"><button type="button" class="xp-btn" onclick="openXpromo()"><span class="xp-mini"><img src="assets/xp_jeongsi.png" alt=""><img src="assets/xp_fusionace.png" alt=""><img src="assets/xp_dokkaebi.png" alt=""><img src="assets/xp_robotssireum.png" alt=""><img src="assets/xp_donggeul.png" alt=""></span><span>앰지커머스의 다른 게임</span> ▸</button></div><!-- 261106 수익 — 세 게임 교차 홍보(스토어 페이지로) -->
   </div>
 </div>
 
@@ -4814,12 +4844,14 @@ function i18nToggleLang(){
   </div>
   <!-- 261117 수익 — 이긴 판의 기(氣)를 광고 한 편으로 2배 -->
   <button class="sbtn sec ck-adoffer" id="win-gi-ad" onclick="doubleGiByAd()" style="display:none;margin:0 0 8px"><i class="ic ic-ad"></i><span>광고 보고 이번 판 기(氣) 2배</span> <b id="win-gi-ad-val">+0</b></button>
+  <div id="win-day2" data-noi18n style="display:none;color:#93c5fd;font-size:13px;font-weight:700;margin-bottom:8px"></div>
   <!-- v9.2: 새 런 황금 강조 -->
   <div class="res-btns">
-  <button class="sbtn gold" onclick="adBreak(startRun)" style="animation:goldenPulse 1.4s ease-in-out infinite;font-size:20px;padding:16px 50px">새 런 시작</button>
+  <button class="sbtn gold" id="win-next-btn" data-noi18n onclick="adBreak(startRun)" style="animation:goldenPulse 1.4s ease-in-out infinite;font-size:20px;padding:16px 50px">새 런 시작</button>
+  <button class="sbtn sec map-go" data-noi18n onclick="adBreak(openMap)" style="margin-top:8px;font-size:15px">천명도로 가기</button>
   <button class="sbtn sec" onclick="shareResult()" style="margin-top:8px"><i class="ic ic-share"></i>결과 공유</button>
   <button class="sbtn sec" onclick="adBreak(goToStart)" style="font-size:11px;padding:6px 16px;margin-top:2px">메인으로</button>
-  <div class="xpromo" style="margin-top:10px;font-size:11px;color:#a5a0c8;text-align:center">앰지커머스의 다른 게임 <a href="https://play.google.com/store/apps/details?id=com.mgcommerce.jeongsi" style="color:#fcd34d;text-decoration:none;padding:12px 8px;display:inline-block">🏃 정시 퇴근</a><a href="https://play.google.com/store/apps/details?id=com.mgcommerce.fusionace" style="color:#7dd3fc;text-decoration:none;padding:12px 8px;display:inline-block">✈ FUSION ACE</a><a href="https://play.google.com/store/apps/details?id=com.mgcommerce.dokkaebi" style="color:#86efac;text-decoration:none;padding:12px 8px;display:inline-block">👹 도깨비 여행</a><a href="https://play.google.com/store/apps/details?id=com.mgcommerce.robotssireum" style="color:#93c5fd;text-decoration:none;padding:12px 8px;display:inline-block">🤖 로봇씨름</a><a href="https://play.google.com/store/apps/details?id=com.mgcommerce.donggeul" style="color:#fda4af;text-decoration:none;padding:12px 8px;display:inline-block">🍢 동글분식</a></div><!-- 261106 수익 — 세 게임 교차 홍보(스토어 페이지로) -->
+  <div class="xpromo" style="margin-top:10px;text-align:center"><button type="button" class="xp-btn" onclick="openXpromo()"><span class="xp-mini"><img src="assets/xp_jeongsi.png" alt=""><img src="assets/xp_fusionace.png" alt=""><img src="assets/xp_dokkaebi.png" alt=""><img src="assets/xp_robotssireum.png" alt=""><img src="assets/xp_donggeul.png" alt=""></span><span>앰지커머스의 다른 게임</span> ▸</button></div><!-- 261106 수익 — 세 게임 교차 홍보(스토어 페이지로) -->
   </div>
 </div>
 
@@ -5374,6 +5406,24 @@ const PT_NAME_KO = {line:'음양(陰陽)', color:'태극(太極)', cross:'팔괘
   '.be-nm{font-family:"Noto Serif KR",serif;font-weight:900;font-size:13px;color:#ffd76a;margin-top:4px}',
   '.be-lv{font-size:11px;color:#86efac;font-weight:800;margin-top:2px}',
   '.be-ps{font-size:11px;color:#c4b5fd;margin-top:4px;line-height:1.35;min-height:28px}',
+  '.be-feed{margin-top:6px;width:100%;min-height:34px;border:1px solid rgba(125,211,252,.55);border-radius:10px;background:rgba(56,189,248,.12);color:#bae6fd;font-size:11px;font-weight:800;font-family:inherit;cursor:pointer}',
+  '.be-feed.lack{opacity:.6}',
+  '.be-awk{margin-top:6px;font-size:11px;font-weight:900;color:#fde68a;letter-spacing:1px}',
+  '.be-card.awk{border-color:#fbbf24!important;box-shadow:0 0 14px rgba(251,191,36,.55),inset 0 0 18px rgba(251,191,36,.12)}',
+  '.be-gem{margin:-4px 0 8px;font-size:13px;font-weight:800;color:#7dd3fc}',
+  '.gem-ad-btn{display:block;margin:0 auto 10px;padding:9px 16px;border-radius:12px;border:1px solid rgba(125,211,252,.55);background:linear-gradient(180deg,rgba(14,165,233,.28),rgba(3,105,161,.22));color:#e0f2fe;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;box-shadow:0 0 14px rgba(56,189,248,.18)}',
+  '.gem-ad-btn small{font-weight:600;color:#93c5fd}',
+  '.gem-ad-btn:disabled{opacity:.5;cursor:default;box-shadow:none}',
+  '.gem-ad-btn.iap-gad{width:100%;margin:0 0 10px;padding:12px 14px}',
+  '#gem-short-ov{position:fixed;inset:0;z-index:640;background:rgba(8,5,18,.72);display:flex;align-items:center;justify-content:center;padding:20px}',
+  '#gem-short-ov .gs-card{width:min(320px,100%);background:#1b1633;border:1px solid rgba(214,165,60,.55);border-radius:16px;padding:18px 16px 14px;text-align:center}',
+  '#gem-short-ov .gs-t{font-weight:900;font-size:16px;color:#fde68a;margin-bottom:4px}',
+  '#gem-short-ov .gs-s{font-size:12px;color:#a5a0c8;margin-bottom:14px}',
+  '#gem-short-ov .gs-b{display:block;width:100%;margin:0 0 9px;box-sizing:border-box}',
+  '#gem-short-ov .gs-shop{padding:11px;border-radius:12px;border:1px solid rgba(232,176,58,.55);background:linear-gradient(180deg,#3b2a0c,#24180a);color:#fde68a;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}',
+  '#gem-short-ov .gs-x{padding:9px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#c4b5fd;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;margin:0}',
+  '#iljin-fortune{grid-column:1/-1;flex:1 0 100%;width:100%;box-sizing:border-box;margin:2px auto 8px;max-width:340px;font-size:12px;line-height:1.45;color:#cbd5e1;text-align:center}',
+  '#iljin-fortune b{font-family:"Noto Serif KR",serif;font-size:14px}',
   '.be-close{margin:4px auto 22px;padding:11px 40px;border:none;border-radius:50px;background:linear-gradient(135deg,#7c3aed,#9333ea);color:#fff;font-weight:700;font-size:14px;cursor:pointer}',
   '.weekly-box{margin:4px 0 8px;padding:8px;background:var(--glass-bg);border:1px solid rgba(168,85,247,.3);border-radius:var(--r-chip);max-width:340px;width:100%}',
   '.wq-title{font-size:12px;color:#c4b5fd;font-weight:700;margin-bottom:5px;text-align:left}',
@@ -6056,18 +6106,19 @@ function openBeastEquip(){
       var bo = _beastByfId(id), p = BEAST_PASS[id], lv = beastLv(id);
       var on = equippedBeasts.indexOf(id) >= 0;
       var rk = beastRarity(id), ri = RARITY_INFO[rk];
-      cards += '<div class="be-card' + (on ? ' on' : '') + '" style="border-color:' + ri.color + (on?'':'55') + '" onclick="toggleBeastEquip(' + id + ')">'
+      cards += '<div class="be-card' + (on ? ' on' : '') + ((beastLevels[id] || 0) >= 5 ? ' awk' : '') + '" style="border-color:' + ri.color + (on?'':'55') + '" onclick="toggleBeastEquip(' + id + ')">'
         + '<div class="be-emo">' + bossSealHTML(bo, 'be-seal') + '</div>'
         + '<div class="be-nm">' + bo.name + '</div>'
         + '<div style="font-size:10px;font-weight:900;color:' + ri.color + '">' + ri.label + '</div>'
         + '<div class="be-lv">Lv.' + lv + (lv >= 5 ? ' MAX' : '') + (on ? ' · 장착 중' : '') + '</div>'
         + '<div class="be-ps">' + (p ? p.d(lv) : '') + '</div>'
+        + _beastFeedHTML(id)
         + '</div>';
     });
   }
   var ov = document.createElement('div'); ov.id = 'beast-equip-ov';
   ov.innerHTML = '<div class="be-wrap">'
-    + '<div class="be-title">🐉 봉인 신수 장착</div>'
+    + '<div class="be-title">🐉 봉인 신수 장착</div>' + '<div class="be-gem">💎 ' + (gems || 0) + '</div>' + (owned.length ? _gemAdBtnHTML('be-gad') : '')
     + '<div class="be-sub">격파한 신수를 데리고 싸운다 · 같은 신수를 또 꺾으면 Lv 강화 (최대 5)<br>슬롯 ' + equippedBeasts.length + '/2 사용 중' + (maxSlot < 2 ? ' — 신수 ' + BEAST_SLOT2_NEED + '종 수집 시 해금 (현재 ' + owned.length + '종)' : '') + '</div>'
     + '<div class="be-slots">' + slots + '</div>'
     + (function(){ var sb = beastSetBonus(); if (sb) return '<div style="margin:2px 0 10px;font-size:12px;font-weight:800;color:#fbbf24">✨ 세트 효과 [' + sb.n + '] — ' + sb.d + '</div>'; if (maxSlot >= 2 && equippedBeasts.length >= 2) return ''; if (maxSlot >= 2) return '<div style="margin:2px 0 10px;font-size:11px;color:#9a93c0;font-weight:600">💡 2체 장착 시 오행 궁합 세트 효과! (상생=피해↑ · 상극=방어↑ · 동일=원소↑)</div>'; return ''; })()
@@ -6076,6 +6127,89 @@ function openBeastEquip(){
   document.body.appendChild(ov);
 }
 function closeBeastEquip(){ var o = document.getElementById('beast-equip-ov'); if (o) o.remove(); try { updateBeastBadge(); } catch(e) {} }
+/* 19.7 — 신수 공양: 젬으로 신수 Lv+1(최대 5). 격파로 오르는 길은 그대로, 젬은 빠른 길. Lv5 = 각성(금빛 카드) */
+var BEAST_FEED_COST = [0, 40, 70, 110, 160];   // 지금 Lv → 다음 Lv 비용(Lv1→2 40 … Lv4→5 160)
+function _L(ko, en){ return (typeof LANG !== 'undefined' && LANG === 'en') ? en : ko; }
+function _beastFeedHTML(id){
+  var base = (beastLevels && beastLevels[id]) || 0;
+  if (base >= 5) return '<div class="be-awk">★ ' + _L('각성', 'Awakened') + '</div>';
+  var c = BEAST_FEED_COST[base] || 0;
+  return '<button type="button" class="be-feed' + ((gems || 0) < c ? ' lack' : '') + '" onclick="event.stopPropagation();feedBeast(' + id + ')">💎' + c + ' ' + _L('공양', 'Offer') + ' → Lv.' + (base + 1) + '</button>';
+}
+function feedBeast(id){
+  id = parseInt(id, 10);
+  var base = (beastLevels && beastLevels[id]) || 0;
+  if (!base || base >= 5) return;
+  var c = BEAST_FEED_COST[base], bo = _beastByfId(id);
+  if ((gems || 0) < c) { openGemShortSheet(c); return; }   /* 19.8 — 부족하면 「광고로 젬 / 상점」 고르는 창 */
+  gems -= c;
+  beastLevels[id] = base + 1;
+  save();
+  try { playSound(base + 1 >= 5 ? 'stage_clear' : 'seal_pick'); } catch(e) {}
+  showToast(base + 1 >= 5 ? _L('★ ' + (bo ? bo.name : '') + ' 각성! (Lv.5)', '★ ' + (bo ? bo.name : '') + ' Awakened! (Lv.5)')
+                          : _L('🐉 공양 완료 — ' + (bo ? bo.name : '') + ' Lv.' + (base + 1), '🐉 Offering done — ' + (bo ? bo.name : '') + ' Lv.' + (base + 1)));
+  openBeastEquip();
+  try { updateBeastBadge(); } catch(e) {}
+}
+/* 19.8 수익 — 광고 보고 젬 +15 (하루 5번). 공양으로 젬 쓸 곳이 생겼는데 무료로 젬 얻는 길이 없어 보상형 노출이 0에 가까웠다(AdMob 7일 노출 2). 신수 창·상점·젬 부족 창에서 부른다 */
+var GEM_AD_AMT = 15, GEM_AD_MAX = 5, GEM_AD_KEY = 'cheonki.gemAd';
+function _gemAdLeft(){ try { var o = JSON.parse(localStorage.getItem(GEM_AD_KEY)) || {}; return o.d === todayStr() ? Math.max(0, GEM_AD_MAX - (o.n | 0)) : GEM_AD_MAX; } catch(e) { return GEM_AD_MAX; } }
+function _gemAdBtnHTML(cls){
+  var left = _gemAdLeft();
+  if (!left) return '<button type="button" class="gem-ad-btn ' + (cls || '') + '" disabled>' + _L('📺 오늘 무료 젬 다 받음 — 내일 또!', '📺 Free gems done for today — back tomorrow!') + '</button>';
+  return '<button type="button" class="gem-ad-btn ' + (cls || '') + '" onclick="event.stopPropagation();watchAdForGems(this)">' + (hasAdFree() ? '🎁 ' : '📺 ') + _L((hasAdFree() ? '' : '광고 보고 ') + '무료 젬 +' + GEM_AD_AMT, (hasAdFree() ? '' : 'Watch ad: ') + 'Free gems +' + GEM_AD_AMT) + ' <small>(' + left + '/' + GEM_AD_MAX + ')</small></button>';
+}
+function watchAdForGems(btn){
+  if (!_gemAdLeft()) return;
+  if (btn) btn.disabled = true;
+  showRewardedAd(function(){
+    if (!_gemAdLeft()) return;
+    var t = todayStr(), o; try { o = JSON.parse(localStorage.getItem(GEM_AD_KEY)) || {}; } catch(e) { o = {}; }
+    if (o.d !== t) o = {d: t, n: 0};
+    o.n = (o.n | 0) + 1; try { localStorage.setItem(GEM_AD_KEY, JSON.stringify(o)); } catch(e) {}
+    gems = (gems || 0) + GEM_AD_AMT; save();
+    try { window.__runSawAd = true; } catch(e) {}
+    try { playSound('coin'); } catch(e) {}
+    showToast(_L('💎 젬 +' + GEM_AD_AMT + ' (보유 ' + gems + ')', '💎 Gems +' + GEM_AD_AMT + ' (have ' + gems + ')'));
+    var sh = document.getElementById('gem-short-ov'); if (sh) sh.remove();
+    if (document.getElementById('beast-equip-ov')) openBeastEquip();
+    if (document.getElementById('iap-overlay')) openIapShop();
+  }, function(){ if (btn) btn.disabled = false; });
+}
+function openGemShortSheet(need){
+  var old = document.getElementById('gem-short-ov'); if (old) old.remove();
+  var lack = need - (gems || 0);
+  var shopOK = (typeof IAP_ENABLED !== 'undefined' && IAP_ENABLED && typeof openIapShop === 'function');
+  var ov = document.createElement('div'); ov.id = 'gem-short-ov';
+  ov.onclick = function(e){ if (e.target === ov) ov.remove(); };
+  ov.innerHTML = '<div class="gs-card">'
+    + '<div class="gs-t">💎 ' + _L('젬이 ' + lack + ' 모자라요', 'You need ' + lack + ' more gems') + '</div>'
+    + '<div class="gs-s">' + _L('필요 ' + need + ' · 보유 ' + (gems || 0), 'Need ' + need + ' · Have ' + (gems || 0)) + '</div>'
+    + _gemAdBtnHTML('gs-b')
+    + (shopOK ? '<button type="button" class="gs-b gs-shop" onclick="document.getElementById(\'gem-short-ov\').remove();closeBeastEquip();openIapShop()">' + _L('🛒 상점에서 젬 받기', '🛒 Get gems in the shop') + '</button>' : '')
+    + '<button type="button" class="gs-b gs-x" onclick="document.getElementById(\'gem-short-ov\').remove()">' + _L('닫기', 'Close') + '</button>'
+    + '</div>';
+  document.body.appendChild(ov);
+}
+/* 19.7 — 오늘의 내 운세:내 용신·기신과 오늘 일진(오행)의 관계 → 일진 보스 난이도·보상. 사주를 넣은 사람만(넣으라는 안내가 곧 사주 입력 유도) */
+function myFortune(){
+  try {
+    if (!sajuInput || !yongShin || typeof iljin === 'undefined' || !iljin) return null;
+    if (iljin === yongShin) return {lv:'大吉', c:'#fde047', ko:'용신의 날 — 보스 체력 -15%, 보너스 기 +10', en:'Day of your Yongsin — boss HP -15%, bonus Qi +10', hp:-0.15, atk:0, gi:10, gem:0};
+    if (OHANG.sheng[iljin] === yongShin) return {lv:'吉', c:'#86efac', ko:'오늘 기운이 용신을 돕는다 — 보스 체력 -8%, 보너스 기 +5', en:'Today feeds your Yongsin — boss HP -8%, bonus Qi +5', hp:-0.08, atk:0, gi:5, gem:0};
+    if (iljin === giShin || OHANG.ke[iljin] === yongShin) return {lv:'凶', c:'#fca5a5', ko:'기운이 꺾이는 날 — 보스 공격 +15%, 깨면 기 +15 · 젬 +5', en:'Your energy is checked today — boss ATK +15%, win for Qi +15 · gems +5', hp:0, atk:0.15, gi:15, gem:5};
+    return {lv:'平', c:'#c4b5fd', ko:'고요한 날 — 평소대로 겨룬다', en:'A calm day — a fair fight', hp:0, atk:0, gi:0, gem:0};
+  } catch(e) { return null; }
+}
+function updateMyFortune(){
+  var el = document.getElementById('iljin-fortune'); if (!el) return;
+  var btn = document.getElementById('iljin-boss-btn');
+  if (!btn || btn.style.display === 'none' || dailyIljinBossDone) { el.style.display = 'none'; return; }
+  el.style.display = '';
+  var f = myFortune();
+  if (!f) { el.innerHTML = _L('🔮 사주를 넣으면 「오늘의 내 운세」가 열립니다 — 운세에 따라 일진 보스가 달라져요', '🔮 Enter your Saju to unlock "My Fortune Today" — it changes the daily boss'); return; }
+  el.innerHTML = _L('오늘의 내 운세 ', 'My fortune today ') + '<b style="color:' + f.c + '">' + f.lv + '</b> · ' + _L(f.ko, f.en);
+}
 
 function save() {
   try {
@@ -6207,7 +6341,7 @@ function hasSaved() {
    대상 키: SAVE_KEY(chunkgi_v8) + RUN_KEY(chunkgi_run_v1) + shownHints_v89(부가, 없어도 무해).
    포맷: {_bak:'chunkgi', v:1, ts, data:{키:원본문자열}} → JSON → base64(UTF-8 안전 인코딩).
 ════════════════════════════════════════ */
-const BACKUP_KEYS = [SAVE_KEY, RUN_KEY, 'shownHints_v89', 'chunkgi_rand_ys'];   // 7차 QA N7-3: 사주 없는 용신도 새 기기로
+const BACKUP_KEYS = [SAVE_KEY, RUN_KEY, 'shownHints_v89', 'chunkgi_rand_ys', 'cheonki.map.v1', 'cheonki.day2.v1'];   // 7차 QA N7-3: 사주 없는 용신도 새 기기로
 const BACKUP_TAG = 'chunkgi'; // 손상/타 앱 데이터 구분용 태그
 function _b64EncodeUtf8(str){
   // btoa는 latin1만 지원 → UTF-8(한글 포함) 안전 인코딩
@@ -6441,14 +6575,17 @@ function getAudioCtx() {
    오행별 맞추기: 火=불, 水=물, 木=바람, 金=쇠, 土=땅 소리. 받기 전·file:// 미리보기에선 조용히 합성음만 난다.
    전부 _sfxBus → _masterOut 를 지난다. 같은 소리는 70ms 안에 다시 안 내고, 동시에 6개까지만.
 ════════════════════════════════════════ */
-const SMP_NAMES = ['m_fire1','m_fire2','m_water1','m_water2','m_wood1','m_wood2','m_metal1','m_metal2','m_earth1','m_earth2','hit1','hit2','ult','boss_down','boss_in','power','skill','shield'];
-const SMP_GAIN = { match: 0.30, combo: 0.26, hit: 0.42, ultimate: 0.50, stage_clear: 0.48, boss_intro: 0.40, power_use: 0.34, skill: 0.30 };
+const SMP_NAMES = ['m_fire1','m_fire2','m_water1','m_water2','m_wood1','m_wood2','m_metal1','m_metal2','m_earth1','m_earth2','hit1','hit2','ult','boss_down','boss_in','power','skill','shield',
+  /* 261128 판타지 GUI 소리(구매 에셋 변환, OGG): 오행 기술 마법·보스 등장 북·보상 동전 */
+  'magic1.ogg','magic2.ogg','magic3.ogg','drum1.ogg','drum2.ogg','coin1.ogg','coin2.ogg'];
+const SMP_GAIN = { match: 0.30, combo: 0.26, hit: 0.42, ultimate: 0.50, stage_clear: 0.48, boss_intro: 0.40, power_use: 0.34, skill: 0.30, yongshin: 0.30, coin: 0.36 };
 var __smp = {}, __smpTried = false, __smpLast = {}, __smpLive = 0;
 function _smpLoad(ctx){
   if (__smpTried || !ctx) return; __smpTried = true;
   if (location.protocol === 'file:' || typeof fetch !== 'function') return;
-  SMP_NAMES.forEach(function(n){
-    fetch('sfx/' + n + '.mp3').then(function(r){ if (!r.ok) throw 0; return r.arrayBuffer(); })
+  SMP_NAMES.forEach(function(f){
+    var n = f.split('.')[0], file = f.indexOf('.') > 0 ? f : f + '.mp3';
+    fetch('sfx/' + file).then(function(r){ if (!r.ok) throw 0; return r.arrayBuffer(); })
       .then(function(b){ return new Promise(function(ok, no){ ctx.decodeAudioData(b, ok, no); }); })
       .then(function(buf){ __smp[n] = buf; }).catch(function(){});
   });
@@ -6477,9 +6614,11 @@ function _smpLayer(ctx, type, el, lvl){
   else if (type === 'hit') _smpPlay(ctx, 'hit' + v, G, 0.95 + Math.random() * 0.1);
   else if (type === 'ultimate') _smpPlay(ctx, 'ult', G, 1);
   else if (type === 'stage_clear') _smpPlay(ctx, 'boss_down', G, 1);
-  else if (type === 'boss_intro') _smpPlay(ctx, 'boss_in', G, 1);
+  else if (type === 'boss_intro') { _smpPlay(ctx, 'boss_in', G, 1); _smpPlay(ctx, 'drum' + v, G * 0.8, 1); }
   else if (type === 'power_use') { _smpPlay(ctx, 'power', G, 1); _smpPlay(ctx, 'shield', G * 0.6, 1.05, 0.02); }
-  else if (type === 'skill') _smpPlay(ctx, 'skill', G, 1);
+  else if (type === 'skill') { _smpPlay(ctx, 'skill', G, 1); _smpPlay(ctx, 'magic' + (1 + Math.floor(Math.random() * 3)), G * 0.55, 1, 0.03); }
+  else if (type === 'yongshin') _smpPlay(ctx, 'magic' + (1 + Math.floor(Math.random() * 3)), G, 0.97 + Math.random() * 0.06);
+  else if (type === 'coin') _smpPlay(ctx, 'coin' + v, G, 0.97 + Math.random() * 0.06);
 }
 
 /* ──────────────────────────────────────────────
@@ -7746,7 +7885,14 @@ function spawnPowerBeam(r, c, color) {
    (낱개 타격 효과는 블룸 없이 구우면 너무 흐려서 넣지 않았다 — 타격은 녹음 소리만 더한다) */
 const CKFX = {
   circ_fire:{f:18,c:6,ms:50,s:1.7}, circ_water:{f:18,c:6,ms:50,s:1.7}, circ_wood:{f:18,c:6,ms:50,s:1.7},
-  circ_metal:{f:18,c:6,ms:50,s:1.7}, circ_earth:{f:18,c:6,ms:50,s:1.7}, seal_taeguk:{f:18,c:6,ms:55,s:1.9}
+  circ_metal:{f:18,c:6,ms:50,s:1.7}, circ_earth:{f:18,c:6,ms:50,s:1.7}, seal_taeguk:{f:18,c:6,ms:55,s:1.9},
+  /* 19.4 — 원소 타격(용신 공격·약점 적중): 낱개 타격을 에너지 중심으로 잘라 키우고 번짐 빛·먹 테두리·한지 결을 입혀 다시 살림(tools/fx2d.py) */
+  hit_fire:{f:12,c:6,ms:45,s:1.75,bl:1}, hit_water:{f:12,c:6,ms:45,s:2.05,bl:1}, hit_wood:{f:7,c:7,ms:62,s:2.1,bl:1},
+  hit_metal:{f:12,c:6,ms:45,s:1.75,bl:1}, hit_earth:{f:12,c:6,ms:45,s:1.75,bl:1},   // 보이는 빛이 초상보다 1.3배쯤 넘치게(조율 판정 261130) — 시트 가장자리는 원형으로 비어 있어 칸의 약 75%가 보임
+  /* 19.4 — 보스 등장: 금빛 태양 소용돌이(인트로 초상 둘레, 화면 덧칠 아닌 밝히기) */
+  aura_sun:{f:12,c:6,ms:70,s:1.85,bl:1},
+  /* 19.4 — 승급: Buff white twist 를 비스듬히 내려다보게 구워 금빛으로(솟아오르는 고리) */
+  rank_up:{f:8,c:5,ms:90,s:3.4,bl:1}
 };
 var __ckfxImg = {}, __ckfxTried = false, __ckfxLive = 0;
 function _ckfxPre(){
@@ -7755,7 +7901,7 @@ function _ckfxPre(){
   __ckfxTried = true;
   Object.keys(CKFX).forEach(function(k){ var im = new Image(); im.onload = function(){ __ckfxImg[k] = im; }; im.src = 'fx/' + k + '.webp'; });
 }
-function ckFx(name, anchor, mul, z){
+function ckFx(name, anchor, mul, z, under){   // under: 이 부모 안 맨 뒤에 깐다(초상 뒤 후광 — 얼굴을 덮지 않게)
   try {
     if (_lowfxOn()) return;
     var m = CKFX[name], im = __ckfxImg[name];
@@ -7768,8 +7914,11 @@ function ckFx(name, anchor, mul, z){
     var lx = Math.round(Math.max(4, Math.min(innerWidth - sz - 4, r.left + r.width / 2 - sz / 2)));   // QA: 왼쪽 밖으로 17px 잘렸다 → 화면 안으로
     var d = document.createElement('div'); d.className = 'ckfx';
     d.style.cssText = 'position:fixed;pointer-events:none;z-index:' + (z || 290) + ';width:' + sz + 'px;height:' + sz + 'px;left:' + lx + 'px;top:' + Math.round(r.top + r.height / 2 - sz / 2) + 'px;'
-      + 'background-image:url(' + im.src + ');background-repeat:no-repeat;background-size:' + (m.c * sz) + 'px ' + (rows * sz) + 'px;background-position:0 0;will-change:background-position';
-    document.body.appendChild(d); __ckfxLive++;
+      + 'background-image:url(' + im.src + ');background-repeat:no-repeat;background-size:' + (m.c * sz) + 'px ' + (rows * sz) + 'px;background-position:0 0;will-change:background-position'
+      + (m.bl ? ';mix-blend-mode:screen' : '');
+    if (under) { var ur = under.getBoundingClientRect(); d.style.position = 'absolute'; d.style.zIndex = '0'; d.style.left = Math.round(r.left - ur.left + r.width / 2 - sz / 2) + 'px'; d.style.top = Math.round(r.top - ur.top + r.height / 2 - sz / 2) + 'px'; under.insertBefore(d, under.firstChild); }
+    else document.body.appendChild(d);
+    __ckfxLive++;
     var i = 0, done = false;
     var end = function(){ if (done) return; done = true; __ckfxLive = Math.max(0, __ckfxLive - 1); try { d.remove(); } catch(e) {} };
     var step = function(){ if (done) return; i++; if (i >= m.f) { end(); return; } d.style.backgroundPosition = (-(i % m.c) * sz) + 'px ' + (-Math.floor(i / m.c) * sz) + 'px'; setTimeout(step, m.ms); };
@@ -8185,6 +8334,7 @@ function _syncHomeGroups(){
   }
 }
 function _renderProgressiveUnlock(){
+  try { renderMapCard(); } catch(e) {}   /* 20.0 */
   var grp = document.getElementById('progressive-unlock-group');
   var hint = document.getElementById('progressive-unlock-hint');
   var unlocked = hasEverCleared();
@@ -8356,7 +8506,7 @@ function ckConfirmCancel(){
 }
 /* 일시정지 「🏠 메인으로 (이 판 포기)」 */
 function askLeaveRun(){
-  var side = (window.__iljinBossRun || window.__duelRun);
+  var side = ((window.__iljinBossRun && !window.__mapRun) || window.__duelRun);   // 20.0 천명도는 운기를 쓰니 일반 판 안내
   ckConfirm(side ? '이 도전을 그만두고 메인으로 갈까요?' : '이 판을 포기하고 메인으로 갈까요?\n이번 판에 쓴 운기 1은 돌아오지 않습니다.', '메인으로', function(){
     /* 4.5 C4④ (9차 N9-7): 「이 판 포기」라고 해 놓고 판이 남아 이어하기로 돌아왔다 — 일반 판일 때만 저장을 지운다.
        일진·심연·대결 중의 RUN_KEY 는 그 전에 하던 일반 판이라 지우면 안 된다(8차 N8-2·9차 N9-3과 같은 판정) */
@@ -8390,6 +8540,9 @@ function onAndroidBack(){
     if (sj && sj.style.display === 'flex') { cancelSaju(); return; }
     /* 261009 S-7 — 대결 결과에서 뒤로 = 닫기(예전엔 보이지 않는 일시정지가 열렸다). 승리·패배·봉인 선택은 무반응 */
     if (document.getElementById('s-duel-result')) { closeDuelResult(); return; }
+    if (document.getElementById('mp-sheet')) { closeMapSheet(); return; }
+    if (document.getElementById('s-map-res')) { mapBack(); return; }
+    if (document.getElementById('s-map')) { mapHome(); return; }
     var rs = ['s-win', 's-over', 's-seal'];
     for (var j = 0; j < rs.length; j++) { var re = document.getElementById(rs[j]); if (re && re.style.display === 'flex') { try { showToast(rs[j] === 's-seal' ? '봉인을 하나 골라 주세요' : (rs[j] === 's-win' ? '아래 버튼으로 이어가세요' : '아래 버튼으로 다시 도전하거나 메인으로 가세요')); } catch(e) {} return; } }   // 261013 N5-3: 승리·패배에서도 뒤로가 무반응이라 안내 토스트   // 261013 N4-11: 봉인 선택에서 뒤로가 아무 반응이 없었다
     var st = document.getElementById('s-start');
@@ -8446,11 +8599,11 @@ function openFriendSaju(){
   closeFriendSaju();
   var ov=document.createElement('div'); ov.id='friend-saju-ov'; ov.className='screen'; ov.style.display='flex'; ov.style.zIndex='560';
   ov.innerHTML=[
-    '<h1 style="color:#c084fc;font-size:24px;margin-bottom:4px">☯ 지인 사주 풀이</h1>',
-    '<p style="color:#cbd5e1;font-size:13px;max-width:300px;text-align:center">친구·연인·부모님 생일로 용신을 봐주세요 (재미·공유용)</p>',
+    '<h1 style="color:#c084fc;font-size:24px;margin-bottom:4px">☯ 오행 궁합 보기</h1>',
+    '<p style="color:#cbd5e1;font-size:13px;max-width:300px;text-align:center">친구·연인·가족 생일로 나와의 오행 궁합을 봐요 (재미용)</p>',
     '<input id="fs-name" placeholder="이름 (예: 우리딸)" style="font-size:15px;padding:8px 12px;min-height:44px;box-sizing:border-box;border-radius:8px;border:1px solid #555;background:#1e1b2e;color:#fff;margin:4px;width:210px;text-align:center">',
     '<div style="display:flex;gap:8px;margin:4px"><input id="fs-m" type="number" inputmode="numeric" placeholder="월" min="1" max="12" style="width:74px;min-height:44px;box-sizing:border-box;font-size:15px;padding:8px;border-radius:8px;border:1px solid #555;background:#1e1b2e;color:#fff;text-align:center"><input id="fs-d" type="number" inputmode="numeric" placeholder="일" min="1" max="31" style="width:74px;min-height:44px;box-sizing:border-box;font-size:15px;padding:8px;border-radius:8px;border:1px solid #555;background:#1e1b2e;color:#fff;text-align:center"></div>',
-    '<button class="sbtn gold" onclick="computeFriendSaju()" style="margin-top:6px">사주 보기</button>',
+    '<button class="sbtn gold" onclick="computeFriendSaju()" style="margin-top:6px">궁합 보기</button>',
     '<div id="fs-result" style="display:none;margin-top:10px;background:rgba(0,0,0,.35);padding:14px 18px;border-radius:12px;max-width:300px;text-align:center"></div>',
     '<button class="sbtn sec" onclick="closeFriendSaju()" style="margin-top:8px;font-size:12px">닫기</button>'
   ].join('');
@@ -8466,24 +8619,55 @@ function computeFriendSaju(){
   var z=calcZodiac(m,d); var el=z.yongShin;
   var han=(typeof ELEM_HAN!=='undefined')?ELEM_HAN[el]:''; var ko=(typeof ELEM_MAP!=='undefined'&&ELEM_MAP[el])?ELEM_MAP[el].ko:'';
   var r=document.getElementById('fs-result'); r.style.display='block';
+  var nmH=nm.replace(/[&<>"]/g,''), gh=_gunghap(yongShin,el,m*31+d);
   r.innerHTML='<div style="font-size:22px;font-weight:900;color:#fbbf24">'+han+' '+ko+'</div>'+
-    '<div style="margin:6px 0;color:#e5e7eb;font-weight:700">'+(nm?nm+'님의':'그분의')+' 용신</div>'+
+    '<div style="margin:6px 0;color:#e5e7eb;font-weight:700">'+(nmH?nmH+'님의':'그분의')+' 용신</div>'+
     '<div style="color:#cbd5e1;font-size:13px;line-height:1.5">'+FRIEND_VERDICT[el]+'</div>'+
-    '<button class="sbtn sec" style="margin-top:10px;font-size:12px" onclick="shareFriendSaju()">📋 결과 공유/복사</button>';
-  window.__fsLast={nm:nm,el:el};
+    (gh?'<div id="fs-gunghap" data-noi18n style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(251,191,36,.3)">'+
+      '<div style="color:#e5e7eb;font-size:13px;font-weight:700">'+_L('나와의 오행 궁합','Our Five-Element match')+' '+ELEM_HAN[yongShin]+' × '+han+'</div>'+
+      '<div style="font-size:30px;font-weight:900;color:#f0abfc;line-height:1.3">'+gh.p+_L('점','%')+'</div>'+
+      '<div style="color:#fde68a;font-size:14px;font-weight:800">'+gh.n+'</div>'+
+      '<div style="color:#cbd5e1;font-size:13px;line-height:1.5;margin-top:2px">'+gh.d+'</div></div>'
+      :'<button class="sbtn gold" data-noi18n style="margin-top:12px;font-size:14px" onclick="closeFriendSaju();resetSaju()">'+_L('내 사주 넣고 궁합 점수 보기','Add my Saju to see our match')+'</button>')+
+    '<button class="sbtn gold" data-noi18n style="margin-top:12px;font-size:14px" onclick="shareFriendSaju()">'+(gh?_L('궁합 결과 보내기','Send our match'):_L('결과 보내기','Send result'))+'</button>';
+  window.__fsLast={nm:nm,el:el,gh:gh};
+}
+/* 19.10 오행 궁합 — 나의 용신과 상대 용신의 상생·상극 관계(재미용). 같은 두 사람이면 늘 같은 점수 */
+function _gunghap(me,el,seed){
+  if(!me||!el||!ELEM_HAN[me]||!ELEM_HAN[el]) return null;
+  var k=(seed|0)%5;
+  if(me===el) return {p:81+k,n:_L('닮은꼴 사이','Two of a kind'),d:_L('말 안 해도 통하지만, 고집도 똑같아요.','You just get each other, stubborn streak included.')};
+  if(OHANG.sheng[me]===el) return {p:90+k,n:_L('내가 키워 주는 사이','You lift them up'),d:_L('내 기운이 상대를 살려요. 가끔은 받기도 하세요.','Your energy feeds theirs. Let them give back sometimes.')};
+  if(OHANG.sheng[el]===me) return {p:94+k,n:_L('나를 살려 주는 귀인','Your lucky person'),d:_L('곁에 두면 힘이 나는 사람이에요.','You feel stronger with them around.')};
+  if(OHANG.ke[me]===el) return {p:63+k,n:_L('내가 이기는 사이','You have the upper hand'),d:_L('져 주는 날이 있어야 오래가요.','Let them win now and then.')};
+  return {p:57+k,n:_L('꼼짝 못 하는 사이','They have your number'),d:_L('이상하게 이 사람한테는 약해져요.','Somehow you go soft around this one.')};
+}
+/* 19.10 공유 한 곳으로 — 앱은 안드로이드 공유창(WebView 엔 navigator.share 가 없어 친구 사주·대결은 복사만 됐다),
+   글 끝에 Play 설치 링크(utm 으로 어느 공유에서 왔는지 구분). 포털판은 스토어 링크 금지라 뺀다 */
+function _ckShare(text,from){
+  if(!CK_PORTAL) text+='\nhttps://play.google.com/store/apps/details?id=com.mgcommerce.cheonki&referrer='+encodeURIComponent('utm_source=cheonki_share&utm_medium=friend&utm_campaign='+from);
+  var title=_L('천기누설','Cheonki'), C=window.Capacitor, SH=C&&C.Plugins&&C.Plugins.Share;
+  function copy(){
+    try{ navigator.clipboard.writeText(text).then(function(){ showToast('복사됨! 붙여넣기로 공유'); }).catch(function(){ showToast(_L('공유하지 못했습니다','Could not share')); }); }
+    catch(e){ showToast(_L('공유하지 못했습니다','Could not share')); }
+  }
+  function fail(e){ if(!/cancel|abort/i.test(String((e&&(e.name+' '+e.message))||e))) copy(); }   // 공유창을 그냥 닫은 건 실패가 아니다
+  if(SH&&C.isNativePlatform&&C.isNativePlatform()) SH.share({title:title,text:text,dialogTitle:_L('공유하기','Share')}).catch(fail);
+  else if(navigator.share) navigator.share({title:title,text:text}).catch(fail);
+  else copy();
 }
 function shareFriendSaju(){
   var f=window.__fsLast; if(!f) return;
-  var han=ELEM_HAN[f.el], ko=(ELEM_MAP[f.el]?ELEM_MAP[f.el].ko:'');
-  var msg=T('[천기누설] '+(f.nm?f.nm+'님':'그분')+' 사주 ✦ 용신 '+han+'('+ko+') — '+FRIEND_VERDICT[f.el]+' / 내 사주도 게임으로 → 천기누설');
-  try{ if(navigator.share){ navigator.share({text:msg}); return; } }catch(e){}
-  try{ navigator.clipboard.writeText(msg); if(typeof showToast==='function') showToast('복사됨! 붙여넣기로 공유'); return; }catch(e){}
-  if(typeof showToast==='function') showToast('공유 준비됨');
+  var han=ELEM_HAN[f.el], g=f.gh, me=ELEM_HAN[yongShin];
+  if(g) _ckShare(_L('☯ 나('+me+') × '+(f.nm||'너')+'('+han+') 오행 궁합 '+g.p+'점\n「'+g.n+'」 '+g.d+'\n너도 생일로 궁합 봐 봐 👉 천기누설',
+                    '☯ Me ('+me+') × '+(f.nm||'You')+' ('+han+'): '+g.p+'% Five-Element match\n"'+g.n+'" '+g.d+'\nTry yours in Cheonki 👉'),'gunghap');
+  else _ckShare(_L('☯ '+(f.nm?f.nm+'님':'너')+'의 오행은 '+han+'\n'+FRIEND_VERDICT[f.el]+'\n내 오행도 보기 👉 천기누설',
+                   '☯ '+(f.nm||'Your')+(f.nm?"'s":'')+' element: '+han+'\n'+T(FRIEND_VERDICT[f.el])+'\nFind yours in Cheonki 👉'),'saju');
 }
 /* 9차 QA N9-1·N9-2: 일진·무한 심연 표시가 그 모드를 떠날 때(포기·메인으로) 꺼지지 않아 다음 판까지 남았다
    (이어한 일반 판이 일진 보상으로 튕기고 저장 안 됨 / 새 판이 「무한 심연 2층」). 모드 밖으로 나가는 모든 길에서 정리한다 */
 function _clearModeFlags(){
-  try{ window.__iljinBossRun=false; window.__endlessRun=false; window.__duelRun=false; }catch(e){}
+  try{ window.__iljinBossRun=false; window.__endlessRun=false; window.__duelRun=false; window.__mapRun=null; }catch(e){}
 }
 /* 10차 QA N10-2: 일진 패배 화면의 「재도전」이 새 일반 판을 시작해, 하던 판이 확인 없이 지워지고 운기 1이 빠졌다 */
 function retryAfterLoss(){
@@ -8515,6 +8699,8 @@ function goToStart() {
   _clearModeFlags();
   __runTok++; window.__seq = 0; busy = false;   // 감사 S-3: 대결 뒤 busy 잠김 / 11차 N11-1: 떠난 판의 격파 연출이 뒤늦게 판을 진행하지 않게
   try{ if(typeof fmAbort==='function') fmAbort(); }catch(e){} // v12.1 드래그 잔여 타이머 정리
+  { var _sw9 = document.getElementById('s-win'), _rvw = !!window.__reviewAfterWin && !!_sw9 && _sw9.style.display === 'flex'; window.__reviewAfterWin = false;
+    if (_rvw) setTimeout(function(){ try { _ckReviewMaybe(); } catch(e) {} }, 900); }   /* 19.9 — 이긴 결과 화면에서 메인으로 온 직후에만 */
   hide('s-over'); hide('s-win'); hide('s-seal');
   try{ hideTurnBanner(); hideHpWarningBar(); }catch(e){}   // 14차 QA N14-4: 적 공격 중 떠나면 「💥 적 공격 진행 중」 띠가 다음 판까지 남았다
   stopBGM();
@@ -8564,16 +8750,17 @@ function startRun() {
   // v11.40 난이도 등급별 밸런스 테이블 (초급/중급 잡몹, 쉬움/중간/어려움 보스, 최종)
   // 보스 정체성(아트·약점·특수)은 유지하고 HP/ATK만 등급값으로 — 곡선을 의도대로 통제
   var TIERS = {
-    mob1:  {hp:500,  atk:4 },   // 초급 잡몹 (학습)
-    mob2:  {hp:760,  atk:8 },   // 중급 잡몹 (콤보 연습)
+    mob1:  {hp:650,  atk:3 },   // 초급 잡몹 (학습) — 19.9 c8: 500/4 → 650/3
+    mob2:  {hp:1300, atk:5 },   // 중급 잡몹 (콤보 연습) — 19.9 c8: 760/8 → 1300/5
     /* v14.2 (QA 260925 템포 4/10, 페이블 결정) — 보스당 1~3수로 끝나 퍼즐을 안 하게 됐다.
        어제는 완주율 축만 맞췄고 싸움 길이 축은 재지 않았다. ≈×1.55 로 3~5수 목표 */
-    easy:  {hp:1400, atk:11},   // 쉬운 보스 (900)
-    mid:   {hp:2000, atk:17},   // 중간 보스 (1300)
-    hard:  {hp:2600, atk:21},   // 어려움 보스 (1700) — atk 25→21: 충전 3 에서 7번째 보스 버틸 턴 8→9.5 (c6, 페이블)
-    finalB:{hp:2700, atk:28}    // 최종 보스 — c6: 32→28(비방어 5→6턴, 충전 3 에서 avg 의 5~6결정 흡수). — c3 측정(260925): 격턴 2회 공격(special all)+저주로 4턴 킬클럭, 풀피로 도달해 동전 던지기.
+    easy:  {hp:3800, atk:6 },   /* 19.9 c8 — 보스당 2~3수로 끝나 기믹·격노가 안 보였다. 체력↑·공격↓로 6~10수(측정 12/21: 보통 7.4수·첫 판 5/6, 초보 4/6, 2판째 오행대제 2/6) */    // 쉬운 보스 (900)
+    mid:   {hp:5400, atk:9 },     // 중간 보스 (1300)
+    hard:  {hp:6300, atk:12},     // 어려움 보스 (1700) — atk 25→21: 충전 3 에서 7번째 보스 버틸 턴 8→9.5 (c6, 페이블)
+    finalB:{hp:6800, atk:14}    // 최종 보스 — c6: 32→28(비방어 5→6턴, 충전 3 에서 avg 의 5~6결정 흡수). — c3 측정(260925): 격턴 2회 공격(special all)+저주로 4턴 킬클럭, 풀피로 도달해 동전 던지기.
                                 //   atk 32 → 5턴(약점 방어 시 8~9턴, 격노 10턴이 처음으로 시계 역할). hp 3000 은 회복까지 키워 원복(페이블)
   };
+  try { if (window.__TIERS_OVR) Object.assign(TIERS, window.__TIERS_OVR); } catch(e) {}   /* 19.9 측정 훅: 시뮬에서만 등급 수치 덮어쓰기 */
   function _T(b,k){ var t=TIERS[k]; return Object.assign({}, b, {maxHp:t.hp, atk:t.atk, _tier:k}); }
   var _seq = [
     _T(_nm(),'mob1'), _T(_nm(),'mob1'),
@@ -8586,6 +8773,9 @@ function startRun() {
   ];
   // v13.6 P2-3 — 신규 유저 첫 런 단축: 학습용 mob1 2→1 (튜토 포함 9전투→8전투). 2회차부터 원래 구성.
   if (totalRuns === 0) _seq.splice(1, 1);
+  /* 19.9 단계 해금 — 첫 완주 전에는 1장(어려운 보스)에서 판이 끝난다. 오행대제는 1장을 한 번 깬 뒤부터 등장 */
+  { var _finalOpen = false; try { _finalOpen = !!(achState && achState.ach_clear1) || !!window.__simForceFinal; } catch(e) {}
+    if (!_finalOpen) _seq.pop(); }
   if (!tutorialDone) { runBosses = [TUTO_BOSS].concat(_seq); }
   else { runBosses = _seq; }
 
@@ -8709,6 +8899,7 @@ function endlessUnlocked() { return hasEverCleared(); }
    HP 공식·4층 이후·일반 판·일진·대결은 그대로(_endlessScale 은 _endlessMakeFloorBoss 만 부른다) */
 const ENDLESS_ATK_EARLY = { 1: 22, 2: 25, 3: 27 };   // 봇 측정(보통 봇, 진행 세이브): 23·26·28 → 3층 돌파 7/20 이라 한 칸 더(설계서 1-6) → 22·25·27 단독 11/20(5층 5/20)
 function _endlessScale(floor) {
+  if (window.__SIM_ENDLESS) { const q = window.__SIM_ENDLESS, m = Math.pow(q.g || 1.14, floor - 1); return { hp: Math.round(q.hp * m), atk: (q.early && q.early[floor - 1]) || Math.round(q.atk * m) }; }   /* 측정 훅 */
   const hpBase = 1700, atkBase = 25; // 옛 하드 기준점(지금 TIERS.hard 는 2600/21 — 숫자는 안 바꿈)
   const mult = Math.pow(1.14, floor - 1); // 매 층 +14% 복리 상승 — 10층≈3.7배, 20층≈13배, 30층≈47배
   return { hp: Math.round(hpBase * mult), atk: ENDLESS_ATK_EARLY[floor] || Math.round(atkBase * mult) };
@@ -9006,6 +9197,7 @@ function showBossIntro(boss) {
       <div class="boss-intro-hint">탭하여 계속</div>
     `;
     document.body.appendChild(div);
+    try { var _bsw = div.querySelector('.boss-seal-wrap'); if (_bsw && !boss.mob) setTimeout(function(){ if (div.isConnected) ckFx('aura_sun', _bsw, 1, 0, _bsw.parentElement); }, 120); } catch(e) {}   // 19.4 보스 등장 금빛 소용돌이(진짜 보스만)
     // v11.65 P2 — 서사 대사가 있으면 읽을 시간 약간 추가
     // v13.6 P1-1 — 보스 인트로 탭 스킵: 무입력 시 기존 자동 타이머 동일 동작 유지
     let _done = false;
@@ -9824,7 +10016,7 @@ function _blockingOverlayVisible(){
     /* v13.5 안정성 P0-1: v12~v13대 신규 오버레이 워치독 사각지대 보강 */
     var ovIds=['first-win-reward','first-boss-complete','dogam-overlay','tutorial-overlay','prestige-overlay','season-overlay','iap-overlay','starter-offer-overlay','lifeqi-sheet-overlay','gem-revive-overlay','attend-overlay','beast-equip-ov','chest-ov'];
     for(var j=0;j<ovIds.length;j++){ if(document.getElementById(ovIds[j])) return true; }
-    var ids=['s-start','s-over','s-win','s-seal','s-saju','s-fate-unlock','s-intro','s-pause','s-duel-result','duel-vs','duel-match','s-meta-shop'];
+    var ids=['s-start','s-over','s-win','s-seal','s-saju','s-fate-unlock','s-intro','s-pause','s-duel-result','duel-vs','duel-match','s-meta-shop','s-map','s-map-res'];
     for(var i=0;i<ids.length;i++){ var el=document.getElementById(ids[i]); if(el && el.style && el.style.display && el.style.display!=='none') return true; }
   }catch(e){}
   return false;
@@ -10158,6 +10350,9 @@ async function cascade() {
         setTimeout(() => bg.remove(), 500);
         flt('⚡ 약점 적중!', null, '#fbbf24', 28);
         if (navigator.vibrate) navigator.vibrate(30);
+        /* 19.4 — 약점 원소 타격 효과(용신 공격과 같은 판이면 용신 쪽만 — 겹쳐 뭉개지지 않게) */
+        try { var _we = weakEl === 'any' ? Object.keys(cnt).sort(function(a, b){ return cnt[b] - cnt[a]; })[0] : weakEl;
+              if (CKFX['hit_' + _we] && !(yongshinCount >= 3)) ckFx('hit_' + _we, 'e-emoji', 1.15); } catch(e) {}
       }
       if (yongshinCount >= 3) {
         yongshinHitsThisBoss++;
@@ -10167,6 +10362,7 @@ async function cascade() {
         setTimeout(() => bg.remove(), 550);
         flt(`★ 용신 ${ELEM_HAN[yongShin]} 공격!`, null, '#fbbf24', 26);
         playSound('yongshin');
+        try { if (CKFX['hit_' + yongShin]) ckFx('hit_' + yongShin, 'e-emoji'); } catch(e) {}   // 19.4 원소 타격 효과(대기시간 0)
         if (navigator.vibrate) navigator.vibrate([20,40,30]);
       } else if (yongshinCount >= 1) {
         // 3매칭에 용신 1~2개 포함만 되어도 작은 피드백
@@ -10238,7 +10434,7 @@ async function cascade() {
 
     if (currentBoss.special === 'reflect' && dmg > 0) {
       // v15.0 — 반사 5%, 기준은 한 행동 피해 상한 적용 후 값
-      const _refBase = (!window.__endlessRun && !window.__duelRun && !window.__iljinBossRun && eMaxHp >= 1400) ? Math.max(0, Math.min(dmg, Math.round(eMaxHp * 0.50) - (window.__actDmg || 0))) : dmg;
+      const _refBase = (!window.__endlessRun && !window.__duelRun && (!window.__iljinBossRun || window.__mapRun) && eMaxHp >= 1400) ? Math.max(0, Math.min(dmg, Math.round(eMaxHp * 0.50) - (window.__actDmg || 0))) : dmg;
       const ref = Math.floor(_refBase * 0.05);
       pHp = Math.max(1, pHp - ref);
       if (ref > 0) bossHitTakenThisBoss = true; // v14.1 — 업적 #22 철벽 판정용
@@ -10527,7 +10723,7 @@ function _saveOnBossZero(wasAlive){
 function applyDmg(dmg, cn) {
   if (dmg <= 0) return;
   // v15.0 — 한 행동 피해 상한: 진짜 보스(최대 HP>=1400) 본 런에서 보스 최대 HP 의 50% (45% 측정 결과 avg 승률 40% → 50% 로 상향)
-  if (!window.__endlessRun && !window.__duelRun && !window.__iljinBossRun && eMaxHp >= 1400) {
+  if (!window.__endlessRun && !window.__duelRun && (!window.__iljinBossRun || window.__mapRun) && eMaxHp >= 1400) {
     const _left = Math.round(eMaxHp * 0.50) - (window.__actDmg || 0);
     if (dmg > _left) { dmg = Math.max(0, _left); window.__capHits = (window.__capHits || 0) + 1; }
     window.__actDmg = (window.__actDmg || 0) + dmg;
@@ -11495,7 +11691,8 @@ async function showFirstWinReward(boss, qiFull) {
     + '<div class="fbc-title">첫 신수 봉인!</div>'
     + '<div class="fwr-sub">' + josa(bName, '을', '를') + ' 꺾고 진짜 도사의 길에 올랐습니다</div>'
     + '<div class="fwr-reward">🎁 환영 보상 — ⚡ 기(氣) +5 · ' + (qiFull ? '💎 운기가 가득해 젬 +3' : '❤ 운기 +1') + '</div>'
-    + '<div class="fwr-goal">🎯 다음 목표<br>봉인 패시브를 골라 더 강해지고,<br>이번 런의 신수를 모두 격파해 완주하세요!</div>'
+    + (window.__mapRun ? '<div class="fwr-goal">' + _L('🎯 다음 목표<br>길을 따라 올라가<br>다섯 세계의 신수를 모두 봉인하세요!', '🎯 Next goal<br>Follow the path and seal<br>every beast in all five worlds!') + '</div>'
+      : '<div class="fwr-goal">🎯 다음 목표<br>봉인 패시브를 골라 더 강해지고,<br>이번 런의 신수를 모두 격파해 완주하세요!</div>')
     + '<button class="fwr-btn">계속 나아가기</button>'
     + '</div>';
   document.body.appendChild(div);
@@ -11816,6 +12013,7 @@ async function _bossDefeatedInner() {
   // v9.2 축2 — 튜토리얼 보스 클리어 시 학습 완료 안내
   if (s && s.id === 0) {
     if (!tutorialDone) { tutorialDone = true; save(); } // v11.35 튜토 처치=학습완료 저장(반복방지)
+    window.__notiAskTuto = true;   // 19.5 — 알림 허락을 첫 판 결과까지 미루면 첫 판 도중 떠난 사람은 못 봤다: 이어지는 봉인 선택 화면에서 묻는다(1번만 규칙은 그대로)
     try { await showFirstBossComplete(); } catch(e) {}
   }
 
@@ -11896,7 +12094,7 @@ async function _bossDefeatedInner() {
     runGiEarned += giFinal;
     metaGi += giFinal;
     /* 15차 N15-B — 일진 보스는 氣 보상과 「오늘 완료」·운기·주간·시즌 지급을 같은 저장으로 한다(연출 중 종료 시 氣 만 남고 일진은 미완료로 남던 문제) */
-    if (window.__iljinBossRun) { try { window.__iljinPaid = _iljinApply(); } catch(e) {} }
+    if (window.__iljinBossRun && !window.__mapRun) { try { window.__iljinPaid = _iljinApply(); } catch(e) {} }
     // v9.2 — 도사 점수 +5 (일진 보스는 +10, 일반 보스 +5)
     const dosaEarn = (s.id === 999) ? 10 : 5;
     addDosaPoints(dosaEarn);
@@ -12174,6 +12372,7 @@ function claimSeasonLevel(lv){
   try { updGiChip(); updateLifeUI(); updateStartLifeRow(); updateNoLifeBlock(); renderIapEntry(); } catch(e) {}
   showToast('📜 시즌 ' + lv + '단계 보상 수령! ' + label);
   playSound('seal_pick');
+  try { playSound('coin'); } catch(e) {}
   openSeasonPass(); // 갱신
 }
 function _spCSS(){ if(document.getElementById('sp-css'))return; var st=document.createElement('style'); st.id='sp-css'; st.textContent=`
@@ -12574,7 +12773,7 @@ function openIapShop(){
     + '<div class="iap-title"><i class="ic ic-gem"></i>상점</div>'
     + '<div class="iap-sub">천기누설을 더 편하게, 더 빠르게 즐기고 싶다면</div>'
     + '<div class="iap-gem">보유 젬: ' + (gems || 0) + '</div>'
-    + '<div class="iap-list">' + cards + '</div>'
+    + '<div class="iap-list">' + _gemAdBtnHTML('iap-gad') + cards + '</div>'   /* 19.8 — 맨 위 무료 젬(광고) */
     + '<button class="iap-close" onclick="closeIapShop()">닫기</button></div>';
   document.body.appendChild(ov);
 }
@@ -12837,6 +13036,7 @@ function skipSeal() {
 }
 
 async function nextBoss() {
+  if (window.__mapRun) { _mapWin(); return; }   /* 20.0 천명도 */
   // v9.2 — 일진 보스 단판: 격파 시 보상 + 시작화면 복귀
   if (window.__iljinBossRun) {
     window.__iljinBossRun = false;
@@ -12925,6 +13125,7 @@ function gameOver(_skipGemRevive) {
   if (!_skipGemRevive && !window.__duelRun && !window.__gemReviveUsed) {   /* 261106 광고 수익 — 젬이 없어도 「광고 보고 부활」 */
     try { offerGemRevive(); return; } catch(e) {}
   }
+  if (window.__mapRun) { _mapLose(); return; }   /* 20.0 천명도 */
   if (window.__duelRun) { window.__duelRun=false; duelResult(false); return; }
   // v13.4 — 무한 심연(엔드리스 탑) 패배 처리: 최고층·주간랭킹 정산 후 통상 결과창(도달 층 표기)으로 안내
   if (window.__endlessRun) { try { _endlessGameOver(); return; } catch(e) { window.__endlessRun = false; } }
@@ -12983,6 +13184,7 @@ function gameOver(_skipGemRevive) {
 
   // v7 — 패배 원인 분석
   buildDefeatDiagnosis();
+  try { _day2Tease(); } catch(e) {}
 
   // v9.2 — 명확한 결과 표시
   try{
@@ -13000,6 +13202,7 @@ function gameOver(_skipGemRevive) {
     if (scoreBig) scoreBig.textContent = runScore.toLocaleString();
   }catch(e){}
 
+  try { renderMapCard(); } catch(e) {}
   show('s-over');
   // v13.4 — 광택: 상황 오퍼 트리거(2연패 직후 스타터팩 1회 노출). 기존 IAP 상점 패턴 재사용, 세션 통틀어 1회만.
   try { if (lossPity >= 2 && !starterOfferShown) { starterOfferShown = true; save(); setTimeout(offerStarterPack, 1200); } } catch(e) {}
@@ -13138,7 +13341,9 @@ function victory() {
   try { if (window.__runDoneTok !== __runTok) { window.__runDoneTok = __runTok; runsDone++; } } catch(e) {}   // 261009 S-14 (아래 clearRun 에서 save)
   if (window.__victoryTok === __runTok) return;   // 승리는 판마다 한 번 — 연승·점수 이중 집계 방지
   window.__victoryTok = __runTok;
+  try { localStorage.setItem('cheonki.wins', String((parseInt(localStorage.getItem('cheonki.wins')||'0',10)||0) + 1)); window.__reviewAfterWin = true; } catch(e) {}   /* 19.9 별점 요청용 이긴 판 수 */
   var _firstClear = !(achState && achState.ach_clear1);   // 4.5 C2-b: 첫 완주는 원래 결말 문구
+  var _chapterOnly = false; try { var _lb = runBosses && runBosses[runBosses.length - 1]; _chapterOnly = !window.__iljinBossRun && !!_lb && _lb._tier === 'hard'; } catch(e) {}   /* 19.9 — 오행대제 없이 끝난 1장 완료 판 */
   // v14.1 — 업적 #10·19·20 판정 (clearRun 이전, 런 상태가 살아있는 시점에 체크)
   try {
     unlockAch('ach_clear1'); // #19 첫 완주
@@ -13221,6 +13426,7 @@ function victory() {
         var _n = runBosses ? runBosses.length : 0, _last = _n ? runBosses[_n - 1] : null, _pre = _n >= 2 ? runBosses[_n - 2] : null;
         if (!_firstClear && !window.__iljinBossRun && _last && _last.id === 12 && _pre && STORY_END_WORLD[_pre.world]) _end = STORY_END_WORLD[_pre.world];
       } catch(e) {}
+      if (_chapterOnly) _end = _L('1장 완료 — 오행대제가 눈을 떴다. 다음 판에서 기다린다', 'Chapter 1 cleared — the final boss has awakened and awaits your next run');   /* 19.9 */
       if (!window.__iljinBossRun) window.__lastEndLine = _end;   // 16차: 곧 뜨는 등극 창 첫 줄로 이어 보이게
       if (runStreak >= 2) {
         subEl.innerHTML = '<i class="ic ic-flame"></i>' + runStreak + '연승! 연승 보너스 氣+' + _streakGi + (_streakGem ? ' · 💎+' + _streakGem : '') + (_streakRecord ? ' · 연승 기록 경신!' : '');   /* 261013 N-13 — 점수 신기록으로 읽히던 「최고 기록 경신」 → 「연승 기록 경신」 */
@@ -13246,13 +13452,15 @@ function victory() {
   }catch(e){}
 
   try { _offerGiDouble(runGiEarned); } catch(e) {}
+  try { renderMapCard(); } catch(e) {}
+  try { _day2Tease(); var _nb = document.getElementById('win-next-btn'); if (_nb) _nb.textContent = _chapterOnly ? _L('오행대제에게 도전', 'Face the final boss') : _L('새 런 시작', 'New Run'); } catch(e) {}   /* 19.10 — 1장 완료 뒤 다음 목표를 단추에 */
   show('s-win');
 
   // v9.2 — 천기 등극 화면 (일진 보스 단판 제외, 정상 런 완주만)
   /* v14.1 — 등극 창이 1.8초 뒤에 떠서, 그 사이 「새 런 시작」을 누르면 판이 시작되고
      창이 전투를 덮었다. 1.8초 뒤 같은 자리를 누르면 확인 없이 등극이 눌렸다(QA 재검증
      N-1). 대기 중임을 표시해 두고 startRun 이 먼저 창을 띄우게 한다 */
-  if (!window.__iljinBossRun) {
+  if (!window.__iljinBossRun && !_chapterOnly) {   /* 19.9 — 등극은 오행대제를 꺾은 판에서만 */
     window.__prestigePending = true; try { save(); } catch(e) {}   // 14차 N14-B — 대기를 저장(앱이 꺼져도 등극 안내 복원)  // v14.6 — 자동 팝업(1.8초) 삭제: 점수·신기록·결말을 끝까지 보게. 「새 런 시작」을 누르면 startRun 이 창을 띄운다(C-m5)
     var _pn = document.getElementById('win-prestige-note'); if (_pn) _pn.style.display = '';
   }
@@ -13284,24 +13492,10 @@ function getSajuEmoji() {
 
 /* v14.1 — 받은 사람이 설치할 길이 없었다(QA m-10). 스토어 주소를 붙이고, 앱에선
    안드로이드 공유 시트(@capacitor/share)로 넘긴다 — WebView 엔 navigator.share 가 없다 */
-/* 261022 출시 점검: 공유 글에 특정 스토어 주소를 붙이면 원스토어 「타 마켓 유도 금지」에 걸린다 — 검색 안내로 */
 function shareResult() {
-  const ys = getSajuEmoji();
-  const text = T(`[천기누설] ${ys}용신으로 보스 ${bossesCleared}마리 격파!\n최종점수: ${runScore.toLocaleString()}점\n내 사주로 싸워보기 👉 앱 스토어에서 「천기누설」 검색\n#천기누설 #天機漏洩 #사주게임`);
-  const _SH = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
-  if (_SH && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
-    _SH.share({ title: LANG === 'en' ? 'Cheonki' : '천기누설', text: text, dialogTitle: T('결과 공유') }).catch(()=>{});
-  } else if (navigator.share) {
-    navigator.share({ title: LANG === 'en' ? 'Cheonki' : '천기누설', text }).catch(()=>{});
-  } else if (navigator.clipboard) {
-    navigator.clipboard.writeText(text).then(()=>{
-      showToast('📋 결과가 클립보드에 복사되었습니다!');
-    }).catch(()=>{
-      showToast(text);
-    });
-  } else {
-    showToast(text);
-  }
+  const ys = getSajuEmoji(), sc = runScore.toLocaleString();
+  _ckShare(_L(`${ys} 내 용신으로 보스 ${bossesCleared}마리 격파! ${sc}점\n이 점수 넘을 수 있어? 👉 천기누설`,
+              `${ys} I beat ${bossesCleared} bosses with my guardian element! ${sc} pts\nCan you top that? 👉 Cheonki`), 'result');
 }
 
 /* 261009 S-17 — 토스트가 컷인(등극 배너 등)·첫 봉인 창과 같은 자리에 겹쳤다. 그런 것이 떠 있으면 걷힌 뒤(최대 6초) 띄운다 — 대기 중에는 마지막 한 건만 남긴다 */
@@ -13641,7 +13835,7 @@ function hide(id) { document.getElementById(id).style.display = 'none'; _ckScree
 })();
 /* 상태 감사(260926) S-1·S-2·S-5: 「메인으로」 뒤에도 떠난 판의 연쇄·적 턴·필살기가 계속 돌아 격파·피격·저장이 새 토큰으로 통과했다.
    대기가 끝났을 때 판 토큰이 바뀌었으면 그 연쇄는 더 가지 않는다(Promise 를 풀지 않음). 메뉴에서 새로 부른 대기는 새 토큰이라 영향 없음 */
-function wait(ms) { const t = __runTok; return new Promise(r => setTimeout(() => { if (t === __runTok) r(); }, ms)); }
+function wait(ms) { const t = __runTok; return new Promise(r => setTimeout(() => { if (t === __runTok) r(); }, ms * (window.__simWaitK || 1))); }   /* 19.9 측정 훅: 시뮬에서만 __simWaitK 로 연출 대기 단축(실사용 undefined → 1) */
 
 function flt(txt, el, color='#fbbf24', size=24, type='normal') {
   /* v13.9 성능: 동시 플로팅텍스트 상한 — 연쇄 스팸 시 DOM 폭증 방지 */
@@ -14031,6 +14225,7 @@ async function _admobEnsureInit() {
 
 /* 네이티브 환경: AdMob 리워드 광고를 실제로 로드→표시하고, 보상 콜백에서 onReward 실행 */
 async function _admobShowRewarded(onReward, onFail) {
+  { var _r0 = onReward, _f0 = onFail; onReward = function(){ window.__lastAdTs = Date.now(); return _r0 && _r0.apply(this, arguments); }; onFail = function(){ window.__lastAdTs = Date.now(); return _f0 && _f0.apply(this, arguments); }; }   /* 19.9 — 광고가 끝난 시각(별점 요청은 광고 직후 금지) */
   var AdMob = _admobPlugin();
   if (!AdMob) { onFail && onFail('no-plugin'); return; }
   var ok = await _admobEnsureInit();
@@ -14130,7 +14325,7 @@ function adBreak(next){
   window.__runSawAd = false;
   if (!show) { go(); if (!__itlReady || Date.now() - __itlReadyAt >= 50 * 60 * 1000) setTimeout(function(){ try { _itlPreload(); } catch(e) {} }, 1500); return; }
   var AdMob = _admobPlugin(), ls = [], shown = false;
-  function end(){ ls.forEach(function(l){ try { l.remove(); } catch(e) {} }); ls = []; _bgmAfterAd(); go(); setTimeout(function(){ try { _itlPreload(); } catch(e) {} }, 1500); }
+  function end(){ window.__lastAdTs = Date.now(); ls.forEach(function(l){ try { l.remove(); } catch(e) {} }); ls = []; _bgmAfterAd(); go(); setTimeout(function(){ try { _itlPreload(); } catch(e) {} }, 1500); }
   __itlBusy = true; __itlReady = false;
   o.since = 0; o.last = Date.now(); o.shownLaunch = o.launch | 0; _itlSave(o);
   Promise.all([
@@ -14150,7 +14345,8 @@ const ADMOB_AD_UNIT_ID_BANNER = 'ca-app-pub-6236741252322658/2310088582';   // c
 let __bnrState = 'none', __bnrBusy = false, __bnrRetryAt = 0, __bnrLsn = false;
 function _bnrWant(){
   if (!_isNativeApp() || !_admobPlugin() || hasAdFree() || document.hidden) return false;
-  var ids = ['s-start', 's-over', 's-win'];
+  var ids = ['s-start', 's-over', 's-win', 's-map-res'];
+  if (document.getElementById('s-map')) return false;   // 지도에선 배너 없음(아래 단추·단계 창을 가린다)
   for (var i = 0; i < ids.length; i++) { var e = document.getElementById(ids[i]); if (e && e.style.display === 'flex') return true; }
   return false;
 }
@@ -14186,7 +14382,13 @@ async function _bnrSync(){
     }
     if (want) {
       if (__bnrState === 'none') {
-        if (await _admobEnsureInit()) { __bnrState = 'shown'; await A.showBanner({ adId: ADMOB_AD_UNIT_ID_BANNER, adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: 0 }); }
+        if (await _admobEnsureInit()) {
+          /* 언어 바꾸기·백업 복원은 화면만 다시 열어 전 화면의 배너가 남는다. 떠 있는 배너에 showBanner 를 또 부르면
+             플러그인이 답을 안 줘서 __bnrBusy 가 안 풀리고, 배너가 전투 판까지 가렸다(12/23 가상폰) — 먼저 지우고, 답은 8초까지만 기다린다 */
+          try { await A.removeBanner(); } catch(e) {}
+          await new Promise(function(r){ setTimeout(r, 400); });
+          if (_bnrWant()) { __bnrState = 'shown'; await Promise.race([A.showBanner({ adId: ADMOB_AD_UNIT_ID_BANNER, adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: 0 }), new Promise(function(r){ setTimeout(r, 8000); })]); }
+        }
       } else { __bnrState = 'shown'; await A.resumeBanner(); }
     } else {
       __bnrState = 'hidden'; _bnrApplyH(0); await A.hideBanner();
@@ -14249,9 +14451,17 @@ async function _notiReschedule(){
     if (!st.on) return;
     var perm = await P.checkPermissions(); if (!perm || perm.display !== 'granted') return;
     var list = [], now = new Date();
-    for (var k = 1; k <= 5; k++) {
+    for (var k = 1; k <= 7; k++) {   // 19.5 — 5일 → 7일(출석부 7일과 맞춤)
       var at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + k, 19, 0, 0);
       var t = _notiDaily(at);
+      /* 19.5 — 매일 들어오면 그날 받을 출석 보상이 큰 날(grantDailyReward 와 같은 규칙: 3의 배수 +5, 7의 배수 +15, 14의 배수 +30)엔 그 보상을 알린다 */
+      var _s = (dailyLastVisitDate === todayStr() ? (dailyStreak || 1) : 0) + k, _rw = '';
+      if (_s >= 14 && _s % 14 === 0) _rw = LANG === 'en' ? 'Qi +30 · Gems +20' : '기(氣) +30 · 젬 +20';
+      else if (_s % 7 === 0) _rw = LANG === 'en' ? 'Qi +15' : '기(氣) +15';
+      else if (_s % 3 === 0) _rw = LANG === 'en' ? 'Qi +5' : '기(氣) +5';
+      if (_rw) t.body = LANG === 'en' ? 'Day ' + _s + ' login reward (' + _rw + ') is waiting. ' + t.body.split('. ')[0] + '.'
+                                      : '출석 ' + _s + '일차 보상(' + _rw + ')이 기다리고 있어요. ' + t.body.split('. ')[0] + '.';
+      if (k === 1 && _day2Left()) t.body = LANG === 'en' ? 'Your Day 2 gift of ' + DAY2_GEM + ' gems is waiting. ' + t.body.split('. ')[0] + '.' : '이튿날 선물 젬 ' + DAY2_GEM + '개가 기다리고 있어요. ' + t.body.split('. ')[0] + '.';   // 19.10
       list.push({ id: 100 + k, title: t.title, body: t.body, schedule: { at: at, allowWhileIdle: true }, isExactNotification: false });
     }
     if (typeof lifeQi === 'number' && lifeQi < lifeQiMax && lastLifeRecoverTs > 0) {
@@ -14273,7 +14483,9 @@ function _notiAskTick(){
   if (!_notiPlugin()) return;
   var st = _notiSt(); if (st.asked) return;
   var ov = document.getElementById('s-over'), wn = document.getElementById('s-win');
-  var onRes = (ov && ov.style.display === 'flex') || (wn && wn.style.display === 'flex');
+  var sl = document.getElementById('s-seal');
+  var onRes = (ov && ov.style.display === 'flex') || (wn && wn.style.display === 'flex')
+           || (window.__notiAskTuto && sl && sl.style.display === 'flex');   // 19.5 — 튜토리얼 보스 처치 뒤 봉인 선택 화면에서도
   if (!onRes || document.getElementById('ck-noti-ask') || [].some.call(document.querySelectorAll('[id$="-overlay"]'), function(e){ var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden'; })) { __notiSeenAt = 0; return; }
   if (!__notiSeenAt) { __notiSeenAt = Date.now(); return; }
   if (Date.now() - __notiSeenAt < 1500) return;
@@ -14321,7 +14533,7 @@ function showRewardedAd(onReward, onFail) {
   if (window.__adLoading) { showToast('광고를 불러오는 중입니다…'); return; }
   try { if (_isNativeApp() && navigator.onLine === false) { showToast('인터넷 연결이 없어 광고를 볼 수 없습니다 — 연결 후 다시 시도해주세요'); return; } } catch(e) {}
   if (!_isNativeApp()) { onReward && onReward(); return; }
-  window.__adLoading = true;
+  window.__adLoading = true; window.__lastAdTs = Date.now();
   showAdLoadingToast();
   _admobShowRewarded(
     function () { window.__adLoading = false; hideAdLoadingToast(); _admobPreloadSoon(); onReward && onReward(); },
@@ -14345,7 +14557,7 @@ function watchAdForLife() {
   if (window.__adLoading) { showToast('광고를 불러오는 중입니다…'); return; }
   /* 11차 D24: 오프라인이면 10초 넘게 「불러오는 중」만 보이다 실패했다 — 연결이 없다고 알려진 때(navigator.onLine===false)는 바로 안내 */
   try { if (_isNativeApp() && navigator.onLine === false) { showToast('인터넷 연결이 없어 광고를 볼 수 없습니다 — 연결 후 다시 시도해주세요'); return; } } catch(e) {}
-  window.__adLoading = true;
+  window.__adLoading = true; window.__lastAdTs = Date.now();
   showAdLoadingToast();   // QA 261008 C-4: 탭 즉시 표시
 
   function grantLifeQiReward() {
@@ -14475,6 +14687,14 @@ function checkDailyVisit() {
     return;
   }
   const diff = dayDiff(dailyLastVisitDate, t);
+  /* 19.5 — 복귀 보상: 마지막 방문에서 3일 이상 지나 돌아오면 한 번, 운기 가득 + 기(氣) +10. 출석 연속은 아래대로 1로 */
+  var _comeback = !!dailyLastVisitDate && diff >= 3 && diff < 999 && totalRuns > 0;
+  if (_comeback) {
+    lifeQi = lifeQiMax; lastLifeRecoverTs = 0;
+    metaGi += 10;
+    try { updGiChip(); updateLifeUI(); updateStartLifeRow(); updateNoLifeBlock(); } catch(e) {}
+    setTimeout(function(){ try { showDailyRewardToast('돌아온 도사, 반가워요!', dailyStreak || 1, '<i class="ic ic-heart"></i>운기 가득 회복 · 기(氣) +10'); } catch(e) {} }, 400);
+  }
   if (diff === 1) {
     dailyStreak++;
   } else {
@@ -14491,6 +14711,7 @@ function checkDailyVisit() {
   // 신규 유저는 인트로→시작화면 진입 즉시 게임으로 직행해야 초반 이탈이 준다. 2일차부터는 기존 출석부 그대로.
   if (totalRuns === 0 && dailyStreak === 1) {
     var _fvFull = lifeQi >= lifeQiMax;   // 261013 N7-1 — 토스트도 실제 지급(가득이면 젬 +5)과 같은 문구
+    try { localStorage.setItem('cheonki.day1', t); } catch(e) {}
     try { grantDailyReward(dailyStreak); dailyClaimDate = t; } catch(e) {}
     try { showToast('🎁 첫 방문 보상! ' + (_fvFull ? '운기가 가득해 젬 +5' : '운기 +1') + ' — 내일부터 출석부가 열립니다'); } catch(e) {}
     save();
@@ -14511,7 +14732,22 @@ function grantLifeQi(n) {
   if (lifeQi >= lifeQiMax) lastLifeRecoverTs = 0;
   return { gain: gain, lost: lost, gem: 3 * lost };
 }
+/* 19.10 이튿날 선물 — 처음 온 날이 지나 다시 온 첫 출석에 한 번, 젬 +40(신수 공양 1번 값). 둘째 날 보상이 가장 작아(운기 +1) 돌아올 이유가 약했다.
+   출석 보상에 얹어 주고, 첫날 결과 화면·알림에서 미리 알린다. 기존 사용자도 한 번 받는다 */
+const DAY2_GEM = 40;
+function _day2Left(){ try { return !localStorage.getItem('cheonki.day2.v1'); } catch(e) { return false; } }
+function _day2Today(){ try { return _day2Left() && localStorage.getItem('cheonki.day1') !== todayStr(); } catch(e) { return false; } }
+function _day2Tease(){
+  ['over','win'].forEach(function(k){
+    var e = document.getElementById(k + '-day2'); if (!e) return;
+    var on = _day2Left() && !_day2Today();
+    e.style.display = on ? '' : 'none';
+    if (on) e.textContent = _L('🎁 내일 들어오면 젬 ' + DAY2_GEM + '개 — 신수를 한 단계 올릴 수 있어요', '🎁 Come back tomorrow for ' + DAY2_GEM + ' gems — enough to level up a beast');
+  });
+}
 function grantDailyReward(streak) {
+  var _d2 = _day2Today();
+  if (_d2) { gems = (gems || 0) + DAY2_GEM; try { localStorage.setItem('cheonki.day2.v1', '1'); } catch(e) {} }
   let title = '오늘의 천기 보상';
   let rewardHtml = '';
   // 1일: 운기 +1
@@ -14543,6 +14779,7 @@ function grantDailyReward(streak) {
       rewardHtml = '<i class="ic ic-gem"></i>운기가 가득해 대신 젬 +5';
     }
   }
+  if (_d2) { title = _L('다시 와 줘서 고마워요!', 'Welcome back!'); rewardHtml += '<br><i class="ic ic-gem"></i>' + _L('이튿날 선물 젬 +', 'Day 2 gift: gems +') + DAY2_GEM; }
   // 토스트 표시
   showDailyRewardToast(title, streak, rewardHtml);
 }
@@ -14614,7 +14851,7 @@ function openAttendCal() {
     var mark = '';
     if (i < day) { cls += ' done'; mark = '<div class="ac-chk">✓</div>'; }
     else if (i === day) { cls += ' today'; if (claimed) { cls += ' done'; mark = '<div class="ac-chk">✓</div>'; } }
-    cells += '<div class="' + cls + '"><div class="ac-d">' + i + '일차</div><div class="ac-r">' + attendRewardLabel(base + i) + '</div>' + mark + '</div>';
+    cells += '<div class="' + cls + '"><div class="ac-d">' + i + '일차</div><div class="ac-r">' + attendRewardLabel(base + i) + (i === day && !claimed && _day2Today() ? '<br><i class="ic ic-gem"></i>+' + DAY2_GEM : '') + '</div>' + mark + '</div>';
   }
   /* 261106 수익 — 출석 보상을 받은 뒤 「광고 보고 한 번 더」(하루 1번). 광고 제거 구매자는 광고 없이 */
   var _dbl = claimed && _attendDblDate() !== todayStr();
@@ -14645,7 +14882,7 @@ function claimAttendDouble(){
     grantDailyReward(dailyStreak || 1);   // 오늘 출석 보상을 한 번 더(수치·로직 그대로)
     save();
     try { updGiChip(); updateLifeUI(); updateStartLifeRow(); updateNoLifeBlock(); renderDailyCalendar(); renderIapEntry(); } catch(e) {}
-    try { playSound('reveal'); } catch(e) {}
+    try { playSound('reveal'); playSound('coin'); } catch(e) {}
     openAttendCal();
   }, function(){ var b2 = document.getElementById('ac-dbl'); if (b2) b2.disabled = false; });
 }
@@ -14657,7 +14894,7 @@ function claimAttendReward() {
   grantDailyReward(dailyStreak || 1); // 지급 + 기존 보상 토스트 (수치·로직 기존 그대로)
   save();
   try { updGiChip(); updateLifeUI(); updateStartLifeRow(); updateNoLifeBlock(); renderDailyCalendar(); renderIapEntry(); } catch(e) {}
-  try { playSound('reveal'); } catch(e) {}
+  try { playSound('reveal'); playSound('coin'); } catch(e) {}
   openAttendCal(); // 수령 완료 상태로 갱신
 }
 
@@ -14757,7 +14994,7 @@ function claimWeekly(id){
   var _wrw = q.grant();   // 261013 N7-2 — 가득이면 문구를 실제 지급으로
   try { seasonAddSp(30); } catch(e) {} // v13.2 — 시즌패스 SP: 주간목표 수령 +30
   save();
-  try { playSound('seal_pick'); } catch(e) {}
+  try { playSound('seal_pick'); playSound('coin'); } catch(e) {}
   showToast('📆 주간 보상 수령! ' + (_wrw || q.reward));
   try { updGiChip(); updateLifeUI(); updateStartLifeRow(); updateNoLifeBlock(); } catch(e) {}
   // v13.2 — 젬 소생: 주간 목표 3개 모두 수령 시 보너스 젬+10 (1회/주)
@@ -14875,6 +15112,7 @@ function updateIljinBossButton() {
   if (dailyIljinBossDone) {
     btn.classList.add('done');
     btn.textContent = '✓ 오늘의 일진 보스 완료';
+    setTimeout(updateMyFortune, 0);
     btn.disabled = true;
   } else {
     btn.classList.remove('done');
@@ -14882,7 +15120,8 @@ function updateIljinBossButton() {
     const weak = (typeof KE_REVERSE !== 'undefined' && iljin) ? KE_REVERSE[iljin] : null;
     const weakHan = (weak && typeof ELEM_HAN !== 'undefined') ? ELEM_HAN[weak] : '';
     const weakEmo = (weak && typeof ELEM_EMOJI !== 'undefined') ? ELEM_EMOJI[weak] : '';
-    btn.innerHTML = '<span>⚡ 오늘의 일진 보스 (약점: ' + (weak ? elemTag(weak) : weakHan) + ')</span>';   // 261013 N-17 — 버튼이 flex 라 글자·태그·「)」 사이에 간격이 생겼다: 한 덩어리로
+    btn.innerHTML = '<span>⚡ 오늘의 일진 보스 (약점: ' + (weak ? elemTag(weak) : weakHan) + ')</span>';
+    setTimeout(updateMyFortune, 0);   // 261013 N-17 — 버튼이 flex 라 글자·태그·「)」 사이에 간격이 생겼다: 한 덩어리로
   }
 }
 
@@ -14894,8 +15133,9 @@ function makeOpponent(){
   // v11.58 랭킹 스케일 매칭 — 내 랭크가 오를수록 상대가 강해짐 (6~9턴 레이스 목표)
   var rank=(typeof duelPoints==='number')?duelPoints:0;
   var t=Math.min(1, rank/300);                              // 진행도 0~1
-  var hp=Math.round(700 + t*1100 + Math.random()*200);      // 700~2000
-  var atk=Math.round(10 + t*13 + Math.random()*4);          // 10~27
+  var hp=Math.round(2100 + t*1500 + Math.random()*500);     // 2100~4100 (20.0 측정: 예전 700~900은 1~3수에 끝났다)
+  var atk=Math.round(8 + t*8 + Math.random()*3);            // 8~19
+  if (window.__SIM_DUEL) { hp=Math.round(hp*window.__SIM_DUEL.hp); atk=Math.max(1,Math.round(atk*window.__SIM_DUEL.atk)); }   /* 측정 훅 */
   var tIdx=Math.max(0, Math.min(DUEL_TIERS.length-1, Math.floor(t*(DUEL_TIERS.length-1) + Math.random()*1.4)));
   var tier=DUEL_TIERS[tIdx];
   var nm=DUEL_NAMES[Math.floor(Math.random()*DUEL_NAMES.length)]+(Math.floor(Math.random()*90)+10);
@@ -14991,9 +15231,8 @@ function closeDuelResult(){ var e=document.getElementById('s-duel-result'); if(e
 function rematchDuel(){ var e=document.getElementById('s-duel-result'); if(e) e.remove(); startDuel(); }
 function shareDuel(){
   var opp=window.__duelOpp||{__nm:'상대'};
-  var msg=T('[천기누설] 도사 대결에서 '+opp.__nm+'님을 이겼다! 내 사주로 도전 → 천기누설');
-  try{ if(navigator.share){ navigator.share({text:msg}); return; } }catch(e){}
-  try{ navigator.clipboard.writeText(msg); if(typeof showToast==='function') showToast('복사됨! 붙여넣기로 공유'); }catch(e){}
+  _ckShare(_L('⚔ 도사 모의대결에서 '+opp.__nm+'님을 이겼다!'+(duelWins>1?' '+duelWins+'연승 중':'')+'\n너도 도전해 봐 👉 천기누설',
+              '⚔ I beat '+T(opp.__nm)+' in a sage duel!'+(duelWins>1?' '+duelWins+' in a row':'')+'\nYour turn 👉 Cheonki'),'duel');
 }
 function startIljinBoss() {
   window.__iljinPaid = null;   // 15차 — 지난 일진의 지급 표시가 남아 오늘 지급이 건너뛰어지지 않게
@@ -15017,13 +15256,17 @@ function startIljinBoss() {
     name: '일진(日辰)의 시험',
     e: '🌅',
     world: '천계',
-    maxHp: 600,
-    atk: 18,
+    maxHp: 2000,   // 20.0 측정: 600/18 은 1~7수 → 2000/10 은 5~8수
+    atk: 10,
     weak: weak,
     shield: 0,
     special: 'none',
     desc: '오늘의 일진이 보내온 시험관'
   };
+  try { if (window.__SIM_ILJIN) Object.assign(iljinBoss, window.__SIM_ILJIN); } catch(e) {}   /* 측정 훅 */
+  // 19.7 — 오늘의 내 운세(사주 입력자만): 보스 체력·공격 보정, 보상은 격파 때
+  window.__fortune = myFortune();
+  if (window.__fortune) { iljinBoss.maxHp = Math.round(iljinBoss.maxHp * (1 + window.__fortune.hp)); iljinBoss.atk = Math.round(iljinBoss.atk * (1 + window.__fortune.atk)); }
   // 단판 격파 — 운기 차감 X
   hide('s-start');
   // 단판용 런 셋업
@@ -15088,10 +15331,14 @@ function grantIljinBossReward() {
   var _qg = window.__iljinPaid; window.__iljinPaid = null;   // 15차: 격파 보상 때 이미 지급했으면 안내만
   if (!_qg) _qg = _iljinApply();
   var _qiGain = _qg.gain;
+  var _f = window.__fortune; window.__fortune = null; var _fx = '';
+  if (_f && (_f.gi || _f.gem)) { metaGi += _f.gi; gems += _f.gem; _fx = ' · ' + _f.lv + ' ' + _L('운세 보너스', 'fortune bonus') + ' ⚡+' + _f.gi + (_f.gem ? ' 💎+' + _f.gem : ''); }
   commitState();
   showDailyRewardToast('일진 보스 격파!', dailyStreak || 1,
     (_qiGain >= 2 ? '❤ 운기 +2' : (_qiGain === 1 ? '❤ 운기 +1 · 💎 젬 +3' : '💎 운기가 가득해 젬 +6')) + ' · ⚡ 기 +10');
+  if (_fx) setTimeout(function(){ try { showToast('🔮' + _fx.slice(2)); } catch(e) {} }, 1800);
   if (typeof flt === 'function') flt('🎁 일진 보상!', null, '#fbbf24', 26);
+  try { playSound('coin'); } catch(e) {}
 }
 
 /* ════════════════════════════════════════════════════════
@@ -15157,6 +15404,8 @@ function showRankUpFlash(rank) {
     try { if (document.body.classList.contains('in-battle')) d.classList.add('rf-low'); } catch(e) {}
     document.body.appendChild(d);
     setTimeout(function() { try { d.remove(); } catch(e) {} }, 2500);
+    /* 19.4 — 승급 빛(구운 Hovl 효과): 큰 글자 뒤(z649)에. 전투 중 낮은 한 줄(rf-low)일 땐 보드를 가리지 않게 띄우지 않는다. 배너가 커지는 중(0.4→1)이라 0.35초 뒤에 잰다 */
+    try { if (!d.classList.contains('rf-low') && CKFX.rank_up) setTimeout(function(){ var h = d.querySelector('.ruf-han'); if (h && d.isConnected) ckFx('rank_up', h, 1, 649); }, 350); } catch(e) {}
     // 짧은 컨페티 (이미 정의된 함수 활용)
     if (typeof spawnConfettiV85 === 'function') {
       try { spawnConfettiV85(); } catch(e) {}
@@ -15411,12 +15660,360 @@ window.__v87 = {
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 </script>
-<script>/* 261115 별점 요청(Google Play 앱 내 리뷰): 끝낸 판 5판·20판을 넘긴 뒤 앱을 켤 때 한 번씩. 실제 표시는 Google 이 정한다 */
-(function(){ setTimeout(function(){ try{
+<script>/* 19.9 별점 요청(Google Play 앱 내 리뷰): 앱을 켤 때(261115) → 「이긴 판」 결과 화면을 닫고 메인으로 돌아온 직후로 옮김.
+   이긴 판 5·20판(진 판 제외)에 한 번씩, 광고가 막 닫힌 직후(8초 안)엔 묻지 않는다. 저장 키 cheonki.review.v1 그대로 — 이미 물어본 사람은 다시 안 묻는다. 실제 표시는 Google 이 정한다 */
+function _ckReviewMaybe(){ try{
+  if (Date.now() - (window.__lastAdTs || 0) < 8000) return;
   var C=window.Capacitor, R=C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.InAppReview; if(!R) return;
-  var done=(typeof runsDone==='number')?runsDone:0, step=parseInt(localStorage.getItem('cheonki.review.v1')||'0',10)||0, need=[5,20][step];
-  if(need===undefined||done<need) return;
+  var won=parseInt(localStorage.getItem('cheonki.wins')||'0',10)||0, step=parseInt(localStorage.getItem('cheonki.review.v1')||'0',10)||0, need=[5,20][step];
+  if(need===undefined||won<need) return;
   localStorage.setItem('cheonki.review.v1',String(step+1)); R.requestReview().catch(function(){});
-}catch(e){} },3000); })();</script>
+}catch(e){} }</script>
+<style>/* 261203 교차 홍보 창 */
+.xp-btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#c9c4ea;font-size:12px;border-radius:999px;padding:7px 14px 7px 8px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:inherit}
+.xp-mini{display:inline-flex}.xp-mini img{width:20px;height:20px;border-radius:5px;margin-left:-5px;box-shadow:0 0 0 1.5px #1a1530}.xp-mini img:first-child{margin-left:0}
+#xp-sheet{position:fixed;inset:0;z-index:9000;background:rgba(6,4,16,.62);display:flex;align-items:flex-end;justify-content:center}
+#xp-sheet .xp-card{width:min(420px,100%);background:#1b1633;border:1px solid rgba(167,139,250,.35);border-bottom:none;border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto}
+#xp-sheet .xp-head{display:flex;align-items:center;justify-content:space-between;color:#e9e4ff;font-weight:800;font-size:15px;margin:0 2px 8px}
+#xp-sheet .xp-x{background:none;border:none;color:#a5a0c8;font-size:22px;line-height:1;padding:6px 10px;cursor:pointer}
+#xp-sheet a{display:flex;align-items:center;gap:12px;padding:10px 6px;border-top:1px solid rgba(255,255,255,.07);text-decoration:none;color:#e9e4ff}
+#xp-sheet a img{width:48px;height:48px;border-radius:12px;flex:none}
+#xp-sheet .xp-t{display:flex;flex-direction:column;min-width:0;text-align:left}#xp-sheet .xp-t b{font-size:14px}#xp-sheet .xp-t span{font-size:12px;color:#a5a0c8;margin-top:2px}
+#xp-sheet .xp-go{margin-left:auto;flex:none;font-size:11px;color:#fcd34d;border:1px solid rgba(252,211,77,.45);border-radius:999px;padding:4px 9px}
+html[lang="en"] #xp-sheet .xp-go{font-size:10px}
+</style>
+<script>/* 261203 교차 홍보: 결과 화면(판을 한 번 끝내야 보임)의 단추 → 닫을 수 있는 아래 창. 광고·결제와 무관. 링크는 아래 openStoreLink 가 앱에서 market:// 로 연다 */
+var XP_GAMES=[["jeongsi","정시 퇴근","부장님·인턴 사이를 뚫고 정시에 퇴근하기"],["fusionace","FUSION ACE","보스를 잡을 때마다 전투기가 합체 · 비행기 슈팅"],["dokkaebi","도깨비 여행","도깨비가 숨긴 차이점 5곳 찾기 · 틀린그림찾기"],["robotssireum","로봇씨름","로봇끼리 맞붙는 한판 씨름 대결"],["donggeul","동글분식","같은 음식을 합치면 더 큰 요리로 · 한식 합치기 퍼즐"]];
+function closeXpromo(){ var e=document.getElementById('xp-sheet'); if(e) e.remove(); }
+function openXpromo(){
+  closeXpromo();
+  var h='<div class="xp-card" onclick="event.stopPropagation()"><div class="xp-head"><span>앰지커머스의 다른 게임</span><button type="button" class="xp-x" aria-label="닫기" onclick="closeXpromo()">✕</button></div>';
+  XP_GAMES.forEach(function(g){
+    h+='<a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.mgcommerce.'+g[0]+'&referrer=utm_source%3Dcheonki_xpromo%26utm_medium%3Dcross_promo"><img src="assets/xp_'+g[0]+'.png" alt=""><span class="xp-t"><b>'+g[1]+'</b><span>'+g[2]+'</span></span><span class="xp-go">Play 스토어에서 보기</span></a>';
+  });
+  var d=document.createElement('div'); d.id='xp-sheet'; d.innerHTML=h+'</div>'; d.onclick=closeXpromo;
+  document.body.appendChild(d);
+}
+</script>
+<script>/* 261128 교차 홍보 → Play 앱으로(https 링크가 크롬으로 열렸다). 앱(Capacitor)에서만 market:// 로 열고,
+   1.5초 안에 앱이 가려지지 않으면(Play 앱 없음·실패) 원래 https 로 연다. 웹·포털판은 손대지 않는다(포털판은 링크를 숨김). */
+function openStoreLink(url){
+  var q=String(url).split('?')[1]||'', gone=false;
+  var on=function(){ if(document.hidden) gone=true; };
+  document.addEventListener('visibilitychange',on);
+  try{ location.href='market://details?'+q; }catch(e){}
+  setTimeout(function(){ document.removeEventListener('visibilitychange',on); if(!gone && !document.hidden) location.href=url; },1500);
+}
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://play.google.com/store/apps/details?"]');
+  if(!a) return;
+  var C=window.Capacitor; if(!(C&&C.isNativePlatform&&C.isNativePlatform())) return;
+  e.preventDefault(); openStoreLink(a.href);
+},true);
+</script>
+<!-- MAPMODE:BEGIN 20.0 천명도 -->
+<style>
+#s-map{padding:0;animation:none;backdrop-filter:none;display:block;background:#07040f;z-index:540;overflow-y:auto;-webkit-overflow-scrolling:touch}
+body.ck-bnr-on #s-map-res{padding-bottom:calc(20px + var(--ck-bnr,0px) + env(safe-area-inset-bottom,0px))}
+.mp-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:linear-gradient(180deg,rgba(7,4,15,.96),rgba(7,4,15,.82) 75%,transparent)}
+.mp-top button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid rgba(214,165,60,.5);background:#160f30;color:#fde68a;font-size:15px;font-weight:800;font-family:inherit}
+.mp-top .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(15px,4.9vw,20px);letter-spacing:-.4px;color:#fcd34d;text-shadow:0 2px 8px #000}
+.mp-top .c{font-size:12.5px;font-weight:800;color:#e9e4ff;background:rgba(0,0,0,.45);border-radius:999px;padding:6px 7px;white-space:nowrap}
+.mp-col{max-width:480px;margin:0 auto;position:relative}
+.mp-w{position:relative;height:1010px;background-size:cover;background-position:center;overflow:hidden}
+.mp-w:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,4,15,.85),rgba(7,4,15,.12) 14%,rgba(7,4,15,.12) 88%,rgba(7,4,15,.85))}
+.mp-w.lock{height:210px;filter:grayscale(.85) brightness(.5)}
+.mp-w svg{position:absolute;inset:0;width:100%;height:100%}
+.mp-h{position:absolute;left:0;right:0;top:20px;text-align:center;z-index:2;pointer-events:none}
+.mp-h b{display:block;font-family:'Noto Serif KR',serif;font-size:25px;font-weight:900;color:#fff;text-shadow:0 2px 12px #000,0 0 3px #000}
+.mp-h span{font-size:13px;font-weight:700;color:#fde68a;text-shadow:0 1px 6px #000,0 0 3px #000}
+.mp-n{position:absolute;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;padding:0;border:3px solid #8b7ab8;background:#160f30;z-index:3;font-family:inherit;box-shadow:0 5px 14px rgba(0,0,0,.65)}
+.mp-n img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.mp-n.mid{width:80px;height:80px}.mp-n.king{width:108px;height:108px;border-width:4px}
+.mp-n.done{border-color:#fcd34d}
+.mp-n.cur{border-color:#fff;animation:mpPulse 1.5s ease-in-out infinite}
+.mp-n.off img{filter:grayscale(1) brightness(.32)}.mp-n.off{border-color:#3c3357}
+/* 공통 button:active 의 transform 이 가운데 맞춤을 지워, 누르는 순간 단추가 밀려나 클릭이 배경으로 갔다(12/23 가상폰) */
+button.mp-n:active:not(:disabled){transform:translate(-50%,-50%) scale(.94)}
+@keyframes mpPulse{0%,100%{box-shadow:0 0 0 0 rgba(252,211,77,.75),0 5px 14px rgba(0,0,0,.65)}50%{box-shadow:0 0 0 13px rgba(252,211,77,0),0 5px 14px rgba(0,0,0,.65)}}
+.mp-no{position:absolute;left:-6px;top:-6px;min-width:26px;height:26px;border-radius:13px;background:#2a1a52;border:2px solid #fcd34d;color:#fff;font-size:13px;font-weight:900;line-height:22px;text-align:center;padding:0 3px;box-sizing:border-box}
+.mp-st{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);white-space:nowrap;font-size:17px;line-height:1;letter-spacing:-1px;color:#57506f;text-shadow:0 1px 2px #000,0 0 3px #000}
+.mp-st i{font-style:normal;color:#fcd34d}
+.mp-go{position:absolute;left:50%;top:-31px;transform:translateX(-50%);background:#dc2626;color:#fff;font-size:12px;font-weight:900;border-radius:9px;padding:4px 9px;white-space:nowrap}
+.mp-chest{position:absolute;right:12px;z-index:4;min-height:44px;border-radius:12px;border:1.5px solid #8b7ab8;background:rgba(15,8,32,.86);color:#cfc8ea;font-size:12px;font-weight:800;padding:7px 10px;font-family:inherit;text-align:center;line-height:1.35}
+.mp-chest.on{border-color:#fcd34d;color:#fde68a;animation:mpPulse 1.5s infinite}
+#mp-sheet{position:fixed;inset:0;z-index:560;background:rgba(6,4,16,.72);display:flex;align-items:flex-end;justify-content:center}
+.mp-card{width:min(460px,100%);max-height:92vh;overflow:auto;background:linear-gradient(180deg,#24153f,#110a22);border:1.5px solid rgba(252,211,77,.55);border-bottom:none;border-radius:20px 20px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));color:#ece8fb;text-align:center;box-sizing:border-box}
+.mp-hd{display:flex;align-items:center;gap:12px;text-align:left}
+.mp-hd img{width:84px;height:84px;border-radius:16px;border:2px solid #fcd34d;object-fit:cover;flex:none}
+.mp-hd h3{margin:2px 0 4px;font-size:20px;font-weight:900;color:#fff;font-family:'Noto Serif KR',serif}
+.mp-hd p{margin:0;font-size:13px;line-height:1.45;color:#c9c1e6}
+.mp-gl{display:flex;gap:6px;margin:12px 0}
+.mp-gl div{flex:1;background:rgba(0,0,0,.32);border-radius:12px;padding:8px 4px;font-size:12px;font-weight:700;color:#bdb4dc;line-height:1.35}
+.mp-gl div b{display:block;font-size:19px;line-height:1.1;color:#57506f}.mp-gl div.on{color:#fde68a}.mp-gl div.on b{color:#fcd34d}
+.mp-q{font-size:13px;font-weight:800;color:#fde68a;margin:4px 0 7px}
+.mp-sl{display:flex;gap:7px}
+.mp-sl button{flex:1;min-width:0;min-height:104px;border-radius:13px;border:2px solid #4a3d72;background:#1a1036;color:#e9e4ff;padding:7px 4px;font-family:inherit;font-size:11.5px;line-height:1.35}
+.mp-sl button .i{font-size:24px;display:block;line-height:1.25}.mp-sl button b{display:block;font-size:13px;color:#fff;margin-bottom:2px}
+.mp-sl button.on{border-color:#fcd34d;background:#3a2561;box-shadow:0 0 14px rgba(252,211,77,.4)}
+.mp-ad{width:100%;min-height:44px;margin-top:9px;border-radius:12px;border:1px solid rgba(147,197,253,.6);background:#152244;color:#bfdbfe;font-size:13.5px;font-weight:800;font-family:inherit}
+.mp-start{width:100%;min-height:56px;margin-top:10px;border:none;border-radius:16px;background:linear-gradient(180deg,#f7b733,#d9480f);color:#fff;font-size:20px;font-weight:900;font-family:inherit;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.mp-x{width:100%;min-height:44px;margin-top:4px;border:none;background:none;color:#a79fc7;font-size:14px;font-family:inherit}
+#s-map-res{z-index:545;background:radial-gradient(circle at 50% 28%,rgba(80,46,140,.9),rgba(7,4,15,.97) 70%)}
+#s-map-res h2{font-family:'Noto Serif KR',serif;font-weight:900;font-size:30px;margin:0 0 2px;color:#fcd34d}
+#s-map-res.lose h2{color:#cbd5e1}
+.mr-pic{width:104px;height:104px;border-radius:50%;border:4px solid #fcd34d;object-fit:cover;margin-bottom:8px}
+#s-map-res.lose .mr-pic{border-color:#7f1d1d}
+.mr-st{display:flex;gap:6px;font-size:60px;line-height:1;margin:8px 0}
+.mr-st span{color:#3a3057}.mr-st span.on{color:#fcd34d;text-shadow:0 0 22px rgba(252,211,77,.75);animation:mrPop .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes mrPop{0%{transform:scale(0) rotate(-50deg)}100%{transform:scale(1)}}
+.mr-tx{font-size:14px;line-height:1.6;color:#e2dcf6;text-align:center;max-width:320px}
+.mr-rw{margin:10px 0;padding:9px 16px;border-radius:14px;background:rgba(0,0,0,.4);border:1px solid rgba(252,211,77,.4);font-size:15px;font-weight:800;color:#fde68a;text-align:center;line-height:1.6}
+.mr-bar{width:240px;height:14px;border-radius:7px;background:#2a2140;overflow:hidden;margin:10px 0 4px}.mr-bar i{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#f97316)}
+#s-map-res .mp-start{width:min(300px,100%)}#s-map-res .mp-x{width:min(300px,100%);border:1px solid rgba(255,255,255,.2);border-radius:14px;margin-top:8px;color:#e2dcf6;font-weight:700}
+#map-card{display:block;width:min(340px,100%);margin:6px auto 10px;padding:0;border:2px solid #d6a53c;border-radius:16px;overflow:hidden;position:relative;height:104px;background-size:cover;background-position:center 60%;font-family:inherit;box-shadow:0 6px 20px rgba(0,0,0,.5);flex:none}
+#map-card:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,4,15,.88),rgba(7,4,15,.25))}
+#map-card span{position:relative;display:block;text-align:left;padding:0 104px 0 14px;color:#fff}
+#map-card b{font-family:'Noto Serif KR',serif;font-size:21px;color:#fcd34d;display:block}
+#map-card em{font-style:normal;font-size:13px;font-weight:700;display:block;margin-top:3px;text-shadow:0 1px 4px #000}
+#map-card img{position:absolute;right:12px;top:13px;width:74px;height:74px;border-radius:50%;border:3px solid #fff;object-fit:cover}
+.map-go{display:none}
+</style>
+<script>
+/* ════ 20.0 천명도(天命圖) — 지도 모드 ════
+   화산 → 용궁 → 숲 → 황천 → 천계, 세계마다 10단계 + 마지막 오행대제 = 51단계. 한 단계 = 보스 하나(1~2분), 별 3개.
+   전투는 기존 엔진 그대로. 일반 판 저장(RUN_KEY)·연승·최고 점수를 건드리지 않도록 일진 보스와 같은 「곁 모드」 표시(__iljinBossRun)를 켜고,
+   __mapRun 이 있으면 승패를 여기로 넘긴다. 저장은 cheonki.map.v1 하나(백업에 포함). */
+const MAP_KEY = 'cheonki.map.v1';
+const MAP_W = [
+  {w:'화산', c:'world-volcano',   ko:'불타는 화산',   en:'Burning Volcano', b:[6,13], k:1,  m:101, open:['하늘의 첫 줄은 재 속에 묻혔다.', 'The first line of heaven lies buried in ash.']},
+  {w:'용궁', c:'world-sea',       ko:'잠긴 용궁',     en:'Sunken Palace',   b:[9,14], k:2,  m:102, open:['물 아래에서 누가 네 이름을 부른다.', 'Beneath the water, someone calls your name.']},
+  {w:'숲',   c:'world-forest',    ko:'신단수의 숲',   en:'Sacred Forest',   b:[7,18,11], k:3, m:104, open:['오래된 나무가 네 생일을 기억한다.', 'The oldest tree remembers your birthday.']},
+  {w:'황천', c:'world-underworld',ko:'황천길',        en:'Road of the Dead', b:[8,17], k:5, m:103, open:['명부에 네 자리가 비어 있다.', 'Your place in the ledger is still blank.']},
+  {w:'천계', c:'world-heaven',    ko:'구름 위 천계',  en:'Heaven Above',    b:[15,10,16], k:4, m:105, open:['여기까지 읽은 사람은 없었다.', 'No one has ever read this far.']}
+];
+const MAP_N = 51;
+const MAP_CHEST = [[15,20],[24,30],[30,50]];   /* 세계별 별 수 → 젬 */
+var MAP_ST = (function(){ var o; try { o = JSON.parse(localStorage.getItem(MAP_KEY) || '{}') || {}; } catch(e) { o = {}; } o.s = o.s || {}; o.c = o.c || {}; o.f = o.f || {}; return o; })();
+function _mapSave(){ try { localStorage.setItem(MAP_KEY, JSON.stringify(MAP_ST)); } catch(e) {} }
+function mapTop(){ for (var i = 1; i <= MAP_N; i++) if (!MAP_ST.s[i]) return i; return MAP_N; }
+function mapStars(w){ var a = 0; for (var i = 1; i <= MAP_N; i++) if (w == null || Math.floor((i - 1) / 10) === w) a += MAP_ST.s[i] || 0; return a; }
+function _bossById(id){ return BOSSES.concat(MOBS).filter(function(b){ return b.id === id; })[0]; }
+/* 단계 → 보스·수치. 수치는 측정으로 맞춘다(_QA mode_run.mjs MODE=map) */
+var MAP_BAL = { hp0:2000, hp1:30, atk0:7, atk1:0.26, mob:0.75, mid:1.15, king:1.4, dmg:330, dmg1:0 };
+function mapStage(n){
+  var B = Object.assign({}, MAP_BAL, window.__SIM_MAP || {});
+  var wi = Math.min(4, Math.floor((n - 1) / 10)), W = MAP_W[wi], i = (n - 1) % 10 + 1, kind, id;
+  if (n === MAP_N) { kind = 'king'; id = 12; i = 11; }
+  else if (i === 10) { kind = 'king'; id = W.k; }
+  else if (i === 5) { kind = 'mid'; id = W.b[1]; }
+  else if (i === 1 || i === 4 || i === 7) { kind = 'mob'; id = W.m; }
+  else { kind = 'boss'; id = W.b[(i >> 1) % W.b.length]; }
+  var b = Object.assign({}, _bossById(id)), k = kind === 'king' ? B.king : kind === 'mid' ? B.mid : kind === 'mob' ? B.mob : 1;
+  b.maxHp = Math.round((B.hp0 + B.hp1 * (n - 1)) * k / 10) * 10;
+  b.atk = Math.max(3, Math.round((B.atk0 + B.atk1 * (n - 1)) * (kind === 'king' ? 1.1 : kind === 'mob' ? 0.85 : 1)));
+  b.shield = Math.min(b.shield || 0, 40); b._tier = 'map'; b._map = n;
+  if (n <= 3) b.gimmick = undefined;
+  return { n:n, wi:wi, i:i, kind:kind, boss:b, par: Math.max(4, Math.round(b.maxHp / (B.dmg + B.dmg1 * n)) + 1) };
+}
+/* 첫 전투만 이기면 연다 — 큰 보스 격파로 두면 첫 판에서 진 새 사용자가 이 모드를 못 보고 나간다(12/23) */
+function mapUnlocked(){ return !!tutorialDone; }
+function _mapImg(id){ return BOSS_IMG[id] || ''; }
+function _starTxt(k){ return '<i>' + '★'.repeat(k) + '</i>' + '★'.repeat(3 - k); }
+function _mapName(S){ return S.n === MAP_N ? _L('천기의 문', 'Gate of Heaven') : _L(MAP_W[S.wi].ko, MAP_W[S.wi].en) + ' ' + S.i; }
+
+/* ── 메인 화면 카드 ── */
+function renderMapCard(){
+  try {
+    var e = document.getElementById('map-card'), on = mapUnlocked();
+    if (!e) return;
+    e.style.display = on ? '' : 'none';
+    document.querySelectorAll('.map-go').forEach(function(x){ x.style.display = on ? 'inline-block' : 'none'; x.textContent = _L('천명도로 가기', 'Open the Map'); });
+    if (!on) return;
+    var S = mapStage(mapTop());
+    e.style.backgroundImage = 'url("' + WORLD_BG[MAP_W[S.wi].c] + '")';
+    e.innerHTML = '<span><b>' + _L('천명도', 'Map of Fate') + '</b><em>' + _mapName(S) + ' · ★ ' + mapStars() + '/' + MAP_N * 3 + '</em></span><img alt="" src="' + _mapImg(S.boss.id) + '">';
+  } catch(err) { console.warn('[천명도 카드]', err); }
+}
+
+/* ── 지도 ── */
+function closeMap(){ var e = document.getElementById('s-map'); if (e) e.remove(); closeMapSheet(); }
+function mapHome(){ closeMap(); closeMapRes(); goToStart(); }
+function openMap(){
+  if (!mapUnlocked()) { showToast(_L('첫 보스를 잡으면 천명도가 열립니다', 'Beat your first boss to open the map')); return; }
+  if (document.getElementById('prestige-overlay') || window.__prestigePending) { showPrestigePrompt(); return; }
+  closeMap(); recoverLifeQi();
+  hide('s-over'); hide('s-win'); hide('s-seal');
+  if (document.getElementById('s-start').style.display !== 'flex') goToStart();
+  var top = mapTop(), topW = Math.min(4, Math.floor((top - 1) / 10)), H = 1010, h = '';
+  for (var w = 4; w >= 0; w--) {
+    var W = MAP_W[w], open = w <= topW;
+    if (!open) { h += '<div class="mp-w lock" style="background-image:url(\'' + WORLD_BG[W.c] + '\')"><div class="mp-h" style="top:78px"><b>' + _L(W.ko, W.en) + '</b><span>🔒 ' + _L(MAP_W[w - 1].ko + '을 깨면 열려요', 'Clear ' + MAP_W[w - 1].en) + '</span></div></div>'; continue; }
+    var cnt = w === 4 ? 11 : 10, pts = [], step = (H - 300) / (cnt - 2), nodes = '';
+    for (var i = 0; i < cnt; i++) pts.push([i === cnt - 1 ? 50 : 50 + 27 * Math.sin(i * 1.12 + w * 0.8), i === cnt - 1 ? 88 : H - 70 - i * step]);
+    var d = pts.map(function(p, k){ return (k ? 'L' : 'M') + p[0] * 10 + ' ' + p[1]; }).join(' ');
+    var doneN = Math.max(0, Math.min(cnt, top - 1 - w * 10)), d2 = pts.slice(0, Math.min(cnt, doneN + 1)).map(function(p, k){ return (k ? 'L' : 'M') + p[0] * 10 + ' ' + p[1]; }).join(' ');
+    for (i = 0; i < cnt; i++) {
+      var n = w * 10 + i + 1, S = mapStage(n), st = MAP_ST.s[n] || 0, cur = n === top && !st;
+      nodes += '<button type="button" class="mp-n ' + S.kind + (st ? ' done' : cur ? ' cur' : ' off') + '" id="mpn-' + n + '" style="left:' + pts[i][0].toFixed(1) + '%;top:' + pts[i][1].toFixed(0) + 'px" onclick="openMapStage(' + n + ')" aria-label="' + _mapName(S) + '">'
+        + '<img alt="" src="' + _mapImg(S.boss.id) + '"><span class="mp-no">' + (n === MAP_N ? '終' : S.i) + '</span>' + (st ? '<span class="mp-st">' + _starTxt(st) + '</span>' : '') + (cur ? '<span class="mp-go">' + _L('도전', 'PLAY') + '</span>' : '') + '</button>';
+    }
+    var ws = mapStars(w), got = MAP_ST.c[w] || 0, ch = MAP_CHEST[got], chest = ch
+      ? '<button type="button" class="mp-chest' + (ws >= ch[0] ? ' on' : '') + '" style="bottom:' + (w ? 14 : 16) + 'px" onclick="mapChest(' + w + ')">🎁 ' + (ws >= ch[0] ? _L('상자 열기', 'Open chest') : '★ ' + ws + '/' + ch[0]) + '<br>' + _L('젬 ', 'Gems ') + ch[1] + '</button>' : '';
+    h += '<div class="mp-w" style="background-image:url(\'' + WORLD_BG[W.c] + '\')"><svg viewBox="0 0 1000 ' + H + '" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="5" stroke-dasharray="3 13" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'
+      + (doneN ? '<path d="' + d2 + '" fill="none" stroke="#fcd34d" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>' : '') + '</svg>'
+      + nodes + chest + '</div>'
+      + '<div class="mp-w lock" style="height:86px;filter:none;background:#0b0618"><div class="mp-h" style="top:14px"><b>' + _L(W.ko, W.en) + '</b><span>' + _L(W.open[0], W.open[1]) + '</span></div></div>';
+  }
+  var ov = document.createElement('div'); ov.className = 'screen'; ov.id = 's-map'; ov.style.display = 'block'; ov.setAttribute('data-noi18n', '');
+  ov.innerHTML = '<div class="mp-top"><button type="button" onclick="mapHome()" aria-label="' + _L('메인으로', 'Home') + '">←</button><div class="t">' + _L('천명도', 'Map of Fate') + '</div><div class="c">❤ ' + lifeQi + '/' + lifeQiMax + '</div><div class="c">💎 ' + (gems || 0) + '</div><div class="c">★ ' + mapStars() + '</div></div><div class="mp-col">' + h + '</div>';
+  document.body.appendChild(ov);
+  var c = document.getElementById('mpn-' + top); if (c) { var r = c.getBoundingClientRect(); ov.scrollTop = r.top - ov.clientHeight * 0.55; }
+}
+function mapChest(w){
+  var got = MAP_ST.c[w] || 0, ch = MAP_CHEST[got]; if (!ch) return;
+  if (mapStars(w) < ch[0]) { showToast(_L('이 세계에서 별 ' + ch[0] + '개를 모으면 열려요', 'Collect ' + ch[0] + ' stars in this world')); return; }
+  MAP_ST.c[w] = got + 1; gems = (gems || 0) + ch[1]; save(); _mapSave();
+  try { playSound('coin'); playSound('reveal'); } catch(e) {}
+  showToast(_L('🎁 별 상자 — 젬 +' + ch[1], '🎁 Star chest — gems +' + ch[1]));
+  var y = document.getElementById('s-map').scrollTop; openMap(); document.getElementById('s-map').scrollTop = y;
+}
+
+/* ── 단계 창: 목표 확인 → 봉인 1개 고르기 → 도전 ── */
+var _mapPick = null;
+function closeMapSheet(){ var e = document.getElementById('mp-sheet'); if (e) e.remove(); }
+function openMapStage(n){
+  if (n > mapTop()) { showToast(_L('앞 단계를 먼저 깨 주세요', 'Clear the previous stage first')); return; }
+  /* 창을 닫았다 열어 봉인을 다시 뽑지 못하게, 같은 단계는 한 번 도전할 때까지 같은 후보를 둔다 */
+  if (!_mapPick || _mapPick.n !== n) {
+    var S = mapStage(n), pool = SEALS.filter(function(s){ return ['revive','max_hp','last_stand'].indexOf(s.effect) < 0 && !(s.effect === 'shield_break' && !S.boss.shield) && !(s.effect === 'saju_boost' && !yongShin); });
+    _mapPick = { n:n, c:shuffleArr(pool).slice(0, 3), sel:[], two:false };
+  }
+  _mapSheet();
+}
+function _mapSheet(){
+  closeMapSheet();
+  var P = _mapPick, S = mapStage(P.n), b = S.boss, st = MAP_ST.s[P.n] || 0, need = P.two ? 2 : 1;
+  var EN = {fire:'Fire', water:'Water', wood:'Wood', metal:'Metal', earth:'Earth'};
+  var weak = b.weak === 'any' ? _L('매 턴 바뀜', 'changes every turn') : ELEM_HAN[b.weak] + ' ' + _L(ELEM_MAP[b.weak].ko, EN[b.weak]);
+  var gi = b.gimmick && typeof GIMMICK_INFO !== 'undefined' && GIMMICK_INFO[b.gimmick];
+  var g = [[1, _L('승리', 'Win')], [2, _L(S.par + '수 안에', 'Within ' + S.par + ' moves')], [3, _L('체력 60% 이상', 'HP 60%+')]];
+  var ov = document.createElement('div'); ov.id = 'mp-sheet'; ov.setAttribute('data-noi18n', '');
+  ov.onclick = function(e){ if (e.target === ov) closeMapSheet(); };
+  ov.innerHTML = '<div class="mp-card"><div class="mp-hd"><img alt="" src="' + _mapImg(b.id) + '"><div><p style="color:#fde68a;font-weight:800">' + _mapName(S) + '</p><h3>' + T(b.name) + '</h3><p>' + _L('약점 ', 'Weak to ') + '<b style="color:' + ({fire:'#ff7b6b', water:'#7cc0ff', wood:'#6ee79a', metal:'#fcd34d', earth:'#e0a75a'}[b.weak] || '#fcd34d') + ';font-size:15px">' + weak + '</b>' + (gi ? ' · ' + gi.i + ' ' + T(gi.n) : '') + '</p></div></div>'
+    + '<div class="mp-gl">' + g.map(function(x){ var on = x[0] === 1 ? st > 0 : !!((MAP_ST.g || {})[P.n] & (x[0] === 2 ? 2 : 1)); return '<div class="' + (on ? 'on' : '') + '"><b>★</b>' + x[1] + '</div>'; }).join('') + '</div>'
+    + '<div class="mp-q">' + (need === 2 ? _L('봉인 2개를 고르세요', 'Pick 2 seals') : _L('들고 갈 봉인 1개를 고르세요', 'Pick 1 seal to bring')) + '</div>'
+    + '<div class="mp-sl">' + P.c.map(function(s, k){ return '<button type="button" class="' + (P.sel.indexOf(k) >= 0 ? 'on' : '') + '" onclick="mapPickSeal(' + k + ')"><span class="i">' + s.icon + '</span><b>' + T(s.name) + '</b>' + T(s.desc) + '</button>'; }).join('') + '</div>'
+    + (P.two || CK_PORTAL ? '' : '<button type="button" class="mp-ad" onclick="mapAdSeal()">' + (hasAdFree() ? _L('봉인 하나 더 들고 가기', 'Bring one more seal') : _L('📺 광고 보고 봉인 하나 더 들고 가기', '📺 Watch an ad to bring one more seal')) + '</button>')
+    + '<button type="button" class="mp-start" onclick="startMapStage()">' + _L('도전', 'Start') + ' <span style="font-size:14px">❤ 1</span></button>'
+    + '<div style="font-size:12px;color:#a79fc7;margin-top:5px">' + (st ? _L('이미 깬 단계예요 — 새 별을 따면 젬 +2', 'Already cleared — each new star gives 2 gems') : _L('처음 깨면 쓴 운기가 돌아와요', 'First clear gives your life back')) + '</div>'
+    + '<button type="button" class="mp-x" onclick="closeMapSheet()">' + _L('닫기', 'Close') + '</button></div>';
+  document.body.appendChild(ov);
+}
+function mapPickSeal(k){
+  var P = _mapPick; if (!P) return; var at = P.sel.indexOf(k), need = P.two ? 2 : 1;
+  if (at >= 0) P.sel.splice(at, 1); else { P.sel.push(k); while (P.sel.length > need) P.sel.shift(); }
+  try { playSound('select'); } catch(e) {}
+  _mapSheet();
+}
+function mapAdSeal(){ var P = _mapPick; if (!P || P.two) return; showRewardedAd(function(){ if (_mapPick !== P) return; P.two = true; if (document.getElementById('mp-sheet')) _mapSheet(); }); }
+
+function startMapStage(){
+  var P = _mapPick; if (!P) return;
+  recoverLifeQi();
+  if (lifeQi <= 0) { offerLifeQiSheet(); return; }
+  var need = P.two ? 2 : 1;
+  for (var k = 0; P.sel.length < need && k < P.c.length; k++) if (P.sel.indexOf(k) < 0) P.sel.push(k);   // 안 고르면 앞에서부터
+  var S = mapStage(P.n), fails = Math.min(3, Math.max(0, (MAP_ST.f[P.n] || 0) - 1));
+  if (lifeQi === lifeQiMax || !lastLifeRecoverTs) lastLifeRecoverTs = Date.now();
+  lifeQi--;
+  _clearModeFlags();
+  closeMap(); closeMapRes(); hide('s-start'); hide('s-over'); hide('s-win'); hide('s-seal');
+  runBosses = [S.boss]; bossIdx = 0; __runTok++; window.__moveTok = __runTok;
+  activeSeals = P.sel.map(function(i){ return P.c[i]; });
+  runScore = 0; boosterUses = 3; window.__capHits = 0; window.__actDmg = 0;
+  var bb = document.getElementById('boost-btn'); if (bb) { bb.innerHTML = '<i class="ic ic-bomb"></i>3'; bb.style.opacity = '1'; }
+  reviveUsed = false; reviveTriggeredThisRun = false; bossesCleared = 0; runGiEarned = 0; fateUnlockPending = false; runEventDmg = 0;
+  window.__sealRerollUsed = false; window.__sealAdRerollUsed = false; window.__adReviveUsed = false; window.__runSawAd = !!P.two && !hasAdFree();
+  window.__gemReviveUsed = false; window.__runBeastLvBoost = false; window.__cursedNext = false;
+  combo = 0; try { document.getElementById('combo-disp').textContent = '0'; } catch(e) {}
+  turnCount = 0; elemMatchStats = {fire:0,water:0,wood:0,metal:0,earth:0}; weakHitsThisBoss = 0; yongshinHitsThisBoss = 0; bossHitTakenThisBoss = false;
+  interactiveGuideActive = false; guideStepCount = 0;
+  window.__iljinBossRun = true; window.__mapRun = { n:P.n, tok:__runTok };
+  _mapPick = null; save();
+  charge = Math.min(100, Math.round(beastBonus('start_charge') + prestigeTreeBonus('startCharge')) + 15 * fails);
+  _resetBattleHud(); charge = Math.min(100, Math.round(beastBonus('start_charge') + prestigeTreeBonus('startCharge')) + 15 * fails);
+  updateSealSlots(); updateBossProg(); updateHeaderChips();
+  pHp = pMaxHp = Math.round((200 + (metaPurchases.hp_up || 0) * 10 + (sajuInput ? 30 : 0)) * (1 + (prestigeBonus.hp || 0)) * (1 + beastBonus('max_hp'))) + 15 * fails;
+  loadBoss(runBosses[0]); makeGrid(); render(); updAll(); initFxCanvas(); busy = true;
+  document.getElementById('stage-prog').textContent = '📍 ' + _mapName(S);
+  if (fails) setTimeout(function(){ try { flt(_L('🔥 설욕의 기운!', '🔥 Comeback power!'), null, '#fb923c', 24); } catch(e) {} }, 1200);
+  showBossIntro(currentBoss).then(function(){
+    startBGM('battle');
+    setMsg(_L('★ ' + S.par + '수 안에 · 체력 60% 이상이면 별 3개', '★ Win within ' + S.par + ' moves with 60%+ HP for 3 stars'));
+    setTurn('이동 가능'); busy = false;
+  }).catch(function(e){ console.warn('[startMapStage 복구]', e); busy = false; try { _ensurePlayable(); } catch(_) {} });
+}
+
+/* ── 결과 ── */
+function closeMapRes(){ var e = document.getElementById('s-map-res'); if (e) e.remove(); }
+function _mapEnd(){ window.__iljinBossRun = false; window.__mapRun = null; try { __downDone[__runTok + ':' + bossIdx] = 1; window.__seq = 0; busy = false; } catch(e) {} stopBGM(); try { clearGuideMarkers(); hideHpWarningBar(); hideTurnBanner(); } catch(e) {} }
+function _mapWin(){
+  var R = window.__mapRun, S = mapStage(R.n), mv = turnCount, hp = Math.round(100 * pHp / Math.max(1, pMaxHp));
+  var old = MAP_ST.s[R.n] || 0, first = !old;
+  MAP_ST.g = MAP_ST.g || {};
+  /* 별은 조건마다 따로 남긴다 — 이번엔 빨리, 다음엔 튼튼히 깨도 별 3개가 된다 */
+  var now = (mv <= S.par ? 2 : 0) | (hp >= 60 ? 4 : 0), bits = (MAP_ST.g[R.n] || 0);
+  bits |= (now & 2 ? 2 : 0) | (now & 4 ? 1 : 0); MAP_ST.g[R.n] = bits;
+  var st = 1 + (bits & 2 ? 1 : 0) + (bits & 1 ? 1 : 0), add = st - old;
+  MAP_ST.s[R.n] = st; delete MAP_ST.f[R.n];
+  var gem = add * 2, gi = first ? (S.kind === 'king' ? 10 : 3) : 0;
+  gems = (gems || 0) + gem; metaGi += gi;
+  if (first) { lifeQi = Math.min(lifeQiMax, lifeQi + 1); if (lifeQi >= lifeQiMax) lastLifeRecoverTs = 0; }
+  try { localStorage.setItem('cheonki.wins', String((parseInt(localStorage.getItem('cheonki.wins') || '0', 10) || 0) + 1)); } catch(e) {}
+  _mapSave(); save(); _mapEnd();
+  try { playSound('victory'); } catch(e) {}
+  var king = S.kind === 'king', line = '';
+  if (first && R.n === MAP_N) line = _L('천기의 문이 열렸다.<br>숨긴 줄의 주인은 처음부터 너였다.', 'The gate opens.<br>The hidden line was always yours.');
+  else if (first && king) line = T(STORY_END_WORLD[MAP_W[S.wi].w]) + '<br><b style="color:#fde68a">' + _L('새 세계가 열렸다 — ' + (MAP_W[S.wi + 1] || {ko:'천기의 문'}).ko, 'New world — ' + (MAP_W[S.wi + 1] || {en:'Gate of Heaven'}).en) + '</b>';
+  var miss = !(bits & 2) ? _L(S.par + '수 안에 깨면 별 하나 더 (이번 ' + mv + '수)', 'Win within ' + S.par + ' moves for another star (took ' + mv + ')') : !(bits & 1) ? _L('체력 60% 이상 남기면 별 하나 더 (이번 ' + hp + '%)', 'Keep 60%+ HP for another star (had ' + hp + '%)') : _L(mv + '수 · 체력 ' + hp + '%', mv + ' moves · HP ' + hp + '%');
+  var rw = []; if (gem) rw.push('💎 +' + gem); if (gi) rw.push(_L('기(氣) +', 'Qi +') + gi); if (first) rw.push(_L('운기 돌려받음', 'Life refunded'));
+  _mapRes(false, '<img class="mr-pic" alt="" src="' + _mapImg(S.boss.id) + '"><h2>' + (king ? _L('봉인 완료!', 'Sealed!') : _L('격파!', 'Victory!')) + '</h2><div class="mr-tx">' + _mapName(S) + ' · ' + T(S.boss.name) + '</div>'
+    + '<div class="mr-st">' + [1,2,3].map(function(i){ return '<span class="' + (i <= st ? 'on' : '') + '" style="animation-delay:' + (i * 260) + 'ms">★</span>'; }).join('') + '</div>'
+    + (line ? '<div class="mr-tx" style="font-family:\'Noto Serif KR\',serif;font-size:16px">' + line + '</div>' : '<div class="mr-tx">' + miss + '</div>')
+    + (rw.length ? '<div class="mr-rw">' + rw.join(' · ') + '</div>' : '')
+    + '<button type="button" class="mp-start" onclick="adBreak(' + (R.n < MAP_N ? 'function(){mapNext(' + (R.n + 1) + ')}' : 'mapBack') + ')">' + (R.n < MAP_N ? _L('다음 단계', 'Next stage') : _L('지도로', 'Map')) + '</button>'
+    + (st < 3 ? '<button type="button" class="mp-x" onclick="adBreak(function(){mapNext(' + R.n + ')})">' + _L('별 더 따기', 'Go for more stars') + '</button>' : '')
+    + (king ? '<button type="button" class="mp-x" onclick="mapShare(' + R.n + ')">' + _L('친구에게 자랑하기', 'Share with a friend') + '</button>' : '')
+    + (R.n < MAP_N ? '<button type="button" class="mp-x" onclick="adBreak(mapBack)">' + _L('지도로', 'Map') + '</button>' : ''));
+  window.__mapWonBack = true;
+  for (var i = 1; i <= st; i++) setTimeout(function(){ try { if (document.getElementById('s-map-res')) playSound('reveal'); } catch(e) {} }, i * 260);
+  if (first && king) try { spawnConfettiV85(); } catch(e) {}
+}
+function _mapLose(){
+  var R = window.__mapRun, S = mapStage(R.n), left = Math.max(1, Math.round(100 * eHp / Math.max(1, eMaxHp)));
+  if (!MAP_ST.s[R.n]) MAP_ST.f[R.n] = (MAP_ST.f[R.n] || 0) + 1;
+  _mapSave(); save(); _mapEnd();
+  try { playSound('gameover'); } catch(e) {}
+  var f = MAP_ST.f[R.n] || 0, tip = S.boss.weak === 'any' ? _L('약점이 매 턴 바뀌어요. 위쪽 약점 표시를 보고 노리세요.', 'The weakness changes every turn. Watch the badge on top.')
+    : _L('약점 ' + ELEM_HAN[S.boss.weak] + '(' + ELEM_MAP[S.boss.weak].ko + ') 타일을 맞추면 피해가 2.2배예요.', 'Match ' + ELEM_HAN[S.boss.weak] + ' tiles for 2.2x damage.');
+  _mapRes(true, '<img class="mr-pic" alt="" src="' + _mapImg(S.boss.id) + '"><h2>' + (left <= 25 ? _L('아깝다!', 'So close!') : _L('패배', 'Defeated')) + '</h2><div class="mr-tx">' + _mapName(S) + ' · ' + T(S.boss.name) + '</div><div class="mr-bar"><i style="width:' + left + '%"></i></div><div class="mr-tx" style="font-weight:800">' + _L('보스 체력 ' + left + '% 남음', 'Boss HP ' + left + '% left') + '</div><div class="mr-tx" style="margin-top:8px">' + tip + '</div>'
+    + (f >= 1 ? '<div class="mr-rw">🔥 ' + (f >= 2 ? _L('설욕의 기운 — 다음 도전 최대 체력 +' + 15 * Math.min(3, f - 1), 'Comeback power — max HP +' + 15 * Math.min(3, f - 1) + ' next try') : _L('다른 봉인을 골라 다시 붙어 보세요', 'Try again with a different seal')) + '</div>' : '')
+    + '<button type="button" class="mp-start" onclick="adBreak(function(){mapNext(' + R.n + ')})">' + _L('다시 도전', 'Retry') + '</button><button type="button" class="mp-x" onclick="adBreak(mapBack)">' + _L('지도로', 'Map') + '</button>');
+}
+function _mapRes(lose, h){
+  closeMapRes(); var ov = document.createElement('div'); ov.className = 'screen' + (lose ? ' lose' : ''); ov.id = 's-map-res'; ov.style.display = 'flex'; ov.setAttribute('data-noi18n', ''); ov.innerHTML = h; document.body.appendChild(ov);
+}
+function mapNext(n){ mapBack(); openMapStage(n); }
+function mapBack(){
+  closeMapRes(); goToStart(); openMap();
+  if (window.__mapWonBack) { window.__mapWonBack = false; setTimeout(function(){ try { _ckReviewMaybe(); } catch(e) {} }, 900); }
+}
+function mapShare(n){
+  var S = mapStage(n);
+  _ckShare(_L('☯ 천명도 「' + MAP_W[S.wi].ko + '」 정복! ' + S.boss.name + '까지 봉인했다 (별 ' + mapStars() + '개)\n너는 어디까지 갈 수 있어? 👉 천기누설', '☯ I conquered ' + MAP_W[S.wi].en + ' and sealed ' + T(S.boss.name) + '! (' + mapStars() + ' stars)\nHow far can you go? 👉 Cheonki'), 'map');
+}
+</script>
+<!-- MAPMODE:END -->
 </body>
 </html>

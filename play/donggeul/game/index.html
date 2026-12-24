@@ -47,6 +47,13 @@ button{font-family:inherit;color:inherit;border:0;cursor:pointer}
 #hud .meter{position:absolute;left:20px;top:146px;background:#fff;border-radius:26px;padding:6px 18px;font-size:28px;box-shadow:0 4px 0 #d9b98f;white-space:nowrap;display:none}
 #hud .meter.on{display:block}
 #hud .meter.warn{background:#ffe0d8;color:#c9352a}
+#hud .side{position:absolute;left:50%;top:196px;transform:translateX(-50%);background:#fff;border-radius:24px;padding:4px 16px 9px 6px;font-size:24px;display:none;align-items:center;gap:6px;box-shadow:0 3px 0 #d9b98f;white-space:nowrap;overflow:hidden}
+#hud .side.on{display:flex;animation:gdrop .45s cubic-bezier(.2,1.5,.4,1)}
+#hud .side.done{background:#ffe27a}
+#hud .side canvas{width:36px;height:36px}
+#hud .side canvas#sideGuest{width:44px;height:44px;border-radius:50%;background:#ffe9c8}
+#hud .side i{position:absolute;left:0;bottom:0;height:6px;background:#7cc36a;transition:width .2s linear}
+#hud .side i.warn{background:#e8584a}
 #hud .best{position:absolute;left:0;right:0;top:110px;text-align:center;font-size:26px;color:#fff;text-shadow:0 2px 0 #a34536}
 #banner{position:absolute;left:0;right:0;top:560px;text-align:center;font-size:64px;color:#fff;pointer-events:none;
   text-shadow:0 5px 0 #a34536,0 0 20px rgba(0,0,0,.15);opacity:0;transition:opacity .2s}
@@ -91,6 +98,13 @@ button{font-family:inherit;color:inherit;border:0;cursor:pointer}
   text-shadow:0 8px 0 #c9453a,0 14px 0 #8f3027,0 20px 26px rgba(0,0,0,.18)}
 #home .logo div{font-size:34px;color:var(--ink2);margin-top:14px}
 #home #dailyBtn{position:absolute;left:50%;top:330px;transform:translateX(-50%);height:96px;font-size:36px;padding:0 34px;white-space:nowrap}
+#home #misBtn{position:absolute;left:50%;top:450px;transform:translateX(-50%);height:80px;font-size:30px;padding:0 30px;white-space:nowrap}
+#home #misBtn.dot::after{content:"";position:absolute;right:6px;top:4px;width:22px;height:22px;border-radius:50%;background:#e8584a;border:3px solid #fff}
+#home #misBtn.fin{opacity:.75}
+.misRow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;font-size:28px;text-align:left}
+.misRow span{flex:1}.misRow small{display:block;font-size:22px;color:var(--ink2)}
+.misRow .btn{width:auto;min-width:150px;height:70px;font-size:26px;padding:0 16px;margin:0}
+.misRow.all{border-top:2px dashed #e3cfae;padding-top:12px}
 #home #dailyBtn.done{background:#e3d3bd;box-shadow:none;color:#fff;font-size:26px}
 #home .menu{position:absolute;left:80px;right:80px;bottom:120px}
 #home .menu .row{display:flex;gap:20px;margin-top:26px}
@@ -133,16 +147,16 @@ button{font-family:inherit;color:inherit;border:0;cursor:pointer}
 #dex .cell.unk{color:#c7ab88}
 #dex h2{position:absolute;left:0;right:0;top:44px;pointer-events:none;text-align:center;margin:0;font-size:58px;font-weight:400}
 #dex #dexBack{left:28px;top:28px}
-#dex .tabs{position:absolute;left:110px;right:40px;top:132px;display:flex;gap:16px}
-#dex .tabs button{flex:1;height:88px;border-radius:44px;background:#fff;font-size:32px;box-shadow:0 5px 0 #d9b98f;color:var(--ink2)}
-#dex .tabs button.on{background:var(--red);color:#fff;box-shadow:0 5px 0 #b33d31}
+#dex .tabs,#deco .tabs{position:absolute;left:110px;right:40px;top:132px;display:flex;gap:16px}
+#dex .tabs button,#deco .tabs button{flex:1;height:88px;border-radius:44px;background:#fff;font-size:32px;box-shadow:0 5px 0 #d9b98f;color:var(--ink2)}
+#dex .tabs button.on,#deco .tabs button.on{background:var(--red);color:#fff;box-shadow:0 5px 0 #b33d31}
 #dex .grid{top:250px;padding-bottom:40px}
 #dex{overflow-y:auto}
 #dex .cell{cursor:pointer;position:relative}
 #dex .cell .sh{position:absolute;right:12px;top:8px;color:#ffb800;font-size:30px;text-shadow:0 2px 0 #c98a10}
 #dex .cell .hearts{display:block;color:#e8584a;font-size:20px;letter-spacing:2px}
-#dex .mbar{grid-column:1/-1;display:flex;gap:12px;justify-content:center}
-#dex .mbar button{height:64px;padding:0 26px;border-radius:32px;background:#fff;font-size:28px;color:var(--ink2);box-shadow:0 4px 0 #d9b98f}
+#dex .mbar{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#dex .mbar button{height:64px;padding:0 10px;white-space:nowrap;border-radius:32px;background:#fff;font-size:28px;color:var(--ink2);box-shadow:0 4px 0 #d9b98f}
 #dex .mbar button.on{background:#ffe27a;color:var(--ink)}
 #dex .grid.list{grid-template-columns:1fr;gap:16px}
 #dex .page{background:#fffaf0;border-radius:24px;padding:18px 26px;box-shadow:0 5px 0 #d9b98f;font-size:26px;text-align:left}
@@ -155,7 +169,20 @@ button{font-family:inherit;color:inherit;border:0;cursor:pointer}
 #deco h2{position:absolute;left:120px;right:200px;top:44px;white-space:nowrap;pointer-events:none;text-align:center;margin:0;font-size:52px;font-weight:400}
 #deco #decoBack{left:28px;top:28px}
 #deco .coinBar{left:auto;right:28px}
+.kt{background:#fff;border-radius:28px;box-shadow:0 6px 0 #d9b98f;padding:16px 20px;display:flex;align-items:center;gap:16px;font-size:31px;text-align:left}
+.kt .ic{font-size:60px;width:92px;text-align:center;flex:none}.kt .tx{flex:1}.kt .tx small{display:block;font-size:23px;color:var(--ink2);margin-top:4px;line-height:1.3}
+.kt .pips{color:#f0a020;font-size:24px;letter-spacing:1px;white-space:nowrap}
+.kt button{flex:none;min-width:168px;height:84px;border-radius:42px;background:var(--red);color:#fff;font-size:28px;box-shadow:0 5px 0 #b33d31;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.kt button.poor{opacity:.55}.kt button.own{background:#cfc2b0;box-shadow:0 5px 0 #a89880}
+.morecoin{height:88px;border-radius:44px;background:#ffd84a;color:var(--ink);font-size:30px;box-shadow:0 5px 0 #d9a520;margin-top:6px}
+#tools{position:absolute;left:0;right:0;bottom:8px;display:none;justify-content:center;gap:28px;pointer-events:none}
+#tools.on{display:flex}
+#tools button{pointer-events:auto;position:relative;width:84px;height:84px;border-radius:50%;background:#fff;font-size:42px;box-shadow:0 5px 0 #d9b98f;padding:0;line-height:1}
+#tools button b{position:absolute;right:-10px;top:-10px;min-width:36px;height:36px;border-radius:18px;background:var(--red);color:#fff;font-size:22px;line-height:36px;font-weight:400;padding:0 6px}
+#tools button b.ad{background:#3aa55a}#tools button b.no{background:#b9a690}
+#tools button.act{background:#ffe27a;box-shadow:0 0 0 6px #fff6c0,0 5px 0 #d9b98f}
 #deco .grid{position:absolute;left:40px;right:40px;top:170px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#deco{overflow-y:auto} #deco .tabs{left:40px} #deco .grid{top:250px;padding-bottom:40px} #deco .grid.list{grid-template-columns:1fr}
 #deco .dc{background:#fff;border-radius:28px;text-align:center;box-shadow:0 6px 0 #d9b98f;padding:12px 10px 14px;font-size:26px}
 #deco .dc canvas{width:100%;height:auto;display:block;border-radius:18px;background:#fbe4c0;margin-bottom:6px}
 #deco .dc button{margin-top:8px;width:100%;height:84px;border-radius:42px;background:var(--red);color:#fff;font-size:28px;box-shadow:0 5px 0 #b33d31}
@@ -179,6 +206,7 @@ button{font-family:inherit;color:inherit;border:0;cursor:pointer}
 #pshop .it.top{background:#fff6d6}
 #pshop .note{font-size:22px;color:#b08a62;text-align:center;margin:6px 0 14px;line-height:1.4}
 #pshop .link{display:block;margin:0 auto}
+#card .xp-btn{font-size:22px;padding:12px 24px 12px 14px;gap:12px;color:#7a5a3c;background:rgba(122,90,60,.08);border-color:rgba(122,90,60,.3)}#card .xp-mini img{width:38px;height:38px;border-radius:9px;margin-left:-9px;box-shadow:0 0 0 2px #fff7ec}#card .xp-mini img:first-child{margin-left:0}
 .card .xpromo{margin-top:18px;font-size:22px;color:#b08a62;line-height:1.5}
 .card .xpromo a{display:inline-block;color:var(--red);text-decoration:none;padding:10px 12px;font-size:24px}
 /* 설정 */
@@ -215,15 +243,18 @@ body.ck-bnr-on #home, body.ck-bnr-on #chap{bottom:var(--ck-bnr-d,0px)}
     <div class="goal" id="goal"><canvas width="120" height="120" id="guestIcon"></canvas><span id="goalTxt"></span><canvas width="88" height="88" id="goalIcon"></canvas></div>
     <div class="best" id="bestTxt"></div>
     <div class="meter" id="meter"></div>
+    <div class="side" id="side"><canvas width="96" height="96" id="sideGuest"></canvas><span id="sideTxt"></span><canvas width="72" height="72" id="sideIcon"></canvas><i id="sideBar"></i></div>
     <div class="next"><span id="nextLbl"></span><canvas width="144" height="144" id="nextIcon"></canvas><b id="nextName"></b></div>
     <div id="banner"></div>
     <div id="hint">👆</div>
+    <div id="tools"></div>
   </div>
 
   <div id="home" class="layer">
     <button id="setBtn" class="round" aria-label="settings">⚙</button>
     <div class="coinBar" id="coinBar"></div>
     <button class="btn green" id="dailyBtn"></button>
+    <button class="btn sub" id="misBtn"></button>
     <div class="logo"><h1 id="logoTxt">동글분식</h1><div id="logoSub"></div></div>
     <div class="menu">
       <button class="btn" id="playBtn"></button>
@@ -237,7 +268,7 @@ body.ck-bnr-on #home, body.ck-bnr-on #chap{bottom:var(--ck-bnr-d,0px)}
         <button class="btn sub" id="payBtn"></button>
       </div>
     </div>
-    <div class="ver">v1.0.3</div>
+    <div class="ver">v1.3.0</div>
   </div>
 
   <div id="chap" class="layer">
@@ -258,6 +289,7 @@ body.ck-bnr-on #home, body.ck-bnr-on #chap{bottom:var(--ck-bnr-d,0px)}
   <div id="deco" class="layer">
     <button id="decoBack" class="round" aria-label="back">←</button>
     <h2 id="decoTitle"></h2>
+    <div class="tabs"><button id="tabDeco"></button><button id="tabKit"></button><button id="tabTool"></button></div>
     <div class="coinBar" id="decoCoin"></div>
     <div class="grid" id="decoGrid"></div>
   </div>
@@ -445,22 +477,22 @@ ko:{
   endlessLock:"1장을 마치면 열려요", dexTitle:"도감", unknown:"???",
   settings:"설정", sound:"효과음", music:"음악", vib:"진동", lang:"언어", on:"켜짐", off:"꺼짐",
   privacyOpt:"광고 개인정보 선택", privacy:"개인정보처리방침", close:"닫기",
-  skip:"건너뛰기 ›", tap:"화면을 누르세요", tapPC:"클릭하거나 스페이스를 누르세요", rule1:"같은 음식 두 개를 붙이면", rule2:"한 단계 큰 음식이 돼요!", chDone:"{c}장 완료! 동전으로 가게를 꾸며요", theEnd:"1부 끝 · 고마워요!", attT:"출석 {n}일째!", attSub:"매일 들르면 동전이 점점 많아져요 · 7일째 150개", attGet:"동전 {c}개 받기", attDay:"{d}일", attMiss:"하루를 건너뛰어 1일째부터 다시 시작해요", attGot:"동전 {c}개를 받았어요! 내일도 만나요", more:"앰지커머스의 다른 게임", gCk:"천기누설", gJs:"정시 퇴근", gFa:"FUSION ACE", gDk:"도깨비 틀린그림", gRs:"로봇씨름", pay:"🛍 상점", payT:"상점", useIt:"쓰기", using:"쓰는 중", restore:"구매 복원", payNote:"한 번 사면 평생 · 앱을 지웠다 깔아도 「구매 복원」으로 돌아와요", noAdsLink:"광고 없이 즐기기 ›", contFree:"이어하기 (광고 없이)", quiet:"진동·무음 모드라 소리 없이 시작해요 · 설정에서 켤 수 있어요", noBuy:"지금은 구매할 수 없습니다", bought:"구매 완료 — {n}", hasIt:"이미 가지고 있어요", pend:"결제 대기 중 — 끝나면 다음 실행 때 들어와요", buyFail:"구매를 완료하지 못했습니다", rest0:"복원할 구매가 없어요", restN:"구매 {n}개를 복원했어요", restFail:"복원하지 못했습니다",
+  skip:"건너뛰기 ›", tap:"화면을 누르세요", tapPC:"클릭하거나 스페이스를 누르세요", rule1:"같은 음식 두 개를 붙이면", rule2:"한 단계 큰 음식이 돼요!", chDone:"{c}장 완료! 동전으로 가게를 꾸며요", theEnd:"2부 끝 · 고마워요!", part2:"새 이야기 8~10장이 열렸어요! 중식·일식·양식", tools:["치우기","흔들기","바꾸기"], toolD:["고른 음식 하나를 판에서 치워요","판을 흔들어 음식 자리를 섞어요","들고 있는 음식을 다른 것으로 바꿔요"], kit:["동전 주머니","넉넉한 쟁반","도구 선반"], kitD:["판을 깨고 받는 동전이 단계마다 10%씩 늘어요","단계마다 남은 번 +1, 바쁜 시간 +2초","매일 처음 들어오면 도구를 단계 수만큼 하나씩 받아요"], tabDeco:"꾸미기", tabKit:"주방", tabTool:"도구", kitT:"주방 키우기", toolT:"도구 사기", maxLv:"최고 단계", kitUp:"{n} {l}단계!", moreCoin:"동전이 모자라요? 동전 꾸러미 보기", rmHint:"치울 음식을 누르세요", toolNone:"도구가 없어요 · 가게 키우기 > 도구에서 살 수 있어요", toolGot:"도구를 하나 받았어요!", shelfGift:"도구 선반: 오늘의 도구 {n}개씩!", attT:"출석 {n}일째!", attSub:"매일 들르면 동전이 점점 많아져요 · 7일째 150개", attGet:"동전 {c}개 받기", attDay:"{d}일", attMiss:"하루를 건너뛰어 1일째부터 다시 시작해요", attGot:"동전 {c}개를 받았어요! 내일도 만나요", more:"앰지커머스의 다른 게임", gCk:"천기누설", gJs:"정시 퇴근", gFa:"FUSION ACE", gDk:"도깨비 틀린그림", gRs:"로봇씨름", pay:"🛍 상점", payT:"상점", useIt:"쓰기", using:"쓰는 중", restore:"구매 복원", payNote:"메뉴판·광고 없애기·테마는 한 번 사면 평생 · 앱을 지웠다 깔아도 「구매 복원」으로 돌아와요 (동전은 쓰면 줄어요)", noAdsLink:"광고 없이 즐기기 ›", contFree:"이어하기 (광고 없이)", quiet:"진동·무음 모드라 소리 없이 시작해요 · 설정에서 켤 수 있어요", noBuy:"지금은 구매할 수 없습니다", bought:"구매 완료 — {n}", hasIt:"이미 가지고 있어요", pend:"결제 대기 중 — 끝나면 다음 실행 때 들어와요", buyFail:"구매를 완료하지 못했습니다", rest0:"복원할 구매가 없어요", restN:"구매 {n}개를 복원했어요", restFail:"복원하지 못했습니다",
   ad2x:"📺 광고 보고 동전 2배 (+{n})", ad2xFree:"동전 2배 받기 (+{n})", ad2xDone:"동전을 2배로 받았어요", noti:"알림(저녁 7시 반)",
-  order:"{f} 주세요!", thanks:"고마워요!", coins:"동전 +{n}", shop:"꾸미기", shopT:"가게 꾸미기", buy:"사기", owned:"있음", needCoin:"동전이 모자라요",
-  menuName:["분식","시장","잔치"], menuPick:"메뉴판 고르기", menuNew:"새 메뉴판이 열렸어요: {m}",
-  mfood:[["꿀떡","순대","동그랑땡","튀김","빈대떡","잡채","떡국","해물파전","부대찌개","삼계탕","시장 한 상"],["약과","송편","화전","식혜","모둠전","불고기","갈비찜","구절판","신선로","잔치국수","잔칫상"]],
-  mdesc:[["","","","","","","","","","",""],["","","","","","","","","","",""]],
-  mtrait:[["달콤한 막내","수줍은 단골","동글동글 반장","바삭 대장","바삭한 수다쟁이","윤기 자랑","새해 인사꾼","시원한 바다파","푸짐한 잡탕","기운 대장","시장의 꿈"],["꽃단장 막내","추석 단골","봄꽃 아가씨","시원한 막내둥이","모둠 반장","달콤 짭짤","잔치의 주인공","정갈한 선비","궁중 손님","장수 기원","잔치의 꿈"]],
+  order:"{f} 주세요!", thanks:"고마워요!", coins:"동전 +{n}", shop:"가게 키우기", shopT:"가게 꾸미기", buy:"사기", owned:"있음", needCoin:"동전이 모자라요",
+  menuName:["분식","시장","잔치","중식","일식","양식"], menuPick:"메뉴판 고르기", menuNew:"새 메뉴판이 열렸어요: {m}",
+  mfood:[["꿀떡","순대","동그랑땡","튀김","빈대떡","잡채","떡국","해물파전","부대찌개","삼계탕","시장 한 상"],["약과","송편","화전","식혜","모둠전","불고기","갈비찜","구절판","신선로","잔치국수","잔칫상"],["참깨볼", "춘권", "샤오롱바오", "하가우", "군만두", "꿔바로우", "짜장면", "짬뽕", "탕수육", "마파두부", "중식 한 상"],["타코야키", "오니기리", "연어 초밥", "다이후쿠", "새우튀김", "오코노미야키", "돈카츠", "우동", "라멘", "모둠 초밥", "일식 한 상"],["쿠키", "도넛", "감자튀김", "핫도그", "햄버거", "오므라이스", "스파게티", "피자", "스테이크", "로스트 치킨", "양식 한 상"]],
+  mdesc:[["","","","","","","","","","",""],["","","","","","","","","","",""],["", "", "", "", "", "", "", "", "", "", ""],["", "", "", "", "", "", "", "", "", "", ""],["", "", "", "", "", "", "", "", "", "", ""]],
+  mtrait:[["달콤한 막내","수줍은 단골","동글동글 반장","바삭 대장","바삭한 수다쟁이","윤기 자랑","새해 인사꾼","시원한 바다파","푸짐한 잡탕","기운 대장","시장의 꿈"],["꽃단장 막내","추석 단골","봄꽃 아가씨","시원한 막내둥이","모둠 반장","달콤 짭짤","잔치의 주인공","정갈한 선비","궁중 손님","장수 기원","잔치의 꿈"],["깨알 막내", "돌돌 말이", "육즙 폭탄", "말간 새침이", "바삭 밑바닥", "새콤 바삭", "까만 인기왕", "얼큰 바다파", "소스 심판", "얼얼 매콤이", "중식의 꿈"],["동글 문어", "세모 도시락", "주황 멋쟁이", "말랑 막내", "바삭 새우", "지글 철판", "바삭 큰형님", "후루룩 굵은 면", "진한 국물파", "알록달록 모둠", "일식의 꿈"],["달콤 막내", "구멍 멋쟁이", "짭짤 길쭉이", "길쭉 꼬마", "겹겹 쌓기왕", "케첩 하트", "돌돌 감기왕", "쭉쭉 치즈왕", "지글 큰손", "황금 통통이", "양식의 꿈"]],
   mline:[["한입에 꿀이 톡 터져요.","시장 골목 터줏대감이에요.","명절이면 제일 바빠요.","튀김옷이 제일 자랑이에요.","비 오는 날 인기 최고예요.","잔칫날 꼭 불러 주세요.","먹으면 한 살 더 먹어요.","파가 길어서 자랑이에요.","라면 사리는 필수예요.","여름엔 저를 찾아요.","시장 맛이 다 모였어요."],
-   ["꽃처럼 예쁘게 구워졌어요.","반달 모양이 자랑이에요.","진달래를 얹고 왔어요.","밥알이 동동 떠요.","여럿이 모여야 신나요.","양념이 쏙 배었어요.","뼈까지 부드러워요.","아홉 칸에 다 담았어요.","임금님도 드셨대요.","오래오래 행복하래요.","모두 모이면 잔치예요!"]],
+   ["꽃처럼 예쁘게 구워졌어요.","반달 모양이 자랑이에요.","진달래를 얹고 왔어요.","밥알이 동동 떠요.","여럿이 모여야 신나요.","양념이 쏙 배었어요.","뼈까지 부드러워요.","아홉 칸에 다 담았어요.","임금님도 드셨대요.","오래오래 행복하래요.","모두 모이면 잔치예요!"],["깨가 쏟아지게 고소해요.", "바삭하게 돌돌 말렸어요.", "한 입 물면 국물이 톡!", "속이 비치는 새침데기예요.", "밑바닥이 바삭해야 진짜죠.", "새콤달콤 찹쌀 옷을 입었어요.", "이사하는 날엔 꼭 불러요.", "비 오는 날 국물 최고예요.", "부어 먹을까, 찍어 먹을까?", "매콤함 뒤에 얼얼함이 와요.", "빙글빙글 원탁 위에 다 모였어요."],["안에 문어가 쏙 숨었어요.", "소풍 가방엔 꼭 들어가요.", "연어가 이불처럼 덮였어요.", "말랑말랑, 딸기가 쏙.", "새우가 바삭 갑옷을 입었어요.", "철판 위에서 춤을 춰요.", "바삭함은 제가 대장이에요.", "면발이 제일 굵어요.", "국물 한 모금에 하루가 풀려요.", "한 접시에 바다가 다 있어요.", "정갈하게 한 상 차렸어요."],["초콜릿 칩이 콕콕 박혔어요.", "가운데 구멍은 비밀이에요.", "케첩만 있으면 끝없이 먹어요.", "케첩·머스터드 지그재그!", "두 손으로 꼭 잡고 먹어요.", "케첩으로 하트를 그렸어요.", "포크로 돌돌 감아 먹어요.", "치즈가 쭉쭉 늘어나요.", "지글지글 소리부터 맛있어요.", "파티의 주인공이에요.", "세계 손님이 다 모였어요!"]],
   book:"도감", tabFood:"메뉴판", tabGuest:"손님", tabNote:"수첩",
   shiny:"반짝!", shinyFound:"반짝 {f} 발견!", shinyName:"반짝 {f}", shinyHint:"합칠 때 아주 가끔 반짝이는 친구가 나와요",
   daily:"★ 오늘의 주문", dailyBonus:"★ 오늘의 주문 보너스!", dailyDone:"오늘 주문 완료 · 내일 또 와요", dailyT:"오늘의 특별 주문",
   pageFound:"할머니 수첩 한 장을 찾았어요!", pageLocked:"아직 못 찾은 장", noteTitle:"할머니의 비밀 수첩",
   heartOpen:"♥ {n}의 이야기가 열렸어요!", heartHint:"♥ 3개를 모으면 이야기가 열려요", epTitle:"{n}의 이야기", from:"사는 곳", fav:"좋아하는 메뉴", notMet:"아직 안 왔어요",
   combo:"{n}연쇄!", wow:"와!", full:"한 상 완성!",
-  ch:["골목 끝 분식집","학교 앞","비 오는 날","전통시장","새 이웃 가게","동네 축제","할머니 오신 날"],
+  ch:["골목 끝 분식집","학교 앞","비 오는 날","전통시장","새 이웃 가게","동네 축제","할머니 오신 날","짜장면 데이","유키네 부엌","세계 손님 잔치"],
   deco:["간판","동그란 의자","줄무늬 차양","떡 진열장","메뉴 칠판","축제 등불","화분","가게 고양이","외국어 메뉴판"],
   who:{gm:"할머니",me:"나",mj:"민지",gp:"떡집 할아버지",ow:"새 가게 사장님",aj:"동네 아주머니",jun:"꼬마 준이",yuki:"유키",emily:"에밀리",lucas:"루카스"},
   whoFrom:{gm:"동글분식",mj:"학교 앞",gp:"전통시장 떡집",ow:"길 건너 가게",aj:"골목 앞집",jun:"골목 놀이터",yuki:"일본 오사카",emily:"미국 시애틀",lucas:"브라질 상파울루"},
@@ -487,22 +519,22 @@ en:{
   endlessLock:"Clear Chapter 1 to unlock", dexTitle:"Book", unknown:"???",
   settings:"Settings", sound:"Sound", music:"Music", vib:"Vibration", lang:"Language", on:"On", off:"Off",
   privacyOpt:"Ad privacy choices", privacy:"Privacy policy", close:"Close",
-  skip:"Skip ›", tap:"Tap to continue", tapPC:"Click or press Space", rule1:"Two of the same food", rule2:"merge into the next dish!", chDone:"Chapter {c} done! Spend coins on your shop", theEnd:"End of Part 1 · Thank you!", attT:"Day {n} check-in!", attSub:"Come back daily for more coins · 150 on day 7", attGet:"Get {c} coins", attDay:"Day {d}", attMiss:"You missed a day, so the streak restarts at day 1", attGot:"Got {c} coins! See you tomorrow", more:"More games from MG Commerce", gCk:"Cheonki", gJs:"On-Time Departure", gFa:"FUSION ACE", gDk:"Spot the Difference", gRs:"Robo Ssireum", pay:"🛍 Store", payT:"Store", useIt:"Use", using:"In use", restore:"Restore purchases", payNote:"Buy once, keep forever · reinstalled? Tap “Restore purchases”", noAdsLink:"Play without ads ›", contFree:"Continue (no ads)", quiet:"Phone is on silent/vibrate, so sound starts off · turn it on in Settings", noBuy:"Purchases are not available right now", bought:"Purchased — {n}", hasIt:"Already owned", pend:"Payment pending — it will arrive on next launch", buyFail:"Purchase failed", rest0:"Nothing to restore", restN:"Restored {n}", restFail:"Restore failed",
+  skip:"Skip ›", tap:"Tap to continue", tapPC:"Click or press Space", rule1:"Two of the same food", rule2:"merge into the next dish!", chDone:"Chapter {c} done! Spend coins on your shop", theEnd:"End of Part 2 · Thank you!", part2:"New chapters 8–10 are open! Chinese, Japanese & Western food", tools:["Remove","Shake","Swap"], toolD:["Take one food you pick off the board","Shake the board to shuffle the food","Swap the food you are holding"], kit:["Coin Pouch","Big Tray","Tool Shelf"], kitD:["+10% coins from cleared stages per level","+1 drop and +2s rush time per level","Free tools every day, one per level"], tabDeco:"Decor", tabKit:"Kitchen", tabTool:"Tools", kitT:"Kitchen", toolT:"Tools", maxLv:"Max level", kitUp:"{n} level {l}!", moreCoin:"Need coins? See coin packs", rmHint:"Tap the food to remove", toolNone:"No tools left · buy more in Upgrade > Tools", toolGot:"You got a tool!", shelfGift:"Tool Shelf: {n} of each tool today!", attT:"Day {n} check-in!", attSub:"Come back daily for more coins · 150 on day 7", attGet:"Get {c} coins", attDay:"Day {d}", attMiss:"You missed a day, so the streak restarts at day 1", attGot:"Got {c} coins! See you tomorrow", more:"More games from MG Commerce", gCk:"Cheonki", gJs:"On-Time Departure", gFa:"FUSION ACE", gDk:"Spot the Difference", gRs:"Robo Ssireum", pay:"🛍 Store", payT:"Store", useIt:"Use", using:"In use", restore:"Restore purchases", payNote:"Menus, ad-free and themes are yours forever · reinstalled? Tap “Restore purchases” (coins are used up when spent)", noAdsLink:"Play without ads ›", contFree:"Continue (no ads)", quiet:"Phone is on silent/vibrate, so sound starts off · turn it on in Settings", noBuy:"Purchases are not available right now", bought:"Purchased — {n}", hasIt:"Already owned", pend:"Payment pending — it will arrive on next launch", buyFail:"Purchase failed", rest0:"Nothing to restore", restN:"Restored {n}", restFail:"Restore failed",
   ad2x:"📺 Watch an ad for double coins (+{n})", ad2xFree:"Double coins (+{n})", ad2xDone:"You got double coins", noti:"Notifications (7:30 PM)",
-  order:"{f}, please!", thanks:"Thank you!", coins:"Coins +{n}", shop:"Decor", shopT:"Shop decor", buy:"Buy", owned:"Owned", needCoin:"Not enough coins",
-  menuName:["Bunsik","Market","Feast"], menuPick:"Pick a menu", menuNew:"New menu unlocked: {m}",
-  mfood:[["Kkultteok","Sundae","Donggeurang-ttaeng","Twigim","Bindaetteok","Japchae","Tteokguk","Haemul pajeon","Budae-jjigae","Samgyetang","Market feast"],["Yakgwa","Songpyeon","Hwajeon","Sikhye","Modeum jeon","Bulgogi","Galbi-jjim","Gujeolpan","Sinseollo","Janchi guksu","Feast table"]],
-  mdesc:[["honey rice cake","Korean sausage","meat & veggie patty","fried shrimp","mung bean pancake","glass noodles","rice cake soup","seafood scallion pancake","army stew","ginseng chicken soup","the whole market table"],["honey flower cookie","half-moon rice cake","flower rice pancake","sweet rice drink","assorted pancakes","marinated beef","braised short ribs","nine-section platter","royal hot pot","banquet noodles","the whole feast"]],
-  mtrait:[["Sweet little one","Shy regular","Round class captain","Crunch boss","Crispy chatterbox","Proud of its shine","New Year greeter","Fresh from the sea","Hearty mix master","Power booster","Market's dream"],["Flower-dressed little one","Chuseok regular","Spring blossom","Cool little one","Leader of the platter","Sweet and savory","Star of the party","Neat scholar","Royal guest","Wish for long life","Feast's dream"]],
+  order:"{f}, please!", thanks:"Thank you!", coins:"Coins +{n}", shop:"Upgrade", shopT:"Shop decor", buy:"Buy", owned:"Owned", needCoin:"Not enough coins",
+  menuName:["Bunsik","Market","Feast","Chinese","Japanese","Western"], menuPick:"Pick a menu", menuNew:"New menu unlocked: {m}",
+  mfood:[["Kkultteok","Sundae","Donggeurang-ttaeng","Twigim","Bindaetteok","Japchae","Tteokguk","Haemul pajeon","Budae-jjigae","Samgyetang","Market feast"],["Yakgwa","Songpyeon","Hwajeon","Sikhye","Modeum jeon","Bulgogi","Galbi-jjim","Gujeolpan","Sinseollo","Janchi guksu","Feast table"],["Sesame ball", "Spring roll", "Xiaolongbao", "Har gow", "Potstickers", "Guobaorou", "Jjajangmyeon", "Jjamppong", "Tangsuyuk", "Mapo tofu", "Chinese feast"],["Takoyaki", "Onigiri", "Salmon sushi", "Daifuku", "Tempura", "Okonomiyaki", "Tonkatsu", "Udon", "Ramen", "Sushi platter", "Japanese feast"],["Cookie", "Donut", "Fries", "Hot dog", "Burger", "Omurice", "Spaghetti", "Pizza", "Steak", "Roast chicken", "Western feast"]],
+  mdesc:[["honey rice cake","Korean sausage","meat & veggie patty","fried shrimp","mung bean pancake","glass noodles","rice cake soup","seafood scallion pancake","army stew","ginseng chicken soup","the whole market table"],["honey flower cookie","half-moon rice cake","flower rice pancake","sweet rice drink","assorted pancakes","marinated beef","braised short ribs","nine-section platter","royal hot pot","banquet noodles","the whole feast"],["fried sesame ball", "crispy roll", "soup dumplings", "shrimp dumplings", "pan-fried dumplings", "sweet & sour pork slices", "black bean noodles", "spicy seafood noodles", "sweet & sour pork", "spicy tofu", "the whole Chinese table"],["octopus balls", "rice ball", "salmon on rice", "mochi with filling", "fried shrimp", "savory pancake", "pork cutlet", "thick noodle soup", "noodle soup", "assorted sushi", "the whole Japanese table"],["chocolate chip cookie", "sprinkle donut", "french fries", "sausage in a bun", "cheeseburger", "omelet rice", "tomato pasta", "pepperoni pizza", "grilled steak", "whole roast chicken", "the whole party table"]],
+  mtrait:[["Sweet little one","Shy regular","Round class captain","Crunch boss","Crispy chatterbox","Proud of its shine","New Year greeter","Fresh from the sea","Hearty mix master","Power booster","Market's dream"],["Flower-dressed little one","Chuseok regular","Spring blossom","Cool little one","Leader of the platter","Sweet and savory","Star of the party","Neat scholar","Royal guest","Wish for long life","Feast's dream"],["Sesame baby", "Roll-up kid", "Juice bomb", "Shy and shiny", "Crispy bottom", "Sweet & sour crunch", "Black sauce star", "Spicy sea lover", "Sauce judge", "Tingly hot one", "Chinese dream"],["Round octopus", "Triangle lunchbox", "Orange dandy", "Squishy baby", "Crispy shrimp", "Sizzling griddle", "Crunchy big bro", "Slurpy thick noodle", "Rich broth fan", "Colorful crew", "Japanese dream"],["Sweet little one", "Holey dandy", "Salty stick", "Little long one", "Stack master", "Ketchup heart", "Twirl champ", "Cheese stretcher", "Sizzling big shot", "Golden chubby", "Western dream"]],
   mline:[["Honey pops out in one bite.","An old-timer of the market alley.","Busiest on holidays.","Proud of its crispy coat.","Most popular on rainy days.","Invite me to every party.","Eat me and you're a year older.","Proud of its long scallions.","Ramen noodles are a must.","Everyone finds me in summer.","All the market flavors together."],
-   ["Baked pretty as a flower.","Proud of its half-moon shape.","Came with azalea petals on top.","Rice grains float on top.","More fun all together.","Soaked in sweet sauce.","Tender to the bone.","Everything in nine sections.","Even kings ate it.","Wishes you a long, happy life.","Everyone together makes a feast!"]],
+   ["Baked pretty as a flower.","Proud of its half-moon shape.","Came with azalea petals on top.","Rice grains float on top.","More fun all together.","Soaked in sweet sauce.","Tender to the bone.","Everything in nine sections.","Even kings ate it.","Wishes you a long, happy life.","Everyone together makes a feast!"],["Nutty all the way through.", "Rolled up nice and crispy.", "One bite and the soup pops out!", "So shiny you can see inside.", "A crispy bottom is the real deal.", "Wearing a sweet and sour coat.", "Everyone's moving-day dinner.", "Best soup on a rainy day.", "Pour the sauce or dip it?", "Spicy first, then tingly.", "All together on a spinning table."],["An octopus is hiding inside.", "Always in the picnic bag.", "Salmon tucked in like a blanket.", "Squishy, with a strawberry inside.", "Shrimp in crispy armor.", "Dancing on the hot griddle.", "I'm the king of crunch.", "The thickest noodles around.", "One sip and your day melts away.", "A whole sea on one plate.", "A neat and tidy feast."],["Dotted with chocolate chips.", "The hole in the middle is a secret.", "With ketchup, you can't stop.", "Ketchup and mustard zigzag!", "Hold me with both hands.", "A ketchup heart on top.", "Twirl me on your fork.", "Watch the cheese stretch!", "The sizzle tastes good already.", "The star of every party.", "Guests from all over the world!"]],
   book:"Book", tabFood:"Menu", tabGuest:"Guests", tabNote:"Notes",
   shiny:"Sparkle!", shinyFound:"Found a sparkly {f}!", shinyName:"Sparkly {f}", shinyHint:"Once in a while, a merge makes a sparkly friend",
   daily:"★ Today's order", dailyBonus:"★ Today's order bonus!", dailyDone:"Done for today · Come back tomorrow", dailyT:"Today's special order",
   pageFound:"You found a page of Grandma's notebook!", pageLocked:"Missing page", noteTitle:"Grandma's secret notebook",
   heartOpen:"♥ {n}'s story unlocked!", heartHint:"Collect ♥ 3 to unlock their story", epTitle:"{n}'s story", from:"From", fav:"Favorite", notMet:"Hasn't visited yet",
   combo:"{n}x chain!", wow:"Wow!", full:"Full feast!",
-  ch:["The Alley Shop","After School","Rainy Day","The Market","New Neighbor","Town Festival","Grandma's Back"],
+  ch:["The Alley Shop","After School","Rainy Day","The Market","New Neighbor","Town Festival","Grandma's Back","Jjajang Day","Yuki's Kitchen","World Guest Party"],
   deco:["Sign","Round stools","Striped awning","Rice cake case","Menu board","Festival lights","Flower pot","Shop cat","World menu"],
   who:{gm:"Grandma",me:"Me",mj:"Minji",gp:"Mr. Park",ow:"New shop owner",aj:"Auntie Next Door",jun:"Little Jun",yuki:"Yuki",emily:"Emily",lucas:"Lucas"},
   whoFrom:{gm:"Donggle Bunsik",mj:"The school gate",gp:"Market rice cake shop",ow:"Across the street",aj:"Next door",jun:"The alley playground",yuki:"Osaka, Japan",emily:"Seattle, USA",lucas:"São Paulo, Brazil"},
@@ -531,6 +563,12 @@ ko:[
   outro:[["lucas","저는 루카스, 브라질에서 왔어요!"],["lucas","갈비찜, 최고예요!"],["gp","오늘 동네가 다 왔구먼."]]},
  {intro:[["gm","나 왔다!"],["me","할머니! 한 상 차려 드릴게요."]],
   outro:[["gm","이제 네 가게다."],["me","방학 끝나도 자주 올게요!"],["gm","그래, 동글동글 잘 해 보자."]]},
+ {intro:[["ow","사실 우리 집이 원래 중국집이었어요!"],["ow","오늘은 같이 짜장면 만들어요."],["me","좋아요! 세계 음식도 배워 볼래요."]],
+  outro:[["ow","면발이 살아 있네요!"],["gp","허허, 짜장면은 언제 먹어도 좋구먼."]]},
+ {intro:[["yuki","방학이라 집에 다녀왔어요!"],["yuki","엄마 레시피를 가져왔어요."],["me","초밥부터 라멘까지 해 봐요!"]],
+  outro:[["yuki","엄마 맛이랑 똑같아요!"],["mj","라멘 한 그릇 더요!"]]},
+ {intro:[["emily","오늘은 우리 나라 음식 차례예요!"],["lucas","피자랑 스테이크도 돼요?"],["me","전부 동글동글하게 만들어 볼게요!"]],
+  outro:[["gm","온 세상 손님이 다 왔구나."],["me","할머니, 맛은 달라도 마음은 같아요."],["gm","그래, 그게 우리 집 비밀 레시피지."]]},
 ],
 en:[
  {intro:[["gm","Oof, my back..."],["me","Rest, Grandma. I'll run the shop!"],["gm","Cook with love and the food smiles."]],
@@ -547,10 +585,17 @@ en:[
   outro:[["lucas","I'm Lucas, all the way from Brazil!"],["lucas","This galbi-jjim is amazing!"],["gp","The whole town came today."]]},
  {intro:[["gm","I'm back!"],["me","Grandma! Let me cook you a feast."]],
   outro:[["gm","This is your shop now."],["me","I'll visit often after break!"],["gm","Good. Keep it round and warm."]]},
+ {intro:[["ow","Truth is, my family ran a Chinese restaurant!"],["ow","Let's make jjajangmyeon together today."],["me","Great! I want to learn world food, too."]],
+  outro:[["ow","These noodles are perfect!"],["gp","Ha! Jjajangmyeon is always good."]]},
+ {intro:[["yuki","I went home for the holidays!"],["yuki","I brought my mom's recipes."],["me","Let's make everything from sushi to ramen!"]],
+  outro:[["yuki","It tastes just like Mom's!"],["mj","One more bowl of ramen, please!"]]},
+ {intro:[["emily","Today it's my country's food!"],["lucas","Can we do pizza and steak, too?"],["me","I'll make them all nice and round!"]],
+  outro:[["gm","Guests from all over the world came."],["me","Grandma, the flavors differ, but the heart is the same."],["gm","Yes. That's our secret recipe."]]},
 ]};
 /* 판마다 주문하는 손님(장 × 5판). 좋아하는 메뉴는 도감에 */
 const GUEST=[["aj","jun","aj","jun","aj"],["mj","jun","mj","aj","mj"],["aj","yuki","jun","yuki","yuki"],["gp","aj","gp","yuki","gp"],
-  ["ow","mj","ow","jun","ow"],["emily","lucas","mj","emily","lucas"],["yuki","emily","lucas","gp","gm"]];
+  ["ow","mj","ow","jun","ow"],["emily","lucas","mj","emily","lucas"],["yuki","emily","lucas","gp","gm"],
+  ["ow","gp","ow","jun","ow"],["yuki","mj","yuki","aj","yuki"],["emily","lucas","emily","lucas","gm"]];
 const GUESTS=["aj","jun","mj","yuki","gp","ow","emily","lucas","gm"];
 const FAV={aj:5,jun:6,mj:8,yuki:5,gp:7,ow:10,emily:10,lucas:9,gm:11};
 /* 할머니의 비밀 수첩 — 장을 깰 때마다 한 장씩 되찾는다. [제목, 할머니 기억, 다음 장 예고]. 마지막 장에 「비밀 레시피」의 답 */
@@ -561,14 +606,20 @@ ko:[["첫 장사 날","첫 손님이 웃으니 손 떨린 게 다 잊히더라."
  ["떡집 영감님","새벽마다 떡을 두고 가면서 돈은 안 받았지.","다음 장: 길 건너에 새 가게가!"],
  ["길 건너 가게","같이 맛있어지면 골목이 살아난단다.","다음 장: 동네 축제, 손님이 몰려온다"],
  ["축제 날","줄이 길어도 한 그릇씩 정성껏. 우리 집 규칙이다.","마지막 장: 할머니가 돌아온다"],
- ["비밀 레시피","비밀 재료는 없단다. 먹을 사람 얼굴을 떠올리며 빚는 것, 그게 다야.",""]],
+ ["비밀 레시피","비밀 재료는 없단다. 먹을 사람 얼굴을 떠올리며 빚는 것, 그게 다야.","2부: 길 건너 사장님의 비밀"],
+ ["짜장면 데이","이사 날 먹던 짜장면처럼, 음식은 새 출발을 응원하지.","다음 장: 유키가 엄마 레시피를 들고 온다"],
+ ["유키네 부엌","멀리서 온 손님에게 고향 맛을 내 주면, 그게 최고의 대접이란다.","다음 장: 세계 손님이 한자리에"],
+ ["세계 손님 잔치","나라마다 맛은 달라도, 먹을 사람을 생각하는 마음은 다 같단다.",""]],
 en:[["Opening day","When the first guest smiled, my shaking hands calmed down.","Next: a guest in a school uniform returns?"],
  ["School kids","Their laughter was the song of this shop.","Next: on a rainy day, a stranger arrives..."],
  ["Rainy days","A guest without an umbrella becomes a friend over something warm.","Next: a favor from the market rice cake man"],
  ["The rice cake man","He left rice cakes every dawn and never took a coin.","Next: a new shop across the street!"],
  ["Across the street","When we all get tastier, the whole alley comes alive.","Next: the town festival brings a crowd"],
  ["Festival day","Long line or not, one bowl at a time, with care. House rule.","Last page: Grandma comes home"],
- ["The secret recipe","There's no secret ingredient. Picture the face of who will eat it. That's all.",""]]};
+ ["The secret recipe","There's no secret ingredient. Picture the face of who will eat it. That's all.","Part 2: the neighbor's secret"],
+ ["Jjajang Day","Like noodles on moving day, food cheers on every new start.","Next: Yuki brings her mom's recipes"],
+ ["Yuki's Kitchen","Cook a far-away guest the taste of home. That's the best welcome.","Next: guests from all over the world"],
+ ["World Guest Party","Every country tastes different, but caring for who eats it is the same everywhere.",""]]};
 /* 단골 이야기 — 주문을 3번 받아 ♥ 3개가 되면 열린다 */
 const EPI={
 ko:{aj:[["aj","우리 아들도 이 집 김치로 컸어요."],["me","정말요? 처음 들어요!"],["aj","다음엔 손주 데려올게요."]],
@@ -589,21 +640,447 @@ en:{aj:[["aj","My son grew up on your kimchi."],["me","Really? I never knew!"],[
  emily:[["emily","My photos made my friends line up here."],["me","Thank you, Emily!"],["emily","Next time I'm bringing my mom!"]],
  lucas:[["lucas","I tried making ramyeon in Brazil."],["lucas","It never tastes like this!"],["me","The secret is care."]],
  gm:[["gm","You used to play with flour here."],["me","You remember that?"],["gm","Look how you've grown."]]}};
+/* 일본어(12/05, 코드 10): 빠진 항목은 영어로 채운다 */
+STR.ja=Object.assign({},STR.en,{
+  title:"ドングル屋台", sub:"韓国グルメを落として大きくしよう",
+  play:"プレイ", cont:"{c}章 注文{s}", chapters:"章をえらぶ", endless:"エンドレス", dex:"図鑑",
+  next:"次", goal:"{f}を作ろう", goalDone:"完成!", best:"ベスト {n}",
+  finale:"注文完成!", madeIt:"{f} 完成!", finaleSub:"{n}秒ボーナス — どんどん落として!",
+  clearT:"注文クリア!", failT:"あふれちゃった!", endT:"閉店時間!",
+  score:"スコア", newBest:"ベスト更新!", nextStage:"次へ", retry:"もう一回", home:"ホーム",
+  contAsk:"広告を見て続ける", contSub:"上の方を片づけて続けられます。\n1回につき1度だけ。", noThanks:"やめておく",
+  left:"残り{n}回", outT:"材料切れ!", contSubOut:"8回分追加。\n1回につき1度だけ。", timeT:"時間切れ!", contSubTime:"20秒追加。\n1回につき1度だけ。",
+  pzT:"おしい!", livesT:"お客さんが帰っちゃった…", patGone:"お客さんが待ちくたびれた…",
+  pzTag:"一発パズル", pzGoal:"{n}回で{f}!", rushTag:"ラッシュアワー", rushGoal:"{s}秒・お客さん{n}人", makeTag:"{f}を作ろう",
+  adFail:"広告を読み込めませんでした。", adSkip:"最後まで見ると続けられます。",
+  paused:"一時停止", resume:"再開", toHome:"ホーム",
+  chap:"{c}章", locked:"ロック中", special:"特別注文", stage:"注文{s}",
+  endlessLock:"1章クリアで解放", dexTitle:"図鑑", unknown:"???",
+  settings:"設定", sound:"効果音", music:"音楽", vib:"振動", lang:"言語", on:"オン", off:"オフ",
+  privacyOpt:"広告のプライバシー設定", privacy:"プライバシーポリシー", close:"閉じる",
+  skip:"スキップ ›", tap:"タップして続ける", tapPC:"クリックかスペースキー", rule1:"同じ料理が2つ", rule2:"くっつくと次の料理に!", chDone:"{c}章クリア! コインでお店を育てよう", theEnd:"第2部おわり・ありがとう!", part2:"新しい8〜10章が登場! 中華・和食・洋食",
+  tools:["どける","ゆらす","とりかえ"], toolD:["選んだ料理をひとつ取りのぞく","お皿をゆらして料理をまぜる","持っている料理を取りかえる"],
+  kit:["コインぶくろ","大きなおぼん","道具だな"], kitD:["レベルごとにクリア報酬コイン+10%","レベルごとに落とせる回数+1、ラッシュ+2秒","毎日レベルの数だけ道具をもらえる"],
+  tabDeco:"かざり", tabKit:"キッチン", tabTool:"道具", kitT:"キッチン強化", toolT:"道具", maxLv:"最大レベル", kitUp:"{n} レベル{l}!", moreCoin:"コインが足りない? コインパックを見る", rmHint:"取りのぞく料理をタップ", toolNone:"道具がありません・お店づくり > 道具で買えます", toolGot:"道具をもらった!", shelfGift:"道具だな: 今日は各道具を{n}個!",
+  attT:"{n}日目のログイン!", attSub:"毎日来るとコインが増えるよ・7日目は150枚", attGet:"{c}コインもらう", attDay:"{d}日目", attMiss:"1日あいたので1日目からやり直し", attGot:"{c}コインゲット! また明日",
+  more:"MG Commerceのほかのゲーム", gCk:"天機漏洩", gJs:"定時退社", gFa:"FUSION ACE", gDk:"まちがい探し", gRs:"ロボすもう",
+  pay:"🛍 ショップ", payT:"ショップ", useIt:"使う", using:"使用中", restore:"購入を復元", payNote:"メニュー・広告なし・テーマは一度買えばずっと使えます・入れ直したら「購入を復元」(コインは使うと減ります)", noAdsLink:"広告なしで遊ぶ ›", contFree:"続ける(広告なし)", quiet:"マナーモードなので音はオフで始まります・設定でオンにできます", noBuy:"今は購入できません", bought:"購入しました — {n}", hasIt:"購入済み", pend:"支払い待ち — 次に起動したときに届きます", buyFail:"購入できませんでした", rest0:"復元するものがありません", restN:"{n}件を復元しました", restFail:"復元できませんでした",
+  ad2x:"📺 広告を見てコイン2倍(+{n})", ad2xFree:"コイン2倍(+{n})", ad2xDone:"コイン2倍ゲット", noti:"お知らせ(午後7時30分)",
+  order:"{f}ください!", thanks:"ありがとう!", coins:"コイン +{n}", shop:"お店づくり", shopT:"お店のかざり", buy:"買う", owned:"購入済み", needCoin:"コインが足りません",
+  menuName:["粉食","市場","宴","中華","和食","洋食"], menuPick:"メニューをえらぶ", menuNew:"新メニュー解放: {m}",
+  mfood:[["クルトッ","スンデ","ドングランテン","天ぷら","ピンデトッ","チャプチェ","トックク","海鮮チヂミ","プデチゲ","サムゲタン","市場のごちそう"],
+   ["ヤックァ","ソンピョン","ファジョン","シッケ","チョン盛り合わせ","プルコギ","カルビチム","九節板","神仙炉","ククス","宴のテーブル"],
+   ["ごま団子","春巻き","小籠包","エビ餃子","焼き餃子","鍋包肉","ジャージャー麺","チャンポン","酢豚","麻婆豆腐","中華のごちそう"],
+   ["たこ焼き","おにぎり","サーモン寿司","大福","天ぷら","お好み焼き","とんかつ","うどん","ラーメン","寿司盛り合わせ","和食のごちそう"],
+   ["クッキー","ドーナツ","ポテト","ホットドッグ","バーガー","オムライス","スパゲッティ","ピザ","ステーキ","ローストチキン","洋食のごちそう"]],
+  mdesc:[["はちみつ入りおもち","韓国の腸詰め","肉と野菜のミニハンバーグ","エビの天ぷら","緑豆のチヂミ","春雨の炒めもの","おもちのスープ","海鮮ねぎチヂミ","具だくさん鍋","参鶏湯","市場の味ぜんぶ"],
+   ["はちみつの花クッキー","半月のおもち","花のおもちせんべい","甘いお米の飲みもの","チヂミの盛り合わせ","甘辛焼き肉","骨つきカルビの煮込み","九つに分けた盛り合わせ","宮廷の鍋料理","お祝いのにゅうめん","宴のごちそうぜんぶ"],
+   ["揚げごま団子","パリパリ春巻き","スープ入り包子","エビ蒸し餃子","焼き餃子","甘酢の揚げ豚","黒みそ麺","辛い海鮮麺","甘酢あんの揚げ豚","ピリ辛豆腐","中華テーブルぜんぶ"],
+   ["タコ入りボール","三角おにぎり","サーモンのにぎり","あん入りおもち","エビの天ぷら","鉄板焼き","豚のカツ","太い麺のスープ","麺のスープ","寿司の盛り合わせ","和食テーブルぜんぶ"],
+   ["チョコチップクッキー","カラフルドーナツ","フライドポテト","パンにソーセージ","チーズバーガー","卵でつつんだごはん","トマトパスタ","ペパロニピザ","焼いたステーキ","丸ごとローストチキン","パーティーテーブルぜんぶ"]],
+  mtrait:[["あまえんぼう","はずかしがりの常連","まんまる学級委員","サクサク親分","パリパリおしゃべり","ツヤが自慢","お正月のあいさつ係","海からとれたて","ごちゃまぜ名人","元気のもと","市場の夢"],
+   ["花かざりのちびっこ","お月見の常連","春の花","ひんやりちびっこ","盛り合わせのリーダー","甘辛さん","宴の主役","きちんと学者","王さまのお客","長生きの願い","宴の夢"],
+   ["ごまの赤ちゃん","くるくるっ子","スープばくだん","はずかしツヤツヤ","パリッとおしり","甘酢サクサク","黒ソースのスター","辛い海好き","ソース判定人","ピリピリ辛口","中華の夢"],
+   ["まんまるタコ","三角おべんとう","オレンジのおしゃれさん","もちもち赤ちゃん","サクサクエビ","ジュージュー鉄板","サクサク兄さん","ずるずる太麺","こってりスープ好き","カラフル仲間","和食の夢"],
+   ["あまえんぼう","穴あきおしゃれさん","しょっぱいスティック","ちびながさん","重ねの名人","ケチャップハート","くるくる王者","チーズのびーる","ジュージュー大物","まるまる金色","洋食の夢"]],
+  mline:[["ひと口ではちみつがとろり。","市場通りの古株です。","お祝いの日はおおいそがし。","サクサクの衣が自慢。","雨の日にいちばん人気。","パーティーには必ずよんでね。","食べるとひとつ年をとるよ。","長いねぎが自慢です。","ラーメンの麺は欠かせない。","夏はみんなに探される。","市場の味がぜんぶ集合。"],
+   ["お花みたいにかわいく焼けた。","半月の形が自慢。","つつじの花びらをのせてきた。","お米がぷかぷか浮いてるよ。","みんな一緒がもっと楽しい。","甘いたれにしみしみ。","骨までやわらか。","九つのお部屋に全部入り。","王さまも食べたんだって。","長く幸せに生きてね。","みんなそろえば宴だよ!"],
+   ["中までずっと香ばしい。","くるっと巻いてパリパリ。","ひと口でスープがじゅわっ!","ツヤツヤで中が見えちゃう。","パリッとした底が本物。","甘酢のコートを着ているよ。","引っ越しの日のごちそう。","雨の日のスープならこれ。","かける派? つける派?","最初は辛くて、あとピリピリ。","回るテーブルにみんな集合。"],
+   ["中にタコがかくれてる。","ピクニックには必ずいるよ。","サーモンをおふとんみたいに。","もちもちでいちご入り。","サクサクのよろいのエビ。","熱い鉄板でおどってる。","サクサクの王さまだよ。","いちばん太い麺だよ。","ひと口で一日の疲れがとける。","お皿の上に海がまるごと。","きれいに並んだごちそう。"],
+   ["チョコチップがぽつぽつ。","まん中の穴はひみつ。","ケチャップがあると止まらない。","ケチャップとマスタードでジグザグ!","両手で持ってね。","上にケチャップのハート。","フォークでくるくる巻いて。","チーズがのび〜る!","ジューって音からおいしい。","パーティーの主役。","世界中からお客さんが!"]],
+  book:"図鑑", tabFood:"メニュー", tabGuest:"お客さん", tabNote:"手帳",
+  shiny:"キラキラ!", shinyFound:"キラキラ{f}を見つけた!", shinyName:"キラキラ{f}", shinyHint:"ときどき、くっつけるとキラキラの仲間が生まれるよ",
+  daily:"★ 今日の注文", dailyBonus:"★ 今日の注文ボーナス!", dailyDone:"今日はおしまい・また明日", dailyT:"今日の特別注文",
+  pageFound:"おばあちゃんの手帳を1ページ見つけた!", pageLocked:"なくしたページ", noteTitle:"おばあちゃんのひみつ手帳",
+  heartOpen:"♥ {n}のお話が解放!", heartHint:"♥を3つ集めるとお話が見られるよ", epTitle:"{n}のお話", from:"出身", fav:"好物", notMet:"まだ来ていません",
+  combo:"{n}連鎖!", wow:"すごい!", full:"ごちそう完成!",
+  ch:["路地のお店","放課後","雨の日","市場","新しいおとなり","町のお祭り","おばあちゃんの帰還","ジャージャー麺の日","ユキのキッチン","世界のお客さんパーティー"],
+  deco:["看板","まるいす","しましまの日よけ","おもちのショーケース","メニュー黒板","お祭りの明かり","植木鉢","お店のねこ","外国語メニュー"],
+  who:{gm:"おばあちゃん",me:"わたし",mj:"ミンジ",gp:"パクさん",ow:"向かいの店長",aj:"おとなりのおばさん",jun:"ジュンくん",yuki:"ユキ",emily:"エミリー",lucas:"ルーカス"},
+  whoFrom:{gm:"ドングル屋台",mj:"学校の前",gp:"市場のもち屋",ow:"道の向かい",aj:"おとなり",jun:"路地の遊び場",yuki:"日本・大阪",emily:"アメリカ・シアトル",lucas:"ブラジル・サンパウロ"},
+  whoLine:{gm:"心をこめると料理が笑うよ。",mj:"放課後のトッポッキは最高!",gp:"うちのおもちは町いちばんだ。",ow:"ここのビビンバにほれました。",aj:"毎日キムチを買いに来るの。",jun:"ホットクで背がのびるんだ!",yuki:"キムチの作り方を習いたい!",emily:"ビビンバの写真を100枚とったよ。",lucas:"このラーメンのスープは世界一!"},
+  food:["たくあん","キョンダン","ミニキンパ","目玉焼き","キムチ","ホットク","王マンドゥ","トッポッキ","ラミョン","ビビンバ","粉食のごちそう"],
+  foodDesc:["黄色いたくあん","おもちの団子","のり巻き","目玉焼き","辛い白菜漬け","みつ入りおやき","大きな餃子","甘辛いおもち","インスタント麺","まぜごはん","おやつテーブルぜんぶ"],
+  foodTrait:["すっぱいちびっこ","笑い上戸","クールなやつ","早起きさん","ピリ辛ツンデレ","アツアツ短気","お兄さん","辛さの親分","のんびり麺","まぜまぜ名人","みんなの夢"],
+  foodLine:["キンパに巻かれるのが好き。","きなこの下がくすぐったい。","黄色いたくあんが自慢。","黄身は絶対くずさない!","待つほどおいしくなる。","中でみつがぐつぐつ。","具がぎっしりが自慢。","放課後の人気者。","3分だけ待ってね。","まぜるともっとおいしい。","みんなそろえばパーティー。"]
+});
+STORY.ja=[
+ {intro:[["gm","あいたた、腰が…"],["me","おばあちゃん、休んでて。お店はわたしが!"],["gm","心をこめると料理が笑うよ。"]],
+  outro:[["gm","はじめての一日はどうだった?"],["me","料理もお客さんもみんな笑ってた!"]]},
+ {intro:[["mj","またお店やってるの?"],["me","うん! 放課後においで。"],["mj","トッポッキある? やった!"]],
+  outro:[["mj","明日は友だちを連れてくるね!"]]},
+ {intro:[["me","雨…お客さんが来ない。"],["yuki","すみません、雨宿りしてもいいですか?"],["me","どうぞ! あたたかいものを作りますね。"]],
+  outro:[["yuki","辛いけど、すごくおいしい!"],["yuki","友だちみんなに教えます。"]]},
+ {intro:[["gp","あんた、あのばあさんの孫だろう?"],["gp","おもちを持ってきてやろう。"]],
+  outro:[["gp","おばあちゃんの味とそっくりだ。"]]},
+ {intro:[["ow","向かいにお店を開きました。"],["me","じゃあビビンバ対決しましょう!"]],
+  outro:[["ow","まいりました。"],["ow","わたしも常連になります!"]]},
+ {intro:[["mj","お祭りの行列が終わらないよ!"],["emily","ユキの写真を見て来ました!"],["me","大きなごちそうテーブルを作ろう!"]],
+  outro:[["lucas","ルーカスです、ブラジルから来ました!"],["lucas","このカルビチム、最高!"],["gp","今日は町じゅうが来たな。"]]},
+ {intro:[["gm","ただいま!"],["me","おばあちゃん! ごちそうを作るね。"]],
+  outro:[["gm","これからはあんたのお店だよ。"],["me","休みが終わってもよく来るね!"],["gm","いいね。まあるく、あたたかくね。"]]},
+ {intro:[["ow","じつは、うちの家は中華料理店だったんです!"],["ow","今日は一緒にジャージャー麺を作りましょう。"],["me","いいですね! 世界の料理も習いたい。"]],
+  outro:[["ow","この麺、完ぺきです!"],["gp","はは! ジャージャー麺はいつでもうまい。"]]},
+ {intro:[["yuki","お休みに実家に帰ってきました!"],["yuki","お母さんのレシピを持ってきたよ。"],["me","お寿司からラーメンまで全部作ろう!"]],
+  outro:[["yuki","お母さんの味そのまま!"],["mj","ラーメンもう一杯ください!"]]},
+ {intro:[["emily","今日はわたしの国の料理よ!"],["lucas","ピザとステーキもいい?"],["me","全部まあるく作ってみせるね!"]],
+  outro:[["gm","世界中からお客さんが来たね。"],["me","おばあちゃん、味はちがっても心は同じだね。"],["gm","そう。それがうちのひみつのレシピさ。"]]},
+];
+NOTE.ja=[["開店の日","最初のお客さんが笑ったら、ふるえた手も落ちついたよ。","次の章: 制服のお客さんがもどってくる?"],
+ ["学校の子どもたち","子どもたちの笑い声がこのお店の歌だった。","次の章: 雨の日、見知らぬお客さんが…"],
+ ["雨の日","かさのないお客さんも、あたたかい一杯で友だちになる。","次の章: 市場のもち屋さんのたのみ"],
+ ["もち屋のおじいさん","毎朝おもちを置いていって、お金は受け取らなかったね。","次の章: 向かいに新しいお店が!"],
+ ["向かいのお店","一緒においしくなれば、路地がにぎやかになるんだよ。","次の章: 町のお祭りでお客さんがどっと"],
+ ["お祭りの日","行列が長くても、一杯ずつ心をこめて。うちの決まりだよ。","最後の章: おばあちゃんが帰ってくる"],
+ ["ひみつのレシピ","ひみつの材料なんてないよ。食べる人の顔を思いうかべて作る、それだけさ。","第2部: 向かいの店長のひみつ"],
+ ["ジャージャー麺の日","引っ越しの日のジャージャー麺みたいに、料理は新しい出発を応援するんだよ。","次の章: ユキがお母さんのレシピを持ってくる"],
+ ["ユキのキッチン","遠くから来たお客さんにふるさとの味を出す、それが最高のおもてなしだよ。","次の章: 世界のお客さんが大集合"],
+ ["世界のお客さんパーティー","国ごとに味はちがっても、食べる人を思う心はみんな同じなんだよ。",""]];
+EPI.ja={aj:[["aj","うちの息子もこの店のキムチで育ったのよ。"],["me","本当? はじめて聞いた!"],["aj","今度は孫を連れてくるね。"]],
+ jun:[["jun","ママがホットクは1日1個だって。"],["me","だから毎日来るんだね!"],["jun","明日は2個食べるんだ!"]],
+ mj:[["mj","じつはわたし、料理人になるのが夢なの。"],["me","じゃあ一緒に作ってみる?"],["mj","本当? 最高!"]],
+ yuki:[["yuki","わたしのおばあちゃん、韓国の人だったの。"],["yuki","ここのキムチ、その味がする。"],["me","いつでも食べに来てね。"]],
+ gp:[["gp","あんたのばあさんとわしは幼なじみでな。"],["gp","あのトッポッキの味、変わらんなあ。"],["me","おばあちゃんに必ず伝えます!"]],
+ ow:[["ow","じつはわたしもこの路地で育ったんです。"],["ow","子どものころ、ここの常連でした。"],["me","じゃあご近所さんで友だちですね!"]],
+ emily:[["emily","わたしの写真を見て友だちが並んだって。"],["me","ありがとう、エミリー!"],["emily","今度はママと来るね!"]],
+ lucas:[["lucas","ブラジルでラミョンを作ってみたんだ。"],["lucas","でもこの味にならない!"],["me","ひみつは心をこめることだよ。"]],
+ gm:[["gm","小さいころ、ここで粉あそびしてたね。"],["me","覚えてるの?"],["gm","すっかり大きくなったね。"]]};
+/* 중국어 번체(12/05, 코드 10): 빠진 항목은 영어로 채운다 */
+STR.zh=Object.assign({},STR.en,{
+  title:"咚咕小吃店", sub:"丟下韓國美食，讓它變大吧",
+  play:"開始", cont:"第{c}章 訂單{s}", chapters:"選擇章節", endless:"無限模式", dex:"圖鑑",
+  next:"下一個", goal:"做出{f}", goalDone:"完成!", best:"最佳 {n}",
+  finale:"訂單完成!", madeIt:"{f} 完成!", finaleSub:"{n}秒獎勵 — 盡量丟吧!",
+  clearT:"訂單送達!", failT:"哎呀，滿出來了!", endT:"打烊時間!",
+  score:"分數", newBest:"新紀錄!", nextStage:"下一關", retry:"再試一次", home:"首頁",
+  contAsk:"看廣告繼續", contSub:"清掉上面的食物就能繼續。\n每局一次。", noThanks:"不用了",
+  left:"剩{n}次", outT:"食材用完了!", contSubOut:"再給8次。\n每局一次。", timeT:"時間到!", contSubTime:"再給20秒。\n每局一次。",
+  pzT:"差一點!", livesT:"客人都走了…", patGone:"有位客人等累了…",
+  pzTag:"一次解謎", pzGoal:"{n}次內做出{f}!", rushTag:"尖峰時段", rushGoal:"{s}秒・{n}位客人", makeTag:"做出{f}",
+  adFail:"廣告載入失敗。", adSkip:"看完才能繼續。",
+  paused:"暫停", resume:"繼續", toHome:"首頁",
+  chap:"第{c}章", locked:"未解鎖", special:"特別訂單", stage:"訂單{s}",
+  endlessLock:"通過第1章後解鎖", dexTitle:"圖鑑", unknown:"???",
+  settings:"設定", sound:"音效", music:"音樂", vib:"震動", lang:"語言", on:"開", off:"關",
+  privacyOpt:"廣告隱私選項", privacy:"隱私權政策", close:"關閉",
+  skip:"略過 ›", tap:"點一下繼續", tapPC:"點擊或按空白鍵", rule1:"兩個一樣的食物", rule2:"碰在一起變成下一道菜!", chDone:"第{c}章完成! 用金幣佈置小店吧", theEnd:"第二部完・謝謝你!", part2:"新的第8〜10章開放! 中式・日式・西式料理",
+  tools:["移除","搖晃","交換"], toolD:["拿掉你選的一個食物","搖一搖盤子把食物打散","換掉手上的食物"],
+  kit:["金幣袋","大托盤","道具架"], kitD:["每級過關金幣+10%","每級可丟次數+1、尖峰時段+2秒","每天依等級免費領道具"],
+  tabDeco:"裝飾", tabKit:"廚房", tabTool:"道具", kitT:"廚房升級", toolT:"道具", maxLv:"最高等級", kitUp:"{n} 等級{l}!", moreCoin:"金幣不夠? 看看金幣包", rmHint:"點一下要移除的食物", toolNone:"沒有道具了・到 小店升級 > 道具 購買", toolGot:"拿到道具了!", shelfGift:"道具架: 今天每種道具{n}個!",
+  attT:"第{n}天簽到!", attSub:"每天來金幣越多・第7天150枚", attGet:"領取{c}金幣", attDay:"第{d}天", attMiss:"中斷了一天，從第1天重新開始", attGot:"拿到{c}金幣! 明天見",
+  more:"MG Commerce 的其他遊戲", gCk:"天機洩漏", gJs:"準時下班", gFa:"FUSION ACE", gDk:"找不同", gRs:"機器人摔角",
+  pay:"🛍 商店", payT:"商店", useIt:"使用", using:"使用中", restore:"恢復購買", payNote:"菜單・免廣告・主題買一次永久使用・重新安裝後請按「恢復購買」(金幣用掉就會減少)", noAdsLink:"免廣告遊玩 ›", contFree:"繼續(免廣告)", quiet:"手機是靜音/震動模式，聲音預設關閉・可在設定中開啟", noBuy:"目前無法購買", bought:"已購買 — {n}", hasIt:"已擁有", pend:"付款處理中 — 下次啟動時送達", buyFail:"購買失敗", rest0:"沒有可恢復的項目", restN:"已恢復{n}項", restFail:"恢復失敗",
+  ad2x:"📺 看廣告金幣加倍(+{n})", ad2xFree:"金幣加倍(+{n})", ad2xDone:"金幣已加倍", noti:"通知(晚上7:30)",
+  order:"請給我{f}!", thanks:"謝謝!", coins:"金幣 +{n}", shop:"小店升級", shopT:"小店裝飾", buy:"購買", owned:"已擁有", needCoin:"金幣不夠",
+  menuName:["小吃","市場","宴席","中式","日式","西式"], menuPick:"選擇菜單", menuNew:"新菜單解鎖: {m}",
+  mfood:[["蜂蜜年糕","韓式血腸","圓煎餅","炸物","綠豆煎餅","雜菜","年糕湯","海鮮煎餅","部隊鍋","蔘雞湯","市場大餐"],
+   ["藥果","松片","花煎","甜米露","綜合煎餅","韓式烤肉","燉排骨","九折坂","神仙爐","宴會麵","宴席大餐"],
+   ["芝麻球","春捲","小籠包","蝦餃","鍋貼","鍋包肉","炸醬麵","炒碼麵","糖醋肉","麻婆豆腐","中式大餐"],
+   ["章魚燒","飯糰","鮭魚壽司","大福","天婦羅","大阪燒","炸豬排","烏龍麵","拉麵","壽司拼盤","日式大餐"],
+   ["餅乾","甜甜圈","薯條","熱狗","漢堡","蛋包飯","義大利麵","披薩","牛排","烤全雞","西式大餐"]],
+  mdesc:[["包蜂蜜的小年糕","韓國香腸","肉菜小煎餅","炸蝦","綠豆煎餅","炒冬粉","年糕湯","海鮮蔥煎餅","豐盛火鍋","人蔘雞湯","整桌市場美味"],
+   ["蜂蜜花餅乾","半月形年糕","花瓣米煎餅","甜米飲","綜合煎餅","醬烤牛肉","燉牛小排","九格拼盤","宮廷火鍋","喜宴麵","整桌宴席"],
+   ["炸芝麻球","酥脆春捲","湯包","鮮蝦餃","煎餃","糖醋炸肉片","黑醬麵","辣海鮮湯麵","糖醋炸肉","麻辣豆腐","整桌中式菜"],
+   ["章魚丸子","三角飯糰","鮭魚握壽司","包餡麻糬","炸蝦","鐵板煎餅","炸豬排","粗麵湯","湯麵","綜合壽司","整桌日式菜"],
+   ["巧克力豆餅乾","彩色甜甜圈","炸薯條","麵包夾香腸","起司漢堡","蛋包飯","番茄義大利麵","臘腸披薩","煎牛排","烤全雞","整桌派對菜"]],
+  mtrait:[["甜甜小可愛","害羞的常客","圓滾滾班長","酥脆老大","香脆話匣子","以光澤自豪","新年問候員","海裡剛撈的","混搭高手","元氣補給","市場的夢想"],
+   ["戴花的小可愛","中秋常客","春天的花","清涼小可愛","拼盤隊長","甜鹹兼具","宴會主角","整齊的學者","王的貴賓","長壽的祝福","宴席的夢想"],
+   ["芝麻寶寶","捲捲小子","湯汁炸彈","害羞亮晶晶","酥脆屁屁","酸甜酥脆","黑醬明星","愛辣海鮮","醬汁裁判","麻辣火辣","中式的夢想"],
+   ["圓圓章魚","三角便當","橘色型男","軟Q寶寶","酥脆蝦子","滋滋鐵板","酥脆大哥","滑溜粗麵","濃湯愛好者","繽紛夥伴","日式的夢想"],
+   ["甜甜小可愛","有洞型男","鹹鹹棒棒","小長條","疊疊高手","番茄醬愛心","捲麵冠軍","牽絲起司","滋滋大人物","金黃胖胖","西式的夢想"]],
+  mline:[["一口咬下蜂蜜爆出來。","市場巷子的老前輩。","節日最忙碌。","以酥脆外衣為傲。","下雨天最受歡迎。","每場派對都要叫我。","吃了就長一歲喔。","以長長的蔥為傲。","泡麵一定要加。","夏天大家都找我。","市場的味道全員到齊。"],
+   ["烤得像花一樣漂亮。","以半月形為傲。","頂著杜鵑花瓣來了。","米粒浮在上面喔。","大家一起更好玩。","泡在甜甜的醬汁裡。","軟嫩到骨頭。","九個格子全都有。","連國王都吃過。","祝你健康長壽。","大家到齊就是宴席!"],
+   ["從裡到外都香。","捲得酥酥脆脆。","一口湯汁就噴出來!","亮到看得見裡面。","酥脆的底才是真本事。","穿著酸甜外衣。","搬家那天的晚餐。","下雨天就喝這碗湯。","淋醬派? 沾醬派?","先辣後麻。","在轉桌上大集合。"],
+   ["章魚躲在裡面。","野餐包裡一定有我。","鮭魚像被子一樣蓋著。","軟Q的，裡面有草莓。","穿著酥脆盔甲的蝦。","在熱鐵板上跳舞。","我是酥脆之王。","最粗的麵就是我。","喝一口疲勞全消。","整片大海在盤子上。","整整齊齊的大餐。"],
+   ["點綴著巧克力豆。","中間的洞是秘密。","有番茄醬就停不下來。","番茄醬和芥末畫鋸齒!","要用雙手拿喔。","上面有番茄醬愛心。","用叉子捲一捲。","看起司牽絲!","滋滋聲就很好吃。","每場派對的主角。","世界各地的客人來了!"]],
+  book:"圖鑑", tabFood:"菜單", tabGuest:"客人", tabNote:"筆記",
+  shiny:"閃亮!", shinyFound:"發現閃亮的{f}!", shinyName:"閃亮{f}", shinyHint:"偶爾合在一起會出現閃亮的夥伴",
+  daily:"★ 今日訂單", dailyBonus:"★ 今日訂單獎勵!", dailyDone:"今天結束了・明天見", dailyT:"今日特別訂單",
+  pageFound:"找到奶奶筆記本的一頁!", pageLocked:"遺失的一頁", noteTitle:"奶奶的秘密筆記本",
+  heartOpen:"♥ {n}的故事解鎖!", heartHint:"收集3顆♥就能看故事", epTitle:"{n}的故事", from:"來自", fav:"最愛", notMet:"還沒來過",
+  combo:"{n}連鎖!", wow:"哇!", full:"大餐完成!",
+  ch:["巷口小店","放學後","下雨天","市場","新鄰居","社區慶典","奶奶回來了","炸醬麵日","由紀的廚房","世界客人派對"],
+  deco:["招牌","圓凳","條紋遮陽棚","年糕展示櫃","菜單黑板","慶典燈串","盆栽","店貓","外語菜單"],
+  who:{gm:"奶奶",me:"我",mj:"敏智",gp:"朴爺爺",ow:"對面的老闆",aj:"隔壁阿姨",jun:"小俊",yuki:"由紀",emily:"艾蜜莉",lucas:"盧卡斯"},
+  whoFrom:{gm:"咚咕小吃店",mj:"學校門口",gp:"市場年糕店",ow:"對街",aj:"隔壁",jun:"巷子遊樂場",yuki:"日本・大阪",emily:"美國・西雅圖",lucas:"巴西・聖保羅"},
+  whoLine:{gm:"用心做菜，食物就會笑。",mj:"放學後的辣炒年糕最棒!",gp:"我家年糕是鎮上第一。",ow:"我愛上這裡的拌飯了。",aj:"我每天都來買泡菜。",jun:"吃糖餅會長高!",yuki:"我想學做泡菜!",emily:"我拍了100張拌飯照。",lucas:"這碗泡麵湯是世界級的!"},
+  food:["醃蘿蔔","瓊團","迷你紫菜飯捲","荷包蛋","泡菜","糖餅","大餃子","辣炒年糕","泡麵","拌飯","小吃大餐"],
+  foodDesc:["黃色醃蘿蔔","年糕球","海苔飯捲","單面煎蛋","辣味醃白菜","包餡甜煎餅","大顆餃子","甜辣年糕","泡麵湯","拌飯","整桌小吃"],
+  foodTrait:["酸酸小可愛","愛笑鬼","酷小子","早起的人","嗆辣傲嬌","急性子","大哥","辣味老大","悠閒麵條","拌拌高手","大家的夢想"],
+  foodLine:["最愛被捲進飯捲。","黃豆粉下面好癢。","以黃色醃蘿蔔為傲。","絕不弄破蛋黃!","放越久越好吃。","裡面的糖漿在冒泡。","以餡料飽滿為傲。","放學後的人氣王。","只要等三分鐘。","拌在一起更好吃。","大家相聚就是派對。"]
+});
+STORY.zh=[
+ {intro:[["gm","哎喲，我的腰…"],["me","奶奶，您休息吧。店交給我!"],["gm","用心做菜，食物就會笑。"]],
+  outro:[["gm","第一天怎麼樣?"],["me","食物和客人都笑了!"]]},
+ {intro:[["mj","又開店了嗎?"],["me","對! 放學後來吧。"],["mj","有辣炒年糕嗎? 太好了!"]],
+  outro:[["mj","明天我帶朋友來!"]]},
+ {intro:[["me","下雨…都沒有客人。"],["yuki","不好意思，可以在這裡躲雨嗎?"],["me","請進! 我做點熱的給妳。"]],
+  outro:[["yuki","好辣，可是好好吃!"],["yuki","我要告訴所有朋友。"]]},
+ {intro:[["gp","你是那位奶奶的孫子吧?"],["gp","我帶年糕給你。"]],
+  outro:[["gp","跟奶奶的味道一模一樣。"]]},
+ {intro:[["ow","我剛在對面開了店。"],["me","那來場拌飯對決吧!"]],
+  outro:[["ow","我認輸。"],["ow","我也要當常客!"]]},
+ {intro:[["mj","慶典的隊伍排不完!"],["emily","我看了由紀的照片就來了!"],["me","來擺一張超大的宴席吧!"]],
+  outro:[["lucas","我是盧卡斯，從巴西來的!"],["lucas","這個燉排骨太讚了!"],["gp","今天整個鎮的人都來了。"]]},
+ {intro:[["gm","我回來了!"],["me","奶奶! 我做一桌大餐給您。"]],
+  outro:[["gm","以後這是你的店了。"],["me","放完假我也會常來!"],["gm","好。要一直圓圓暖暖的喔。"]]},
+ {intro:[["ow","其實我家以前開中餐館!"],["ow","今天一起做炸醬麵吧。"],["me","好啊! 我也想學世界料理。"]],
+  outro:[["ow","這麵太完美了!"],["gp","哈! 炸醬麵永遠好吃。"]]},
+ {intro:[["yuki","我放假回老家了!"],["yuki","我帶了媽媽的食譜。"],["me","從壽司到拉麵全都做吧!"]],
+  outro:[["yuki","跟媽媽做的一模一樣!"],["mj","拉麵再來一碗!"]]},
+ {intro:[["emily","今天換我國家的料理!"],["lucas","披薩和牛排也可以嗎?"],["me","我全部做得圓圓的!"]],
+  outro:[["gm","世界各地的客人都來了。"],["me","奶奶，味道不同，心意是一樣的。"],["gm","沒錯。這就是我們的秘密食譜。"]]},
+];
+NOTE.zh=[["開店第一天","第一位客人笑了，我發抖的手就平靜了。","下一章: 穿制服的客人回來了?"],
+ ["學校的孩子們","孩子們的笑聲就是這家店的歌。","下一章: 下雨天，來了位陌生客人…"],
+ ["下雨天","沒帶傘的客人，喝碗熱湯就成了朋友。","下一章: 市場年糕爺爺的請求"],
+ ["年糕爺爺","他每天清晨放下年糕，一毛錢也不收。","下一章: 對面開了新店!"],
+ ["對面的店","大家一起變好吃，巷子就熱鬧起來了。","下一章: 社區慶典，客人蜂擁而至"],
+ ["慶典那天","隊伍再長，也要一碗一碗用心做。這是我們的規矩。","最後一章: 奶奶回來了"],
+ ["秘密食譜","沒有什麼秘密材料。想著吃的人的臉做菜，就這樣而已。","第二部: 對面老闆的秘密"],
+ ["炸醬麵日","就像搬家那天吃的炸醬麵，食物會為新的開始加油。","下一章: 由紀帶著媽媽的食譜來了"],
+ ["由紀的廚房","讓遠方來的客人嚐到家鄉味，就是最好的款待。","下一章: 世界客人齊聚一堂"],
+ ["世界客人派對","每個國家味道不同，但想著吃的人的心都一樣。",""]];
+EPI.zh={aj:[["aj","我兒子也是吃這家的泡菜長大的。"],["me","真的嗎? 第一次聽說!"],["aj","下次我帶孫子來。"]],
+ jun:[["jun","媽媽說糖餅一天只能吃一個。"],["me","所以你每天都來!"],["jun","明天我要吃兩個!"]],
+ mj:[["mj","其實我的夢想是當廚師。"],["me","那要不要一起做做看?"],["mj","真的嗎? 太棒了!"]],
+ yuki:[["yuki","我的奶奶是韓國人。"],["yuki","這裡的泡菜就是那個味道。"],["me","隨時來吃喔。"]],
+ gp:[["gp","你奶奶和我是青梅竹馬。"],["gp","那辣炒年糕的味道一點都沒變。"],["me","我一定會告訴奶奶!"]],
+ ow:[["ow","其實我也是在這條巷子長大的。"],["ow","小時候是這裡的常客。"],["me","那我們是鄰居也是朋友!"]],
+ emily:[["emily","朋友們看了我的照片都來排隊了。"],["me","謝謝妳，艾蜜莉!"],["emily","下次我帶媽媽來!"]],
+ lucas:[["lucas","我在巴西煮過泡麵。"],["lucas","可是煮不出這個味道!"],["me","秘訣是用心。"]],
+ gm:[["gm","你小時候在這裡玩麵粉呢。"],["me","您還記得?"],["gm","都長這麼大了。"]]};
+/* 스페인어(12/05, 코드 10): 빠진 항목은 영어로 채운다 */
+STR.es=Object.assign({},STR.en,{
+  title:"Donggle Bunsik", sub:"Suelta y junta comida coreana",
+  play:"Jugar", cont:"Cap.{c}  Pedido {s}", chapters:"Capítulos", endless:"Sin fin", dex:"Libro",
+  next:"Sigue", goal:"Haz {f}", goalDone:"¡Listo!", best:"Récord {n}",
+  finale:"¡Pedido listo!", madeIt:"¡{f} listo!", finaleSub:"¡{n}s de bonus — suelta todo!",
+  clearT:"¡Pedido servido!", failT:"¡Uy, se desbordó!", endT:"¡Hora de cerrar!",
+  score:"Puntos", newBest:"¡Nuevo récord!", nextStage:"Siguiente", retry:"Otra vez", home:"Inicio",
+  contAsk:"Mira un anuncio para seguir", contSub:"Despeja la parte de arriba para seguir.\nUna vez por ronda.", noThanks:"No, gracias",
+  left:"Quedan {n}", outT:"¡Sin ingredientes!", contSubOut:"Recibe 8 más.\nUna vez por ronda.", timeT:"¡Se acabó el tiempo!", contSubTime:"Recibe 20 segundos más.\nUna vez por ronda.",
+  pzT:"¡Casi!", livesT:"Todos los clientes se fueron...", patGone:"Un cliente se cansó de esperar...",
+  pzTag:"Puzle de un intento", pzGoal:"¡{f} en {n} tiros!", rushTag:"Hora pico", rushGoal:"{s}s · {n} clientes", makeTag:"Haz {f}",
+  adFail:"No se pudo cargar el anuncio.", adSkip:"Míralo hasta el final para seguir.",
+  paused:"Pausa", resume:"Seguir", toHome:"Inicio",
+  chap:"Capítulo {c}", locked:"Bloqueado", special:"Pedido especial", stage:"Pedido {s}",
+  endlessLock:"Termina el capítulo 1 para desbloquear", dexTitle:"Libro", unknown:"???",
+  settings:"Ajustes", sound:"Sonido", music:"Música", vib:"Vibración", lang:"Idioma", on:"Sí", off:"No",
+  privacyOpt:"Privacidad de anuncios", privacy:"Política de privacidad", close:"Cerrar",
+  skip:"Saltar ›", tap:"Toca para seguir", tapPC:"Haz clic o pulsa Espacio", rule1:"Dos comidas iguales", rule2:"¡se juntan en el siguiente plato!", chDone:"¡Capítulo {c} listo! Usa monedas en tu tienda", theEnd:"Fin de la parte 2 · ¡Gracias!", part2:"¡Nuevos capítulos 8–10! Comida china, japonesa y occidental",
+  tools:["Quitar","Sacudir","Cambiar"], toolD:["Quita del tablero la comida que elijas","Sacude el tablero para mezclar la comida","Cambia la comida que tienes en la mano"],
+  kit:["Bolsa de monedas","Bandeja grande","Estante de herramientas"], kitD:["+10% de monedas al ganar, por nivel","+1 tiro y +2s en hora pico, por nivel","Herramientas gratis cada día, una por nivel"],
+  tabDeco:"Decoración", tabKit:"Cocina", tabTool:"Herramientas", kitT:"Cocina", toolT:"Herramientas", maxLv:"Nivel máximo", kitUp:"¡{n} nivel {l}!", moreCoin:"¿Faltan monedas? Ver paquetes", rmHint:"Toca la comida que quieres quitar", toolNone:"Sin herramientas · cómpralas en Mejorar > Herramientas", toolGot:"¡Recibiste una herramienta!", shelfGift:"Estante: ¡{n} de cada herramienta hoy!",
+  attT:"¡Día {n} de visita!", attSub:"Vuelve cada día por más monedas · 150 el día 7", attGet:"Recibir {c} monedas", attDay:"Día {d}", attMiss:"Faltaste un día, la racha vuelve al día 1", attGot:"¡{c} monedas! Hasta mañana",
+  more:"Más juegos de MG Commerce",
+  pay:"🛍 Tienda", payT:"Tienda", useIt:"Usar", using:"En uso", restore:"Restaurar compras", payNote:"Menús, sin anuncios y temas son tuyos para siempre · ¿reinstalaste? Toca «Restaurar compras» (las monedas se gastan al usarlas)", noAdsLink:"Jugar sin anuncios ›", contFree:"Seguir (sin anuncios)", quiet:"El teléfono está en silencio, el sonido empieza apagado · actívalo en Ajustes", noBuy:"Las compras no están disponibles ahora", bought:"Comprado — {n}", hasIt:"Ya lo tienes", pend:"Pago pendiente — llegará al abrir de nuevo", buyFail:"La compra falló", rest0:"Nada que restaurar", restN:"Se restauró {n}", restFail:"No se pudo restaurar",
+  ad2x:"📺 Mira un anuncio y duplica monedas (+{n})", ad2xFree:"Monedas dobles (+{n})", ad2xDone:"¡Monedas dobles!", noti:"Avisos (7:30 p. m.)",
+  order:"¡{f}, por favor!", thanks:"¡Gracias!", coins:"Monedas +{n}", shop:"Mejorar", shopT:"Decorar tienda", buy:"Comprar", owned:"Tuyo", needCoin:"Faltan monedas",
+  menuName:["Bunsik","Mercado","Banquete","China","Japón","Occidente"], menuPick:"Elige un menú", menuNew:"Nuevo menú: {m}",
+  mfood:[["Kkultteok","Sundae","Donggeurang-ttaeng","Twigim","Bindaetteok","Japchae","Tteokguk","Pajeon de mariscos","Budae-jjigae","Samgyetang","Festín del mercado"],["Yakgwa","Songpyeon","Hwajeon","Sikhye","Jeon surtido","Bulgogi","Galbi-jjim","Gujeolpan","Sinseollo","Janchi guksu","Mesa de banquete"],["Bola de sésamo","Rollito primavera","Xiaolongbao","Har gow","Gyozas a la plancha","Guobaorou","Jjajangmyeon","Jjamppong","Tangsuyuk","Tofu mapo","Festín chino"],["Takoyaki","Onigiri","Sushi de salmón","Daifuku","Tempura","Okonomiyaki","Tonkatsu","Udon","Ramen","Bandeja de sushi","Festín japonés"],["Galleta","Dona","Papas fritas","Hot dog","Hamburguesa","Omurice","Espagueti","Pizza","Bistec","Pollo asado","Festín occidental"]],
+  mdesc:[["pastelito de arroz con miel","morcilla coreana","tortita de carne y verdura","camarón frito","panqueque de frijol mungo","fideos de vidrio","sopa de pastel de arroz","panqueque de mariscos y cebollín","guiso abundante","sopa de pollo con ginseng","todo el mercado en la mesa"],["galleta flor de miel","pastel de arroz media luna","panqueque de flores","bebida dulce de arroz","panqueques surtidos","res marinada","costillas guisadas","bandeja de nueve partes","olla real","fideos de fiesta","todo el banquete"],["bola frita de sésamo","rollo crujiente","dumplings con sopa","dumplings de camarón","dumplings a la plancha","cerdo agridulce en láminas","fideos con salsa negra","fideos picantes con mariscos","cerdo agridulce","tofu picante","toda la mesa china"],["bolitas de pulpo","bola de arroz","salmón sobre arroz","mochi relleno","camarón frito","panqueque salado","chuleta de cerdo","sopa de fideos gruesos","sopa de fideos","sushi surtido","toda la mesa japonesa"],["galleta con chispas","dona con chispitas","papas a la francesa","salchicha en pan","hamburguesa con queso","arroz con omelet","pasta con tomate","pizza de pepperoni","bistec a la parrilla","pollo asado entero","toda la mesa de fiesta"]],
+  mtrait:[["Dulce pequeñín","Cliente tímido","Jefe de clase redondo","Jefe crujiente","Charlatán crujiente","Orgulloso de su brillo","Saludo de Año Nuevo","Recién salido del mar","Maestro de mezclas","Pura energía","Sueño del mercado"],["Pequeñín con flores","Cliente de Chuseok","Flor de primavera","Pequeñín fresco","Líder de la bandeja","Dulce y salado","Estrella de la fiesta","Erudito ordenado","Invitado real","Deseo de larga vida","Sueño del banquete"],["Bebé de sésamo","Niño enrollado","Bomba de sopa","Tímido y brillante","Fondo crujiente","Crujiente agridulce","Estrella de salsa negra","Amante del mar picante","Juez de salsas","Picante que hormiguea","Sueño chino"],["Pulpo redondo","Lonchera triangular","Galán naranja","Bebé blandito","Camarón crujiente","Plancha chisporroteante","Hermano crujiente","Fideo grueso sorbible","Fan del caldo","Equipo colorido","Sueño japonés"],["Dulce pequeñín","Galán con hoyo","Palito salado","Larguito","Maestro de capas","Corazón de cátsup","Campeón del giro","Estira-quesos","Pez gordo a la parrilla","Gordito dorado","Sueño occidental"]],
+  mline:[["La miel sale en una mordida.","Un veterano del mercado.","Muy ocupado en las fiestas.","Orgulloso de su capa crujiente.","El favorito en días de lluvia.","Invítame a cada fiesta.","Comes uno y cumples un año más.","Orgulloso de su cebollín largo.","Los fideos son obligatorios.","En verano todos me buscan.","Todos los sabores del mercado."],["Horneado bonito como una flor.","Orgulloso de su forma de media luna.","Llegó con pétalos encima.","Los granos de arroz flotan arriba.","Juntos es más divertido.","Bañado en salsa dulce.","Suave hasta el hueso.","Todo en nueve secciones.","Hasta los reyes lo comían.","Te desea una vida larga y feliz.","¡Todos juntos hacen un banquete!"],["Sabroso de principio a fin.","Enrollado bien crujiente.","¡Un mordisco y sale la sopa!","Tan brillante que se ve por dentro.","El fondo crujiente es lo mejor.","Lleva un abrigo agridulce.","La cena del día de mudanza.","La mejor sopa en día de lluvia.","¿Salsa encima o para mojar?","Primero pica, luego hormiguea.","Todos juntos en la mesa giratoria."],["Hay un pulpo escondido adentro.","Siempre en la canasta de pícnic.","El salmón lo tapa como cobija.","Blandito, con fresa adentro.","Camarón con armadura crujiente.","Bailando en la plancha caliente.","Soy el rey de lo crujiente.","Los fideos más gruesos.","Un sorbo y se va el cansancio.","Todo un mar en un plato.","Un festín bien ordenado."],["Llena de chispas de chocolate.","El hoyo del centro es un secreto.","Con cátsup no puedes parar.","¡Zigzag de cátsup y mostaza!","Agárrame con las dos manos.","Un corazón de cátsup encima.","Enróllame en el tenedor.","¡Mira cómo se estira el queso!","El chisporroteo ya sabe rico.","La estrella de cada fiesta.","¡Clientes de todo el mundo!"]],
+  book:"Libro", tabFood:"Menú", tabGuest:"Clientes", tabNote:"Notas",
+  shiny:"¡Brillo!", shinyFound:"¡Encontraste {f} brillante!", shinyName:"{f} brillante", shinyHint:"De vez en cuando, juntar crea un amigo brillante",
+  daily:"★ Pedido de hoy", dailyBonus:"★ ¡Bonus del pedido de hoy!", dailyDone:"Listo por hoy · Vuelve mañana", dailyT:"Pedido especial de hoy",
+  pageFound:"¡Encontraste una página del cuaderno de la abuela!", pageLocked:"Página perdida", noteTitle:"El cuaderno secreto de la abuela",
+  heartOpen:"♥ ¡Se abrió la historia de {n}!", heartHint:"Junta 3 ♥ para abrir su historia", epTitle:"La historia de {n}", from:"De", fav:"Favorito", notMet:"Aún no ha venido",
+  combo:"¡Cadena x{n}!", wow:"¡Guau!", full:"¡Festín completo!",
+  ch:["La tienda del callejón","Después de clases","Día de lluvia","El mercado","Nuevo vecino","Fiesta del barrio","Regresa la abuela","Día del jjajang","La cocina de Yuki","Fiesta mundial"],
+  deco:["Letrero","Bancos redondos","Toldo de rayas","Vitrina de pasteles","Pizarra de menú","Luces de fiesta","Maceta","Gato de la tienda","Menú del mundo"],
+  who:{gm:"Abuela",me:"Yo",mj:"Minji",gp:"Don Park",ow:"Dueño de enfrente",aj:"Vecina",jun:"Junito",yuki:"Yuki",emily:"Emily",lucas:"Lucas"},
+  whoFrom:{gm:"Donggle Bunsik",mj:"La puerta de la escuela",gp:"Pastelería del mercado",ow:"Cruzando la calle",aj:"Al lado",jun:"El parque del callejón",yuki:"Osaka, Japón",emily:"Seattle, EE. UU.",lucas:"São Paulo, Brasil"},
+  whoLine:{gm:"Cocina con cariño y la comida sonríe.",mj:"¡El tteokbokki sabe mejor después de clases!",gp:"Mis pasteles de arroz son los mejores.",ow:"Me enamoré del bibimbap de aquí.",aj:"Vengo por kimchi todos los días.",jun:"¡El hotteok me hará crecer!",yuki:"¡Quiero aprender a hacer kimchi!",emily:"Le tomé 100 fotos a mi bibimbap.",lucas:"¡Este caldo de ramyeon es de otro nivel!"},
+  foodDesc:["rábano amarillo encurtido","bolita de pastel de arroz","rollito de arroz con alga","huevo estrellado","col picante fermentada","panqueque dulce relleno","dumpling grande","pastel de arroz picante","sopa de fideos","tazón de arroz mixto","toda la mesa de antojitos"],
+  foodTrait:["Pequeñín ácido","Risueño","Chico cool","Madrugador","Picante y atrevido","De sangre caliente","Hermano mayor","Jefe picante","Fideo relajado","Maestro de mezclas","El sueño de todos"],
+  foodLine:["Le encanta ir en el kimbap.","Le dan cosquillas bajo el polvo de soya.","Orgulloso de su encurtido amarillo.","¡Nunca rompe su yema!","Más rico mientras más espera.","Su miel burbujea adentro.","Orgulloso de ir bien relleno.","El favorito después de clases.","Solo dale tres minutos.","Más rico todo mezclado.","Cuando todos se juntan, es fiesta."]
+});
+STORY.es=[
+ {intro:[["gm","Ay, mi espalda..."],["me","Descansa, abuela. ¡Yo atiendo la tienda!"],["gm","Cocina con cariño y la comida sonríe."]],
+  outro:[["gm","¿Cómo te fue el primer día?"],["me","¡La comida y los clientes sonrieron!"]]},
+ {intro:[["mj","¿Abrieron otra vez?"],["me","¡Sí! Ven después de clases."],["mj","¿Hay tteokbokki? ¡Sí!"]],
+  outro:[["mj","¡Mañana traigo a mis amigos!"]]},
+ {intro:[["me","Lluvia... y ningún cliente."],["yuki","Disculpa, ¿puedo esperar aquí a que pare?"],["me","¡Pasa! Te preparo algo calientito."]],
+  outro:[["yuki","¡Picante, pero muy rico!"],["yuki","Se lo contaré a todos mis amigos."]]},
+ {intro:[["gp","Tú eres el nieto de la señora, ¿verdad?"],["gp","Te traeré pasteles de arroz."]],
+  outro:[["gp","Sabe igualito que lo de tu abuela."]]},
+ {intro:[["ow","Acabo de abrir enfrente."],["me","¡Entonces hagamos un duelo de bibimbap!"]],
+  outro:[["ow","Tú ganas."],["ow","¡Yo también seré cliente!"]]},
+ {intro:[["mj","¡La fila de la fiesta no se acaba!"],["emily","¡Vine por las fotos de Yuki!"],["me","¡Armemos una mesa gigante!"]],
+  outro:[["lucas","¡Soy Lucas, vengo desde Brasil!"],["lucas","¡Este galbi-jjim es increíble!"],["gp","Hoy vino todo el barrio."]]},
+ {intro:[["gm","¡Ya volví!"],["me","¡Abuela! Te preparo un festín."]],
+  outro:[["gm","Ahora esta es tu tienda."],["me","¡Vendré seguido después de las vacaciones!"],["gm","Bien. Que siga redonda y cálida."]]},
+ {intro:[["ow","¡La verdad, mi familia tenía un restaurante chino!"],["ow","Hoy hagamos jjajangmyeon juntos."],["me","¡Genial! También quiero aprender comida del mundo."]],
+  outro:[["ow","¡Estos fideos están perfectos!"],["gp","¡Ja! El jjajangmyeon siempre es bueno."]]},
+ {intro:[["yuki","¡Fui a casa por las fiestas!"],["yuki","Traje las recetas de mi mamá."],["me","¡Hagamos todo, del sushi al ramen!"]],
+  outro:[["yuki","¡Sabe igual que lo de mi mamá!"],["mj","¡Otro tazón de ramen, por favor!"]]},
+ {intro:[["emily","¡Hoy toca la comida de mi país!"],["lucas","¿Podemos hacer pizza y bistec también?"],["me","¡Los haré todos bien redonditos!"]],
+  outro:[["gm","Vinieron clientes de todo el mundo."],["me","Abuela, los sabores cambian, pero el corazón es el mismo."],["gm","Sí. Esa es nuestra receta secreta."]]},
+];
+NOTE.es=[["Día de apertura","Cuando sonrió el primer cliente, mis manos dejaron de temblar.","Siguiente: ¿vuelve un cliente de uniforme?"],
+ ["Los niños de la escuela","Sus risas eran la canción de esta tienda.","Siguiente: en un día de lluvia llega un extraño..."],
+ ["Días de lluvia","Un cliente sin paraguas se vuelve amigo con algo calientito.","Siguiente: un favor del señor de los pasteles"],
+ ["El señor de los pasteles","Dejaba pasteles cada madrugada y nunca aceptaba una moneda.","Siguiente: ¡una tienda nueva enfrente!"],
+ ["La tienda de enfrente","Si mejoramos juntos, el callejón cobra vida.","Siguiente: la fiesta del barrio trae multitudes"],
+ ["Día de fiesta","Aunque la fila sea larga, un plato a la vez, con cariño. Regla de la casa.","Última página: la abuela vuelve a casa"],
+ ["La receta secreta","No hay ingrediente secreto. Piensa en la cara de quien comerá. Eso es todo.","Parte 2: el secreto del vecino"],
+ ["Día del jjajang","Como los fideos del día de mudanza, la comida anima cada nuevo comienzo.","Siguiente: Yuki trae las recetas de su mamá"],
+ ["La cocina de Yuki","Darle el sabor de casa a un cliente lejano es la mejor bienvenida.","Siguiente: clientes de todo el mundo"],
+ ["Fiesta mundial","Cada país sabe distinto, pero pensar en quien come es igual en todas partes.",""]];
+EPI.es={aj:[["aj","Mi hijo creció con tu kimchi."],["me","¿En serio? ¡No lo sabía!"],["aj","La próxima traigo a mi nieto."]],
+ jun:[["jun","Mamá dice un hotteok al día."],["me","¡Por eso vienes diario!"],["jun","¡Mañana me como dos!"]],
+ mj:[["mj","La verdad, quiero ser chef."],["me","¿Cocinamos juntos, entonces?"],["mj","¿De verdad? ¡Lo máximo!"]],
+ yuki:[["yuki","Mi abuela era coreana."],["yuki","Tu kimchi sabe igual que el suyo."],["me","Ven a probarlo cuando quieras."]],
+ gp:[["gp","Tu abuela y yo éramos amigos de niños."],["gp","Ese tteokbokki sigue sabiendo igual."],["me","¡Se lo diré sin falta!"]],
+ ow:[["ow","Yo también crecí en este callejón."],["ow","De niño era cliente de aquí."],["me","¡Entonces somos vecinos y amigos!"]],
+ emily:[["emily","Mis fotos hicieron que mis amigos vinieran a hacer fila."],["me","¡Gracias, Emily!"],["emily","¡La próxima vengo con mi mamá!"]],
+ lucas:[["lucas","Intenté hacer ramyeon en Brasil."],["lucas","¡Nunca sabe así!"],["me","El secreto es el cariño."]],
+ gm:[["gm","De chiquito jugabas con harina aquí."],["me","¿Te acuerdas?"],["gm","Mira cuánto creciste."]]};
+
+/* 브라질 포르투갈어(12/05, 코드 10): 빠진 항목은 영어로 채운다 */
+STR.pt=Object.assign({},STR.en,{
+  title:"Donggle Bunsik", sub:"Solte e junte comida coreana",
+  play:"Jogar", cont:"Cap.{c}  Pedido {s}", chapters:"Capítulos", endless:"Sem fim", dex:"Livro",
+  next:"Próximo", goal:"Faça {f}", goalDone:"Pronto!", best:"Recorde {n}",
+  finale:"Pedido pronto!", madeIt:"{f} pronto!", finaleSub:"{n}s de bônus — solte tudo!",
+  clearT:"Pedido servido!", failT:"Ops, transbordou!", endT:"Hora de fechar!",
+  score:"Pontos", newBest:"Novo recorde!", nextStage:"Próximo", retry:"De novo", home:"Início",
+  contAsk:"Veja um anúncio para continuar", contSub:"Limpe a parte de cima e continue.\nUma vez por rodada.", noThanks:"Não, obrigado",
+  left:"Restam {n}", outT:"Acabaram os ingredientes!", contSubOut:"Ganhe mais 8.\nUma vez por rodada.", timeT:"Acabou o tempo!", contSubTime:"Ganhe mais 20 segundos.\nUma vez por rodada.",
+  pzT:"Quase!", livesT:"Todos os clientes foram embora...", patGone:"Um cliente cansou de esperar...",
+  pzTag:"Quebra-cabeça de uma tentativa", pzGoal:"{f} em {n} jogadas!", rushTag:"Horário de pico", rushGoal:"{s}s · {n} clientes", makeTag:"Faça {f}",
+  adFail:"Não foi possível carregar o anúncio.", adSkip:"Assista até o fim para continuar.",
+  paused:"Pausa", resume:"Continuar", toHome:"Início",
+  chap:"Capítulo {c}", locked:"Bloqueado", special:"Pedido especial", stage:"Pedido {s}",
+  endlessLock:"Termine o capítulo 1 para desbloquear", dexTitle:"Livro", unknown:"???",
+  settings:"Ajustes", sound:"Som", music:"Música", vib:"Vibração", lang:"Idioma", on:"Sim", off:"Não",
+  privacyOpt:"Privacidade de anúncios", privacy:"Política de privacidade", close:"Fechar",
+  skip:"Pular ›", tap:"Toque para continuar", tapPC:"Clique ou aperte Espaço", rule1:"Duas comidas iguais", rule2:"viram o próximo prato!", chDone:"Capítulo {c} pronto! Use moedas na sua loja", theEnd:"Fim da parte 2 · Obrigado!", part2:"Novos capítulos 8–10! Comida chinesa, japonesa e ocidental",
+  tools:["Tirar","Sacudir","Trocar"], toolD:["Tira do tabuleiro a comida que você escolher","Sacode o tabuleiro para misturar a comida","Troca a comida que está na sua mão"],
+  kit:["Saco de moedas","Bandeja grande","Prateleira de ferramentas"], kitD:["+10% de moedas ao vencer, por nível","+1 jogada e +2s no horário de pico, por nível","Ferramentas grátis todo dia, uma por nível"],
+  tabDeco:"Decoração", tabKit:"Cozinha", tabTool:"Ferramentas", kitT:"Cozinha", toolT:"Ferramentas", maxLv:"Nível máximo", kitUp:"{n} nível {l}!", moreCoin:"Faltam moedas? Ver pacotes", rmHint:"Toque na comida que quer tirar", toolNone:"Sem ferramentas · compre em Melhorar > Ferramentas", toolGot:"Você ganhou uma ferramenta!", shelfGift:"Prateleira: {n} de cada ferramenta hoje!",
+  attT:"Dia {n} de visita!", attSub:"Volte todo dia por mais moedas · 150 no dia 7", attGet:"Pegar {c} moedas", attDay:"Dia {d}", attMiss:"Você perdeu um dia, a sequência volta ao dia 1", attGot:"{c} moedas! Até amanhã",
+  more:"Mais jogos da MG Commerce",
+  pay:"🛍 Loja", payT:"Loja", useIt:"Usar", using:"Em uso", restore:"Restaurar compras", payNote:"Menus, sem anúncios e temas são seus para sempre · reinstalou? Toque em «Restaurar compras» (moedas são gastas ao usar)", noAdsLink:"Jogar sem anúncios ›", contFree:"Continuar (sem anúncios)", quiet:"O celular está no silencioso, o som começa desligado · ligue em Ajustes", noBuy:"Compras indisponíveis agora", bought:"Comprado — {n}", hasIt:"Você já tem", pend:"Pagamento pendente — chega quando abrir de novo", buyFail:"A compra falhou", rest0:"Nada para restaurar", restN:"{n} restaurado", restFail:"Não foi possível restaurar",
+  ad2x:"📺 Veja um anúncio e dobre as moedas (+{n})", ad2xFree:"Moedas em dobro (+{n})", ad2xDone:"Moedas em dobro!", noti:"Avisos (19h30)",
+  order:"{f}, por favor!", thanks:"Obrigado!", coins:"Moedas +{n}", shop:"Melhorar", shopT:"Decorar loja", buy:"Comprar", owned:"Seu", needCoin:"Faltam moedas",
+  menuName:["Bunsik","Mercado","Banquete","China","Japão","Ocidente"], menuPick:"Escolha um menu", menuNew:"Novo menu: {m}",
+  mfood:[["Kkultteok","Sundae","Donggeurang-ttaeng","Twigim","Bindaetteok","Japchae","Tteokguk","Pajeon de frutos do mar","Budae-jjigae","Samgyetang","Festa do mercado"],["Yakgwa","Songpyeon","Hwajeon","Sikhye","Jeon variado","Bulgogi","Galbi-jjim","Gujeolpan","Sinseollo","Janchi guksu","Mesa de banquete"],["Bolinha de gergelim","Rolinho primavera","Xiaolongbao","Har gow","Guioza na chapa","Guobaorou","Jjajangmyeon","Jjamppong","Tangsuyuk","Tofu mapo","Festa chinesa"],["Takoyaki","Onigiri","Sushi de salmão","Daifuku","Tempurá","Okonomiyaki","Tonkatsu","Udon","Lámen","Bandeja de sushi","Festa japonesa"],["Biscoito","Rosquinha","Batata frita","Cachorro-quente","Hambúrguer","Omurice","Espaguete","Pizza","Bife","Frango assado","Festa ocidental"]],
+  mdesc:[["bolinho de arroz com mel","linguiça coreana","bolinho de carne e legumes","camarão frito","panqueca de feijão mungo","macarrão de vidro","sopa de bolinho de arroz","panqueca de frutos do mar","ensopado farto","sopa de frango com ginseng","o mercado todo na mesa"],["biscoito flor de mel","bolinho meia-lua","panqueca de flores","bebida doce de arroz","panquecas variadas","carne marinada","costela cozida","bandeja de nove partes","panela real","macarrão de festa","o banquete inteiro"],["bolinha frita de gergelim","rolinho crocante","guioza com sopa","guioza de camarão","guioza na chapa","porco agridoce em fatias","macarrão com molho preto","macarrão picante com frutos do mar","porco agridoce","tofu picante","a mesa chinesa inteira"],["bolinhos de polvo","bolinho de arroz","salmão sobre arroz","mochi recheado","camarão frito","panqueca salgada","costeleta de porco","sopa de macarrão grosso","sopa de macarrão","sushi variado","a mesa japonesa inteira"],["biscoito com gotas","rosquinha confeitada","batata palito","salsicha no pão","hambúrguer com queijo","arroz com omelete","massa ao tomate","pizza de calabresa","bife grelhado","frango assado inteiro","a mesa de festa inteira"]],
+  mtrait:[["Docinho pequeno","Cliente tímido","Líder de turma redondo","Chefe crocante","Tagarela crocante","Orgulho do brilho","Saudação de Ano-Novo","Fresquinho do mar","Mestre das misturas","Pura energia","Sonho do mercado"],["Pequeno com flores","Cliente do Chuseok","Flor da primavera","Pequeno refrescante","Líder da bandeja","Doce e salgado","Estrela da festa","Estudioso organizado","Convidado real","Desejo de vida longa","Sonho do banquete"],["Bebê de gergelim","Garoto enroladinho","Bomba de sopa","Tímido e brilhante","Fundo crocante","Crocante agridoce","Estrela do molho preto","Fã do mar picante","Juiz dos molhos","Picante que formiga","Sonho chinês"],["Polvo redondo","Lancheira triangular","Galã laranja","Bebê fofinho","Camarão crocante","Chapa chiando","Irmão crocante","Macarrão grosso","Fã do caldo","Time colorido","Sonho japonês"],["Docinho pequeno","Galã com furo","Palitinho salgado","Comprido","Mestre das camadas","Coração de ketchup","Campeão do giro","Estica-queijo","Figurão grelhado","Gordinho dourado","Sonho ocidental"]],
+  mline:[["O mel sai numa mordida.","Um veterano do mercado.","Muito ocupado nas festas.","Orgulho da casca crocante.","O favorito em dia de chuva.","Me chame para toda festa.","Comeu, fez mais um ano.","Orgulho da cebolinha comprida.","Macarrão é obrigatório.","No verão todos me procuram.","Todos os sabores do mercado."],["Assado bonito como uma flor.","Orgulho da forma de meia-lua.","Chegou com pétalas em cima.","Os grãos de arroz boiam em cima.","Juntos é mais divertido.","Banhado em molho doce.","Macio até o osso.","Tudo em nove partes.","Até os reis comiam.","Deseja vida longa e feliz.","Todos juntos fazem um banquete!"],["Gostoso do começo ao fim.","Enrolado bem crocante.","Uma mordida e sai a sopa!","Tão brilhante que dá pra ver dentro.","O fundo crocante é o melhor.","Veste um casaco agridoce.","O jantar do dia da mudança.","A melhor sopa em dia de chuva.","Molho por cima ou para molhar?","Primeiro arde, depois formiga.","Todos juntos na mesa giratória."],["Tem um polvo escondido dentro.","Sempre na cesta de piquenique.","O salmão cobre como cobertor.","Fofinho, com morango dentro.","Camarão de armadura crocante.","Dançando na chapa quente.","Sou o rei do crocante.","O macarrão mais grosso.","Um gole e o cansaço some.","Um mar inteiro num prato.","Uma festa bem arrumada."],["Cheio de gotas de chocolate.","O furo do meio é segredo.","Com ketchup não dá pra parar.","Zigue-zague de ketchup e mostarda!","Me segure com as duas mãos.","Um coração de ketchup em cima.","Me enrole no garfo.","Olha o queijo esticando!","O chiado já é gostoso.","A estrela de toda festa.","Clientes do mundo inteiro!"]],
+  book:"Livro", tabFood:"Menu", tabGuest:"Clientes", tabNote:"Notas",
+  shiny:"Brilho!", shinyFound:"Você achou {f} brilhante!", shinyName:"{f} brilhante", shinyHint:"De vez em quando, juntar cria um amigo brilhante",
+  daily:"★ Pedido de hoje", dailyBonus:"★ Bônus do pedido de hoje!", dailyDone:"Pronto por hoje · Volte amanhã", dailyT:"Pedido especial de hoje",
+  pageFound:"Você achou uma página do caderno da vovó!", pageLocked:"Página perdida", noteTitle:"O caderno secreto da vovó",
+  heartOpen:"♥ A história de {n} foi aberta!", heartHint:"Junte 3 ♥ para abrir a história", epTitle:"A história de {n}", from:"De", fav:"Favorito", notMet:"Ainda não veio",
+  combo:"Sequência x{n}!", wow:"Uau!", full:"Festa completa!",
+  ch:["A lojinha do beco","Depois da aula","Dia de chuva","O mercado","Vizinho novo","Festa do bairro","A vovó volta","Dia do jjajang","A cozinha da Yuki","Festa mundial"],
+  deco:["Placa","Bancos redondos","Toldo listrado","Vitrine de bolos","Quadro de menu","Luzes de festa","Vaso de planta","Gato da loja","Menu do mundo"],
+  who:{gm:"Vovó",me:"Eu",mj:"Minji",gp:"Seu Park",ow:"Dono da frente",aj:"Vizinha",jun:"Juninho",yuki:"Yuki",emily:"Emily",lucas:"Lucas"},
+  whoFrom:{gm:"Donggle Bunsik",mj:"O portão da escola",gp:"Doceria do mercado",ow:"Do outro lado da rua",aj:"Ao lado",jun:"O parquinho do beco",yuki:"Osaka, Japão",emily:"Seattle, EUA",lucas:"São Paulo, Brasil"},
+  whoLine:{gm:"Cozinhe com carinho e a comida sorri.",mj:"O tteokbokki é mais gostoso depois da aula!",gp:"Meus bolinhos de arroz são os melhores.",ow:"Me apaixonei pelo bibimbap daqui.",aj:"Venho buscar kimchi todo dia.",jun:"O hotteok vai me fazer crescer!",yuki:"Quero aprender a fazer kimchi!",emily:"Tirei 100 fotos do meu bibimbap.",lucas:"Esse caldo de ramyeon é outro nível!"},
+  foodDesc:["rabanete amarelo em conserva","bolinha de bolinho de arroz","rolinho de arroz com alga","ovo frito","repolho picante fermentado","panqueca doce recheada","guioza grande","bolinho de arroz picante","sopa de macarrão","tigela de arroz misto","a mesa toda de lanches"],
+  foodTrait:["Pequeno azedinho","Risonho","Garoto descolado","Madrugador","Picante e ousado","Sangue quente","Irmão mais velho","Chefe picante","Macarrão tranquilo","Mestre das misturas","O sonho de todos"],
+  foodLine:["Adora ir no kimbap.","Sente cócegas sob o pó de soja.","Orgulho do picles amarelo.","Nunca quebra a gema!","Mais gostoso quanto mais espera.","O mel borbulha por dentro.","Orgulho de ser bem recheado.","O favorito depois da aula.","É só esperar três minutos.","Mais gostoso tudo misturado.","Quando todos se juntam, é festa."]
+});
+STORY.pt=[
+ {intro:[["gm","Ai, minhas costas..."],["me","Descanse, vovó. Eu cuido da loja!"],["gm","Cozinhe com carinho e a comida sorri."]],
+  outro:[["gm","Como foi o primeiro dia?"],["me","A comida e os clientes sorriram!"]]},
+ {intro:[["mj","Vocês abriram de novo?"],["me","Sim! Venha depois da aula."],["mj","Tem tteokbokki? Oba!"]],
+  outro:[["mj","Amanhã trago meus amigos!"]]},
+ {intro:[["me","Chuva... e nenhum cliente."],["yuki","Com licença, posso esperar a chuva passar aqui?"],["me","Entre! Vou fazer algo quentinho."]],
+  outro:[["yuki","Picante, mas muito gostoso!"],["yuki","Vou contar para todos os meus amigos."]]},
+ {intro:[["gp","Você é o neto da senhora, né?"],["gp","Vou te trazer bolinhos de arroz."]],
+  outro:[["gp","O sabor é igualzinho ao da sua avó."]]},
+ {intro:[["ow","Acabei de abrir aqui na frente."],["me","Então vamos fazer um duelo de bibimbap!"]],
+  outro:[["ow","Você venceu."],["ow","Vou virar cliente também!"]]},
+ {intro:[["mj","A fila da festa não acaba!"],["emily","Vim por causa das fotos da Yuki!"],["me","Vamos montar uma mesa gigante!"]],
+  outro:[["lucas","Sou o Lucas, vim do Brasil!"],["lucas","Esse galbi-jjim é incrível!"],["gp","Hoje o bairro inteiro veio."]]},
+ {intro:[["gm","Voltei!"],["me","Vovó! Vou preparar um banquete."]],
+  outro:[["gm","Agora esta loja é sua."],["me","Venho sempre depois das férias!"],["gm","Ótimo. Mantenha ela redonda e calorosa."]]},
+ {intro:[["ow","Na verdade, minha família tinha um restaurante chinês!"],["ow","Hoje vamos fazer jjajangmyeon juntos."],["me","Legal! Quero aprender comida do mundo também."]],
+  outro:[["ow","Esse macarrão está perfeito!"],["gp","Ha! Jjajangmyeon é sempre bom."]]},
+ {intro:[["yuki","Fui pra casa nas festas!"],["yuki","Trouxe as receitas da minha mãe."],["me","Vamos fazer tudo, do sushi ao lámen!"]],
+  outro:[["yuki","Tem o mesmo gosto da comida da minha mãe!"],["mj","Mais uma tigela de lámen, por favor!"]]},
+ {intro:[["emily","Hoje é a comida do meu país!"],["lucas","Dá pra fazer pizza e bife também?"],["me","Vou fazer todos bem redondinhos!"]],
+  outro:[["gm","Vieram clientes do mundo todo."],["me","Vovó, os sabores mudam, mas o coração é o mesmo."],["gm","Isso. Essa é a nossa receita secreta."]]},
+];
+NOTE.pt=[["Dia de abertura","Quando o primeiro cliente sorriu, minhas mãos pararam de tremer.","Próxima: um cliente de uniforme volta?"],
+ ["As crianças da escola","As risadas delas eram a música desta loja.","Próxima: num dia de chuva chega um estranho..."],
+ ["Dias de chuva","Um cliente sem guarda-chuva vira amigo com algo quentinho.","Próxima: um favor do senhor dos bolinhos"],
+ ["O senhor dos bolinhos","Deixava bolinhos toda madrugada e nunca aceitava uma moeda.","Próxima: uma loja nova na frente!"],
+ ["A loja da frente","Se melhorarmos juntos, o beco ganha vida.","Próxima: a festa do bairro traz multidões"],
+ ["Dia de festa","Mesmo com fila longa, um prato de cada vez, com carinho. Regra da casa.","Última página: a vovó volta para casa"],
+ ["A receita secreta","Não existe ingrediente secreto. Pense no rosto de quem vai comer. Só isso.","Parte 2: o segredo do vizinho"],
+ ["Dia do jjajang","Como o macarrão do dia da mudança, a comida anima cada novo começo.","Próxima: a Yuki traz as receitas da mãe"],
+ ["A cozinha da Yuki","Dar o sabor de casa a um cliente distante é a melhor boas-vindas.","Próxima: clientes do mundo todo"],
+ ["Festa mundial","Cada país tem um sabor, mas pensar em quem come é igual em todo lugar.",""]];
+EPI.pt={aj:[["aj","Meu filho cresceu com o seu kimchi."],["me","Sério? Eu não sabia!"],["aj","Na próxima trago meu neto."]],
+ jun:[["jun","Mamãe diz um hotteok por dia."],["me","Por isso você vem todo dia!"],["jun","Amanhã eu como dois!"]],
+ mj:[["mj","Na verdade, quero ser chef."],["me","Vamos cozinhar juntos, então?"],["mj","Sério? Demais!"]],
+ yuki:[["yuki","Minha avó era coreana."],["yuki","Seu kimchi tem o gosto do dela."],["me","Venha provar quando quiser."]],
+ gp:[["gp","Sua avó e eu éramos amigos de infância."],["gp","Aquele tteokbokki tem o mesmo gosto."],["me","Vou contar pra ela com certeza!"]],
+ ow:[["ow","Eu também cresci neste beco."],["ow","Quando criança eu era cliente daqui."],["me","Então somos vizinhos e amigos!"]],
+ emily:[["emily","Minhas fotos fizeram meus amigos virem pra fila."],["me","Obrigado, Emily!"],["emily","Na próxima venho com a minha mãe!"]],
+ lucas:[["lucas","Tentei fazer ramyeon no Brasil."],["lucas","Nunca fica assim!"],["me","O segredo é o carinho."]],
+ gm:[["gm","Pequenininho, você brincava com farinha aqui."],["me","Você lembra?"],["gm","Olha o quanto você cresceu."]]};
+
+/* 12/08 곁들이 주문: 본 판 도중 손님이 중간 음식을 주문 → 만들면 자동으로 내주고 팁 동전 + 남은 횟수 +2 */
+Object.assign(STR.ko,{sideOrd:"{f}도 주세요!",tipT:"팁 +{n}",fast:"빨라요! ",sideSum:"곁들이 주문 {n}건 · 팁 +{c}"});
+Object.assign(STR.en,{sideOrd:"{f} too, please!",tipT:"Tip +{n}",fast:"Speedy! ",sideSum:"Side orders {n} · tips +{c}"});
+Object.assign(STR.ja,{sideOrd:"{f}もちょうだい!",tipT:"チップ +{n}",fast:"はやい! ",sideSum:"追加注文 {n}件 · チップ +{c}"});
+Object.assign(STR.zh,{sideOrd:"{f}也來一份!",tipT:"小費 +{n}",fast:"好快! ",sideSum:"加點 {n}份 · 小費 +{c}"});
+Object.assign(STR.es,{sideOrd:"¡{f} también!",tipT:"Propina +{n}",fast:"¡Rápido! ",sideSum:"Pedidos extra {n} · propinas +{c}"});
+Object.assign(STR.pt,{sideOrd:"{f} também!",tipT:"Gorjeta +{n}",fast:"Rápido! ",sideSum:"Pedidos extras {n} · gorjetas +{c}"});
+/* 12/08 오늘의 할 일: 매일 3개, 하나에 동전 30, 다 하면 동전 100 + 도구 1개 */
+Object.assign(STR.ko,{misBtn:"📋 오늘의 할 일 {a}/3",misT:"오늘의 할 일",misAll:"모두 끝내면 동전 100 + 도구 1개",misGet:"받기",misDone:"받음",misGot:"동전 +{n}!",misAllGot:"오늘 할 일 끝! 동전 100 + {t}",
+  mis_side:"곁들이 주문 {n}건 받기",mis_chain:"{n}연쇄 만들기",mis_win:"판 {n}번 깨기",mis_make:"{f} 만들기"});
+Object.assign(STR.en,{misBtn:"📋 Today's tasks {a}/3",misT:"Today's tasks",misAll:"Finish all for 100 coins + 1 tool",misGet:"Claim",misDone:"Done",misGot:"+{n} coins!",misAllGot:"All done! 100 coins + {t}",
+  mis_side:"Fill {n} side orders",mis_chain:"Make a {n}-chain",mis_win:"Clear {n} stages",mis_make:"Make {f}"});
+Object.assign(STR.ja,{misBtn:"📋 今日のおしごと {a}/3",misT:"今日のおしごと",misAll:"全部でコイン100 + 道具1つ",misGet:"もらう",misDone:"済み",misGot:"コイン +{n}!",misAllGot:"全部できた! コイン100 + {t}",
+  mis_side:"追加注文を{n}件こなす",mis_chain:"{n}連鎖を出す",mis_win:"ステージを{n}回クリア",mis_make:"{f}を作る"});
+Object.assign(STR.zh,{misBtn:"📋 今日任務 {a}/3",misT:"今日任務",misAll:"全部完成送100金幣 + 道具1個",misGet:"領取",misDone:"已領",misGot:"金幣 +{n}!",misAllGot:"全部完成! 100金幣 + {t}",
+  mis_side:"完成加點{n}份",mis_chain:"打出{n}連鎖",mis_win:"過關{n}次",mis_make:"做出{f}"});
+Object.assign(STR.es,{misBtn:"📋 Tareas de hoy {a}/3",misT:"Tareas de hoy",misAll:"Termina todas: 100 monedas + 1 herramienta",misGet:"Recibir",misDone:"Listo",misGot:"¡+{n} monedas!",misAllGot:"¡Todo listo! 100 monedas + {t}",
+  mis_side:"Atiende {n} pedidos extra",mis_chain:"Haz una cadena x{n}",mis_win:"Gana {n} niveles",mis_make:"Haz {f}"});
+Object.assign(STR.pt,{misBtn:"📋 Tarefas de hoje {a}/3",misT:"Tarefas de hoje",misAll:"Termine todas: 100 moedas + 1 ferramenta",misGet:"Pegar",misDone:"Feito",misGot:"+{n} moedas!",misAllGot:"Tudo feito! 100 moedas + {t}",
+  mis_side:"Atenda {n} pedidos extras",mis_chain:"Faça uma sequência x{n}",mis_win:"Vença {n} fases",mis_make:"Faça {f}"});
+/* 12/08 손님 몰림: 합칠수록 게이지가 차고, 가득 차면 6초 동안 작은 음식이 빠르게·점수 2배·합칠 때마다 동전 +1 */
+Object.assign(STR.ko,{fever:"손님 몰려와요!",feverSub:"점수 2배 · 합칠 때마다 동전 +1"});
+Object.assign(STR.en,{fever:"Crowd rush!",feverSub:"Double points · +1 coin per merge"});
+Object.assign(STR.ja,{fever:"お客さん殺到!",feverSub:"スコア2倍・くっつけるたびコイン+1"});
+Object.assign(STR.zh,{fever:"客人湧進來!",feverSub:"分數2倍・每次合併金幣+1"});
+Object.assign(STR.es,{fever:"¡Llegó la multitud!",feverSub:"Puntos dobles · +1 moneda por unión"});
+Object.assign(STR.pt,{fever:"Chegou a multidão!",feverSub:"Pontos em dobro · +1 moeda por junção"});
+const FEV_SEC=6;
+function feverOK(g){ return g.d.t!=="pz"&&!(g.ch===0&&g.si<2) }
+function startFever(g){ g.fev=0; g.fevT=FEV_SEC; g.fevN=(g.fevN||0)+1; showBanner(t("fever"),t("feverSub"),1500); popBanner(); SFX.win(); buzz(3); g.flash=Math.max(g.flash,.3);
+  g.next=pick(g); hudNext() }
 /* 오늘의 주문 — 날짜로 정해지는 특별 판(하루 한 번 보상) */
 function today(){ const d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate() }
 function dayNo(){ const d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5) }
 function dailyDef(){ const n=dayNo(), g=7+n%3; return {g,p:g===7?24:g===8?40:55,w:600,pre:g>=9?[7,6]:g===8?[6]:[5],daily:1} }
-function dailyMenu(){ const open=[0,1,2].filter(menuOpen); return open[dayNo()%open.length] }
+function dailyMenu(){ const open=MENUS().filter(menuOpen); return open[dayNo()%open.length] }
 function dailyGuest(){ const pool=GUESTS.filter(k=>SV.met[k]&&k!=="gm"); return pool.length?pool[dayNo()%pool.length]:"aj" }
 /* 가게 꾸미기(동전으로 산다. 실제 결제 없음) */
 const DECO_PRICE=[30,60,100,150,200,260,320,400,300];
 
 /* ═════════════ 저장 ═════════════ */
 const SAVE_KEY="donggeul.v1";
-const DEF={stars:{},best:0,maxLv:0,lang:null,sfx:1,bgm:1,played:0,seen:{},introSeen:{},coin:0,deco:{},met:{},vib:1,emenu:0,shiny:{},heart:{},page:{},daily:"",theme:"base",revAsk:0,att:{last:"",n:0}};
+const DEF={stars:{},best:0,maxLv:0,lang:null,sfx:1,bgm:1,played:0,seen:{},introSeen:{},coin:0,deco:{},met:{},vib:1,emenu:0,shiny:{},heart:{},page:{},daily:"",theme:"base",revAsk:0,att:{last:"",n:0},tools:{},kit:{},shelfDay:""};
 let SV=(()=>{try{return Object.assign({},DEF,JSON.parse(localStorage.getItem(SAVE_KEY)||"{}"))}catch(e){return Object.assign({},DEF)}})();
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(SV))}catch(e){}}
-let LANG=SV.lang||(PORTAL?"en":((navigator.language||"en").toLowerCase().startsWith("ko")?"ko":"en"));   // 웹 포털은 전 세계용이라 영어로 시작(저장값 우선)
+/* 2부 성장(12/05 팀장님 「권고안대로 해」): 도구(소모품) · 주방 키우기(영구) · 동전 꾸러미(유료). 게임 동전으로 사고, 모자라면 꾸러미 */
+const TOOL_K=["rm","sh","sw"], TOOL_IC=["🧹","🌀","🔄"], TOOL_PRICE=[60,40,30];
+const KIT_K=["coin","tray","shelf"], KIT_IC=["💰","🍽️","🧰"], KIT_COST=[[80,160,300,500,800],[100,200,350,550,850],[150,300,500,750,1100]];
+const toolN=k=>(SV.tools&&SV.tools[k])|0, kitLv=k=>(SV.kit&&SV.kit[k])|0;
+function addTool(k,n){ SV.tools=Object.assign({},SV.tools); SV.tools[k]=Math.max(0,toolN(k)+n) }
+if(!SV.toolGift0){ SV.toolGift0=1; TOOL_K.forEach(k=>addTool(k,2)); save() }   // 처음 한 번(기존 이용자 포함) 도구 2개씩 — 써 봐야 사고 싶어진다
+const ownWorld=()=>{ try{ return !!(JSON.parse(localStorage.getItem("donggeul.iap.v1")||"{}")||{}).menu_world }catch(e){ return false } };   // IAP 보다 먼저 불릴 수 있어 저장값을 직접 읽음
+let LANG=SV.lang||(PORTAL?"en":((l=>l.startsWith("ko")?"ko":l.startsWith("ja")?"ja":l.startsWith("zh")?"zh":l.startsWith("es")?"es":l.startsWith("pt")?"pt":"en")((navigator.language||"en").toLowerCase())));   // 웹 포털은 전 세계용이라 영어로 시작(저장값 우선)
 function t(k,v){let s=STR[LANG][k];if(s==null)s=STR.en[k]??k;if(v)for(const n in v)s=s.split("{"+n+"}").join(v[n]);return s}
 const foodName=lv=>MENU?STR[LANG].mfood[MENU-1][lv-1]:STR[LANG].food[lv-1];
 const foodInfo=(k,lv)=>MENU?STR[LANG]["m"+k][MENU-1][lv-1]:STR[LANG]["food"+k[0].toUpperCase()+k.slice(1)][lv-1];   // desc·trait·line
@@ -621,11 +1098,16 @@ const ST=[
  [{g:8,p:53,w:620,pre:[5]},{g:9,p:89,w:640,pre:[8,6,4]},{g:9,p:64,w:640,pre:[8,6,5,4]},{g:9,p:50,w:640,pre:[8,6,5]},{g:10,p:81,w:660,pre:[9,8,7,6,5]}],
  [{g:9,p:74,w:640,pre:[8,6,5]},{g:10,p:80,w:660,pre:[9,8,7,6,5]},{g:10,p:63,w:660,pre:[9,8,7,6,4]},{g:10,p:81,w:640,pre:[9,8,7,6,5,4]},{g:10,p:85,w:660,pre:[9,8,7,6,5]}],
  [{g:10,p:70,w:660,pre:[9,8,7,5]},{g:10,p:74,w:640,pre:[9,8,7,6,4]},{g:11,p:19,w:660,pre:[10,9,8,7,6],q:[5,4,4]},{g:11,p:51,w:660,pre:[10,9,8,7,5],q:[5,4]},{g:11,p:4,w:660,pre:[10,9,8,7,6],q:[6],aim:6}],
+ /* 2부(2차 업데이트 12/05) 세계 음식 — 음식 크기·물리는 메뉴판과 같으므로 별 기준을 잰 기존 배치를 섞어 쓴다 */
+ [{g:8,p:60,w:620,pre:[6,5]},{g:9,p:89,w:640,pre:[8,6,4]},{},{},{g:10,p:81,w:660,pre:[9,8,7,6,5]}],
+ [{g:8,p:53,w:620,pre:[5]},{g:9,p:74,w:640,pre:[8,6,5]},{},{},{g:10,p:80,w:660,pre:[9,8,7,6,5]}],
+ [{g:10,p:63,w:660,pre:[9,8,7,6,4]},{g:10,p:74,w:640,pre:[9,8,7,6,4]},{},{},{g:11,p:51,w:660,pre:[10,9,8,7,5],q:[5,4]}],
 ];
 /* 판 종류: (없음)=만들기 — 떨어뜨리기 횟수 제한 lim(별 기준의 약 2.3배), pz=한 방 퍼즐 — q 를 다 떨어뜨리면 끝, rush=바쁜 시간 — sec 초 안에 ord 주문을 차례로 */
 const PZ=[{g:6,w:440,pre:[5,3],q:[3,4]},{g:7,w:500,pre:[6,5,3],q:[3,4]},{g:8,w:540,pre:[7,5,4,4,4,4],q:[4,6]},{g:8,w:560,pre:[7,5,4,3],q:[6,5]},
   {g:9,w:600,pre:[8,7,5],q:[6,5]},{g:10,w:640,pre:[9,7,6,6,6],q:[8,8]},{g:10,w:660,pre:[9,8,7,7,7],q:[5,7]}];   // tools/puzzle.mjs 로 찾음: 2번 퍼즐, 정답 자리 12~25%. 11/27 1·2·5장은 미리 놓인 같은 음식 짝 때문에 시작하자마자 저절로 연쇄해서 짝 없는 배치로 바꿈(tools/puzzle_fix.mjs: 1장 27%·2장 17%·5장 14%)
 const RUSH=[{ord:[5,6,5],sec:45,w:520},{ord:[5,6,6],sec:55,w:560},{ord:[6,6,7],sec:88,w:560},{ord:[6,7,7],sec:98,w:600},{ord:[6,6,6,6],sec:86,w:620},{ord:[6,7,6,7],sec:124,w:640},{ord:[7,7,7],sec:116,w:660}];   // 봇 평균 사용 시간의 약 1.1배(쫓기는 맛)
+PZ.push(PZ[3],PZ[4],PZ[5]); RUSH.push(RUSH[3],RUSH[4],RUSH[5]);   // 2부: 이미 검증한 퍼즐·바쁜 시간 재사용
 for(let ch=0;ch<ST.length;ch++){ ST[ch][2]=Object.assign({t:"pz"},PZ[ch]); ST[ch][3]=Object.assign({t:"rush"},RUSH[ch]) }
 const ENDLESS={g:0,w:640,h:860};        // 무한은 기기와 상관없이 같은 높이(키 큰 폰에서 너무 쉬워지지 않게, QA S-02)
 const NCH=ST.length;
@@ -646,7 +1128,7 @@ function auInit(){
     const C=new (window.AudioContext||window.webkitAudioContext)();
     // 마스터에 리미터: 같은 순간 합치기가 몰리면 소리가 찢어진다(QA S-01: 20쌍 동시 피크 1.95)
     const lim=C.createDynamicsCompressor(); lim.threshold.value=-10; lim.knee.value=4; lim.ratio.value=20; lim.attack.value=.002; lim.release.value=.12; lim.connect(C.destination);
-    AU.ctx=C; AU.master=C.createGain(); AU.master.gain.value=.85; AU.master.connect(lim);
+    AU.ctx=C; AU.lim=lim; AU.master=C.createGain(); AU.master.gain.value=.85; AU.master.connect(lim);
     AU.sfxG=C.createGain(); AU.sfxG.gain.value=sfxOn()?1:0; AU.sfxG.connect(AU.master);
     AU.bgmG=C.createGain(); AU.bgmG.gain.value=bgmOn()?0.16:0; AU.bgmG.connect(AU.master);
     recLoad();
@@ -1079,16 +1561,18 @@ const FACE_F=["joy","shy","sunny","dozy","proud","cool","boss","joy","dot","joy"
 const INK_F=[0,0,0,0,0,1,1,0,1,0,0];
 
 /* 메뉴판: 0 분식 · 1 시장 · 2 잔치. 장마다 정해져 있고, 무한·오늘의 주문은 연 것 중에서. 2차 업데이트(세계 음식)는 여기에 표 하나씩 더한다 */
-const DRAWS=[DRAW,DRAW_M,DRAW_F], FACES=[FACE,FACE_M,FACE_F], INKS=[[],INK_M,INK_F];
-const CH_MENU=[0,0,0,1,0,2,0];
+const DRAWS=[DRAW,DRAW_M,DRAW_F,DRAW,DRAW,DRAW], FACES=[FACE,FACE_M,FACE_F,FACE,FACE,FACE], INKS=[[],INK_M,INK_F,[],[],[]];   // 2부 메뉴판(중식·일식·양식)은 일러스트만 — 코드 그림은 분식 것을 대신 씀
+const CH_MENU=[0,0,0,1,0,2,0,3,4,5];
+const MENU_N=6, MENU_AT={1:3,2:5,3:7,4:8,5:9};   // 메뉴판 m 은 MENU_AT[m] 장(0부터)을 다 깨면 무한·오늘의 주문에서 열린다
 let MENU=0;                                  // 지금 그리는 메뉴판
 /* 음식 일러스트(있으면 코드 그림 대신 쓴다). 이름 = 메뉴판 글자(b 분식·m 시장·f 잔치)+단계. tools/food_art.py pick 이 이 줄을 고친다 */
-const FOOD_ART=["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "b11", "m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11", "f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11"];
+const FOOD_ART=["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "b11", "m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11", "f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "j1", "j2", "j3", "j4", "j5", "j6", "j7", "j8", "j9", "j10", "j11", "w1", "w2", "w3", "w4", "w5", "w6", "w7", "w8", "w9", "w10", "w11"];
 const ART={};   // 그림이 다 불러와지면 스프라이트를 새로 만들고 다음·목표 칸도 다시 그린다(QA 8차 N-16)
 for(const n of FOOD_ART){ const im=new Image(); im.onload=()=>{ ART[n]=im; for(const k in SPR) delete SPR[k]; if(G&&SCREEN==="play"){ drawIcon($("#nextIcon"),G.next); if(G.d.g) drawIcon($("#goalIcon"),G.d.g); else if(G.order) drawIcon($("#goalIcon"),G.order) } }; im.src="assets/food/"+n+".webp" }
-const artOf=lv=>ART["bmf"[MENU]+lv];
+const artOf=lv=>ART["bmfcjw"[MENU]+lv];
 const fkey=lv=>MENU?MENU+":"+lv:lv;          // 도감·반짝 기록 열쇠(분식은 예전 그대로 숫자)
-function menuOpen(m){ return m===0||(m===1&&!!SV.stars["3-4"])||(m===2&&!!SV.stars["5-4"]) }
+function menuOpen(m){ return m===0||(MENU_AT[m]!=null&&!!SV.stars[MENU_AT[m]+"-4"])||(m>=3&&ownWorld()) }
+const MENUS=()=>[...Array(MENU_N).keys()];
 window.__DRAW=(c,r)=>{FSTYLE=FACE[5];FMODE=0;DRAW[5](c,r)};   // 아이콘 생성 도구용(호떡)
 function sprite(lv,mode,sh){
   mode=mode||0; const key=lv*10+mode+(sh?1000:0)+MENU*10000;
@@ -1159,7 +1643,7 @@ function newGame(ch,si){
   ]);
   const g={ch,si,d,eng,w,h,cx,top,zoom,acc:0,time:0,score:0,drops:0,queue:(d.q||[]).slice(),
     cur:0,next:0,cool:0,aimX:cx,aiming:false,overT:0,warnT:0,state:"play",finale:0,goalHit:false,
-    guest:ch>=0?GUEST[ch][si]:ch===-2?dailyGuest():null, punch:0, slow:0, coin:0, bonus:0, newEp:null, menu:ch>=0?CH_MENU[ch]:ch===-1?(menuOpen(SV.emenu|0)?SV.emenu|0:0):dailyMenu(), lim:0, outT:0, orderAt:0, finishAt:0, timeLeft:0, lives:3, pat:0, patMax:0, why:"", meterS:"", land:[], flash:0, hit:0, order:0, orderOn:false, served:0, fly:[], t0:performance.now(), pend:[],fx:[],txt:[],shake:0,combo:0,lastMerge:-9,adUsed:false,maxLv:0,ended:false,paused:false,newBest:false};
+    guest:ch>=0?GUEST[ch][si]:ch===-2?dailyGuest():null, punch:0, slow:0, coin:0, bonus:0, newEp:null, menu:ch>=0?CH_MENU[ch]:ch===-1?(menuOpen(SV.emenu|0)?SV.emenu|0:0):dailyMenu(), lim:0, outT:0, orderAt:0, finishAt:0, timeLeft:0, lives:3, pat:0, patMax:0, fev:0, fevT:0, fevN:0, side:0, sideG:null, sidePat:0, sideMax:0, sideAt:0, sideN:0, sideTip:0, why:"", meterS:"", land:[], flash:0, hit:0, order:0, orderOn:false, served:0, fly:[], t0:performance.now(), pend:[],fx:[],txt:[],shake:0,combo:0,lastMerge:-9,adUsed:false,maxLv:0,ended:false,paused:false,newBest:false};
   G=g; MENU=g.menu;
   M.Events.on(eng,"collisionStart",onCol); M.Events.on(eng,"collisionActive",onCol);
   // 미리 놓인 것: 큰 것부터 위에서 떨어뜨리고 2초어치 미리 굴려 자리 잡게 한다(합칠 짝이 없게 설계됨)
@@ -1175,12 +1659,14 @@ function newGame(ch,si){
   for(const b of foods()) b.born=-9;
   g.cur=pick(g); g.next=pick(g);
   g.time=0; seeHeld(g);
-  g.lim=limOf(d,ch); if(d.t==="rush") g.timeLeft=d.sec;
+  g.lim=limOf(d,ch); if(g.lim&&d.t!=="pz") g.lim+=kitLv("tray"); if(d.t==="rush") g.timeLeft=d.sec+2*kitLv("tray");   // 넉넉한 쟁반(별 기준 par 는 그대로 — 실패만 덜 함)
   if(!d.g) nextOrder(g);
+  if(sideOK(g)) g.sideAt=6;
   return g;
 }
 function pick(g){
   if(g.queue.length) return g.queue.shift();
+  if(g.fevT>0) return Math.random()<.6?1:2;   /* 손님 몰림: 작은 것만 */
   let lim=4; if(g.ch===0&&g.si<2) lim=3;          // 첫 판들은 작은 것만(첫 합치기가 빨리 나오게)
   let s=0; for(let i=0;i<lim;i++) s+=DROPW[i];
   let x=Math.random()*s; for(let i=0;i<lim;i++){x-=DROPW[i]; if(x<0) return i+1}
@@ -1231,12 +1717,15 @@ function wakeAll(g){ for(const b of Comp.allBodies(g.eng.world)) if(b.isSleeping
 function merged(g,lv,x,y,a,b){
   const chain = g.time-g.lastMerge<.7 ? g.combo+1 : 1;
   g.combo=chain; g.lastMerge=g.time;
+  if(g.state==="play"&&feverOK(g)){ if(g.fevT>0) g.bonus+=1; else { g.fev+=Math.min(.09,.008*lv+.03*(chain-1)); if(g.fev>=1) startFever(g) } } if(chain>1) mis("chain",chain,1); if(lv<11) mis("make",lv+1,1);
   let pts;
   if(lv===11){
-    pts=100; burst(g,x,y,11,60); g.txt.push({x,y,s:t("full"),t:0,big:1,keep:1}); g.shake=Math.max(g.shake,22); SFX.big(); g.flash=.5; g.hit=.1; buzz(3);
+    pts=100; burst(g,x,y,11,60); pushTxt(g,{x,y,s:t("full"),t:0,big:1,keep:1}); g.shake=Math.max(g.shake,22); SFX.big(); g.flash=.5; g.hit=.1; buzz(3);
   }else{
     const nl=lv+1, nb=addFood(nl,x,y,.5,.7);
-    if(a.shiny||b.shiny){ g.bonus+=5; burst(g,x,y,4,10); g.txt.push({x,y:y-RAD[nl-1]-40,s:t("shiny"),t:0,c:"#ffe27a",keep:1}); SFX.sparkle() }   // 반짝이를 합치면 동전 덤
+    if(nl>=8||(g.d.g&&nl>=g.d.g)) aura(g,"ring",x,y,RAD[nl-1]*2.9,1.5,nb);          // 큰 요리·목표 요리: 금빛 고리(돌며 커짐)
+    else if(chain>=3) aura(g,"swirl",x,y,RAD[nl-1]*2.7,.9,nb);                     // 3연쇄 이상: 금빛 소용돌이
+    if(a.shiny||b.shiny){ g.bonus+=5; burst(g,x,y,4,10); pushTxt(g,{x,y:y-RAD[nl-1]-40,s:t("shiny"),t:0,c:"#ffe27a",keep:1}); SFX.sparkle() }   // 반짝이를 합치면 동전 덤
     if(nl<=10&&!(g.ch===0&&g.si<2)&&Math.random()<(g.ch===-2?.1:.03)){ nb.shiny=1;
       if(!SV.shiny[fkey(nl)]){ SV.shiny[fkey(nl)]=1; save(); toast(t("shinyFound",{f:foodName(nl)})) } SFX.sparkle() }
     Body.setVelocity(nb,{x:(a.velocity.x+b.velocity.x)/2,y:Math.min(0,(a.velocity.y+b.velocity.y)/2)-1});
@@ -1250,10 +1739,11 @@ function merged(g,lv,x,y,a,b){
     buzz(nl>=8?3:nl>=5?2:1);
     const fresh=seeLv(g,nl,x,y-RAD[nl-1]-16);
     if(nl>=7){g.shake=Math.max(g.shake,4+nl*1.4); if(nl>=8){ g.slow=.45;   // 큰 요리: 0.45초 느리게(슬로 모션) + 이름이 금빛으로
-      if(!fresh) g.txt.push({x,y:y-RAD[nl-1]-10,s:foodName(nl)+"!",t:0,big:1,keep:1}); SFX.big()}}
+      if(!fresh) pushTxt(g,{x,y:y-RAD[nl-1]-10,s:foodName(nl)+"!",t:0,big:1,keep:1}); SFX.big()}}
     if(!MENU&&nl>(SV.maxLv||0)){SV.maxLv=nl;save()}
     if(g.d.g&&nl>=g.d.g&&!g.goalHit){ serveLater(g,nb); goalReached(g) }
     else if(!g.d.g&&nl===g.order&&g.orderOn){ serveLater(g,nb); orderDone(g,nl,x,y) }
+    else if(g.side&&nl===g.side&&g.state==="play") sideDone(g,nl,x,y)   /* 음식은 통에 남긴다(빼 가면 목표 재료가 사라져 봇 승률 98%→37%, 12/08 측정) */
   }
   // 글자는 꼭 필요한 것만(난잡 금지): 연쇄면 「N연쇄!」 하나, 아니면 경단 이상일 때만 「+점수」. 같은 순간 글자는 3개까지
   // 손맛: 합칠 때마다 흔들림, 연쇄일수록 세게 + 집중선 + 화면 쿵(살짝 확대)
@@ -1261,26 +1751,45 @@ function merged(g,lv,x,y,a,b){
   if(chain>1){pts+=chain*2; SFX.chain(chain); g.fx.push({lines:1,x,y,l:1,n:8+chain*3,ch:chain}); g.punch=Math.min(.09,.03+chain*.012); burst(g,x,y,Math.min(11,lv+1),chain*6);
     if(chain>=3) g.flash=Math.max(g.flash,.18+Math.min(chain,6)*.04)}
   SFX.pop(lv,chain-1);
+  if(g.fevT>0) pts*=2;
   g.score+=pts;
   // 연쇄 글자는 하나만: 새 「N연쇄!」가 나오면 이전 연쇄 글자·「와!」·「+점수」를 지운다
   if(chain>1) for(let i=g.txt.length-1;i>=0;i--) if(!g.txt[i].name&&!g.txt[i].keep) g.txt.splice(i,1);
-  if(g.txt.length<3){ if(chain>1) g.txt.push({x,y:y-30,s:t("combo",{n:chain}),t:0,c:"#d8321e",stroke:"#fff",shadow:1,pop:1,sz:Math.min(1.9,.95+chain*.18)}); else if(lv>=3) g.txt.push({x,y,s:"+"+pts,t:0}) }
+  if(g.txt.length<3){ if(chain>1) pushTxt(g,{x,y:y-30,s:t("combo",{n:chain}),t:0,c:"#d8321e",stroke:"#fff",shadow:1,pop:1,sz:Math.min(1.9,.95+chain*.18)}); else if(lv>=3) pushTxt(g,{x,y,s:"+"+pts,t:0}) }
   hudScore(); bumpScore();
 }
 // 처음 보는 음식은 이름을 한 번 띄운다(무슨 음식인지 알아보게). 손에 들 때·처음 만들 때
-function seeLv(g,lv,x,y){
+/* 261130 글자 겹침 방지(조율 판정: 「고마워요!」와 「김치」가 겹쳐 「고김치요!」). 새 글자는 근처에 떠 있는 글자 위로 비켜 쌓는다.
+   오르는 속도(이름 40, 나머지 70/초)와 남은 시간까지 따져, 아래 글자가 따라잡아도 겹치지 않게 간격을 둔다 */
+function txtH(p){ return (p.big?72:p.name?52:40)*(p.sz||1) }
+function txtV(p){ return p.name?40:70 }
+function txtLife(p){ return p.big?1.4:p.name?1.7:.9 }
+function txtW(p){ return String(p.s).length*txtH(p)*.62 }
+function pushTxt(g,o){
+  if(!o.held) for(let n=0;n<6;n++){ let moved=false;
+    for(const q of g.txt){ if(q.held||q===o) continue;
+      const qy=q.y-Math.max(0,q.t)*txtV(q); if(Math.abs(q.x-o.x)>(txtW(q)+txtW(o))/2) continue;
+      const life=Math.min(txtLife(o),Math.max(0,txtLife(q)-q.t)), catchUp=Math.max(0,txtV(q)-txtV(o))*life;
+      const need=(txtH(q)+txtH(o))/2+10;
+      if(o.y>qy-need-catchUp && o.y<qy+need){ o.y=qy-need-catchUp; moved=true } }
+    if(!moved) break }
+  g.txt.push(o); return o }
+function seeLv(g,lv,x,y,held){
   if(SV.seen[fkey(lv)]) return false; SV.seen[fkey(lv)]=1; save();
   // 이름은 한 번에 하나만(연쇄 중엔 새 이름으로 바꾸고, 밀려난 이름은 다음에 다시 보여 준다)
   for(let i=g.txt.length-1;i>=0;i--) if(g.txt[i].name){ if(g.txt[i].t<.6) delete SV.seen[fkey(g.txt[i].lv)]; g.txt.splice(i,1) }
-  g.txt.push({x,y:y-24,s:foodName(lv),t:0,name:1,lv,c:"#fff"}); return true;
+  const o={x,y:y-24,s:foodName(lv),t:0,name:1,lv,c:"#fff",held:held?1:0}; if(held) g.txt.push(o); else pushTxt(g,o); return true;
 }
-function seeHeld(g){ if(g.state!=="finale"&&seeLv(g,g.cur,aimLimit(g,g.aimX),heldY(g)+RAD[g.cur-1]+70)) g.txt[g.txt.length-1].held=1 }   // 음식 아래에(위쪽은 주문 말풍선에 가림, QA 4차 N-07)
+function seeHeld(g){ if(g.state!=="finale") seeLv(g,g.cur,aimLimit(g,g.aimX),heldY(g)+RAD[g.cur-1]+70,1) }   // 음식 아래에(위쪽은 주문 말풍선에 가림, QA 4차 N-07)
 const CRUMB_M=[["#a8cf6a","#fff0c8"],["#3a1c24","#c8a8b4"],["#ffd84a","#e8452c","#4f9a3c"],["#f2b84a","#e8452c","#ffe6a3"],["#d29a3a","#d8402c","#4f9a3c"],["#8a5a34","#f08a2c","#3f8f3a","#ffd23a"],["#ffffff","#ffcf3a","#1f3a26"],["#e0a648","#3f8f3a","#f07a4a"],["#e2522e","#f4a3a3","#ffd23a"],["#fff1d2","#b52a1a","#e8c88a"],["#ffcf3a","#e8584a","#7cc36a","#fff"]];
 const CRUMB_F=[["#b8641e","#e09a4a"],["#ffd9e2","#bfe0a0","#3f7a34"],["#f27aa8","#fffaf3","#5fae3e"],["#fbecc8","#fffdf5"],["#ffd66b","#7fae45","#f08a2c"],["#8e5230","#f3e8d6","#4f9a3c"],["#9a4a22","#f08a2c","#fff2dc"],["#ffd23a","#3f8f3a","#d9534f","#fffaf0"],["#ffe08a","#d9534f","#3f8f3a"],["#fffef8","#ffcf3a","#7fae45"],["#d84a3a","#ffcf3a","#fff"]];
 const CRUMB=[["#ffd93a","#fff6a8"],["#f6a9bd","#fff0c8"],["#2f4a35","#fbfaf3","#ffd23a","#f08a2c"],["#ffffff","#ffc22e"],["#d8402c","#f6e7c0","#7d150c"],
   ["#c4813f","#7d4519","#f6dca6"],["#f3e2c2","#fffaf0"],["#e8452c","#fff1e0","#efc58a"],["#ffe6a3","#f2973a","#4f9a3c"],["#3f8f3a","#f08a2c","#f3e6a8","#c8321e","#ffad1f"],["#ffcf3a","#e8584a","#7cc36a","#fff"]];
+const CRUMB_C=[["#e8a84a","#fff6e0"],["#e0a040","#f7d68a"],["#fbf4e6","#e8d6b8"],["#f6eee8","#f5a3a0"],["#e8b86a","#fff3d8"],["#f29a3a","#ffd27a"],["#3a2414","#f7e6b8","#8bc34a"],["#e8452c","#ff9a5a","#3a3a3a"],["#f2a23a","#ffd84a","#e8452c"],["#e8452c","#fffaf3","#4f9a3c"],["#ffd84a","#e8452c","#fff6e0"]];
+const CRUMB_J=[["#d9a05a","#6b3a1e","#fffaf3"],["#ffffff","#2a3a2a"],["#ff8a4a","#ffffff"],["#ffffff","#e8452c"],["#f2c26a","#ff8a4a"],["#c8803a","#6b3a1e","#fffaf3"],["#e0a040","#f7d68a"],["#fff6e0","#8bc34a"],["#f2b84a","#ffffff","#4f9a3c"],["#ffffff","#ff8a4a","#2a3a2a"],["#ff8a4a","#ffffff","#ffd84a"]];
+const CRUMB_W=[["#d9a05a","#4a2a14"],["#f6a9bd","#ffd84a","#7ac8f0"],["#ffd84a","#e8452c"],["#e8452c","#ffd84a","#e0a040"],["#e0a040","#4f9a3c","#6b3a1e"],["#ffd84a","#e8452c"],["#ffd27a","#e8452c"],["#ffd84a","#e8452c","#4f9a3c"],["#8a3a24","#4f9a3c","#ffd27a"],["#e8a040","#ffd84a"],["#e8452c","#ffd84a","#4f9a3c"]];   // 2부 부스러기 색(그림에서 뽑음)
 function burst(g,x,y,lv,n){
-  const cs=[CRUMB,CRUMB_M,CRUMB_F][MENU][lv-1], r=RAD[lv-1];
+  const cs=[CRUMB,CRUMB_M,CRUMB_F,CRUMB_C,CRUMB_J,CRUMB_W][MENU][lv-1], r=RAD[lv-1];
   for(let i=0;i<n;i++){const a=Math.random()*7, v=2.5+Math.random()*(4+lv*.5);
     g.fx.push({x:x+Math.cos(a)*r*.6,y:y+Math.sin(a)*r*.6,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2.5,l:1,c:Math.random()<.22?"#fff":cs[Math.random()*cs.length|0],s:3+Math.random()*(5+lv*.6)})}
   // 반짝 별(김밥 이상)
@@ -1308,17 +1817,33 @@ function nextOrder(g){
   let gu=pool[Math.random()*pool.length|0]; if(gu===g.guest&&pool.length>1) gu=pool[(pool.indexOf(gu)+1)%pool.length];
   g.order=lv; g.guest=gu; g.orderOn=true;
 }
+function sideOK(g){ return !!g.d.g&&!g.d.t&&g.d.g>=6&&g.ch!==-1&&!(g.ch===0&&g.si<2) }
+function nextSide(g){
+  const lo=Math.max(3,g.d.g-4), hi=g.d.g-2; let lv=lo; for(let i=lo;i<hi;i++) if(Math.random()<.45) lv=i+1;
+  const met=GUESTS.filter(k=>SV.met[k]&&k!==g.guest&&(k!=="gm"||SV.stars["6-4"])), pool=met.length?met:["aj","jun"].filter(k=>k!==g.guest);
+  g.side=lv; g.sideG=pool[Math.random()*pool.length|0]; g.sideMax=g.sidePat=18+lv*3; hudSide(g); SFX.click&&SFX.click() }
+function sideDone(g,lv,x,y){
+  const fast=g.sidePat>g.sideMax*.5, tip=Math.round((1+lv)*(fast?1.5:1));
+  g.bonus+=tip; g.sideTip+=tip; g.sideN++; mis("side",1); addHeart(g,g.sideG); SV.met[g.sideG]=1;
+  pushTxt(g,{x,y:y-RAD[lv-1]-30,s:(fast?t("fast"):"")+t("tipT",{n:tip}),t:0,c:"#ffcf3a",stroke:"#7a3d12",shadow:1,pop:1,sz:1.1,keep:1}); SFX.clear(); buzz(2);
+  const el=$("#side"); avatar($("#sideGuest"),g.sideG,1); el.classList.add("done");
+  g.side=0; g.sideAt=g.time+8; setTimeout(()=>{ if(G===g&&!g.side) hudSide(g) },900) }
+function hudSide(g){ const el=$("#side"); if(!el) return; el.classList.remove("done");
+  if(!g||!g.side||g.state!=="play"){ el.classList.remove("on"); return }
+  avatar($("#sideGuest"),g.sideG); drawIcon($("#sideIcon"),g.side); $("#sideTxt").textContent=t("sideOrd",{f:foodName(g.side)});
+  el.classList.remove("on"); void el.offsetWidth; el.classList.add("on") }
 function addHeart(g,who){ if(!who) return; const h=SV.heart[who]||0; if(h>=3) return; SV.heart[who]=h+1; if(h+1===3){ g.newEp=who; if(g.ch===-1) toast(t("heartOpen",{n:STR[LANG].who[who]})) } }
 function orderDone(g,lv,x,y){
   g.orderOn=false; g.served++; addHeart(g,g.guest); SV.met[g.guest]=1; const pts=TRI[lv]*3; g.score+=pts; hudScore(); SFX.clear();
-  g.txt.push({x,y:y-RAD[lv-1]-30,s:t("thanks"),t:0,big:1});
+  aura(g,"ring",x,y,RAD[lv-1]*5.2,.5,null,1);   // 주문 완료: 금빛 고리가 0.5초 동안 퍼지며 사라짐(진하게 두 번)
+  pushTxt(g,{x,y:y-RAD[lv-1]-30,s:t("thanks"),t:0,big:1});
   $("#goal").classList.add("done"); $("#goalTxt").textContent=t("thanks"); avatar($("#guestIcon"),g.guest,1);
   // 다음 손님은 게임 시간으로 1.4초 뒤(실제 시계를 쓰면 일시 정지·빨리 감기와 어긋난다)
   if(g.d.t==="rush"&&g.served>=g.d.ord.length){ g.goalHit=true; g.finishAt=g.time+.6; return }
   g.orderAt=g.time+1.4;
 }
 function goalReached(g){
-  if(g.state==="finale") return; g.goalHit=true; g.state="finale"; g.finale=5; g.overT=0;
+  if(g.state==="finale") return; g.goalHit=true; g.state="finale"; g.side=0; g.sideAt=0; hudSide(g); g.finale=5; g.overT=0;
   SFX.win(); buzz(3); showBanner(g.d.g?t("madeIt",{f:foodName(g.d.g)}):t("finale"),t("finaleSub",{n:5})); popBanner();
   $("#goal").classList.add("done"); $("#goalTxt").textContent=g.guest?t("thanks"):t("goalDone"); if(g.guest) avatar($("#guestIcon"),g.guest,1);
 }
@@ -1332,8 +1857,8 @@ function drop(g){
   const x=aimLimit(g,g.aimX);
   addFood(g.cur,x,heldY(g),1.5).drop=true;
   for(let i=g.txt.length-1;i>=0;i--) if(g.txt[i].held) g.txt.splice(i,1);   // 들고 있던 이름표는 같이 떨어진다(QA 6차 N-11)
-  if(g.state!=="finale") g.drops++;               // 마무리 5초 낙하는 별 계산에 안 넣는다(QA D-01)
-  g.cur=g.next; g.next=pick(g); g.cool=g.state==="finale"?.18:.45; seeHeld(g);
+  if(g.state!=="finale"&&!(g.fevT>0)) g.drops++;   // 마무리 5초·손님 몰림 낙하는 횟수·별 계산에 안 넣는다(QA D-01, 12/08)
+  g.cur=g.next; g.next=pick(g); g.cool=g.state==="finale"?.18:g.fevT>0?.2:.45; seeHeld(g);
   SFX.drop(); hudNext(); hideHint();
 }
 
@@ -1357,11 +1882,14 @@ function update(g,dt){
   while(g.acc>=DT&&n<8){step(g);g.acc-=DT;n++}
   if(n>=8) g.acc=0;
   if(g.cool>0) g.cool-=dt;
+  if(g.fevT>0){ g.fevT=Math.max(0,g.fevT-dt) }
   if(g.shake>0) g.shake=Math.max(0,g.shake-dt*40);
   serveTick(g);
   if(g.state==="play"){
     if(g.orderAt&&g.time>=g.orderAt){ g.orderAt=0; nextOrder(g); hudGoal() }
     if(g.finishAt&&g.time>=g.finishAt){ g.finishAt=0; goalReached(g); return }
+    if(g.sideAt&&g.time>=g.sideAt){ g.sideAt=0; nextSide(g) }
+    if(g.side){ g.sidePat-=dt; if(g.sidePat<=0){ g.side=0; g.sideAt=g.time+8; hudSide(g) } }
     if(g.d.t==="rush"&&!g.goalHit){ g.timeLeft-=dt; if(g.timeLeft<=0){ g.timeLeft=0; hudMeter(g); return failStage(g,"time") } }
     if(g.ch===-1&&g.orderOn){ g.pat-=dt; if(g.pat<=0){ g.lives--; SFX.fail(); toast(t("patGone")); buzz(2);
       if(g.lives<=0){ hudMeter(g); return failStage(g,"lives") } nextOrder(g); hudGoal() } }
@@ -1388,6 +1916,22 @@ function update(g,dt){
 
 /* ═════════════ 그리기 ═════════════ */
 let FXHOLD=false;                  // 검사·캡처용: 연출을 그 순간에 멈춘다(__DG.hold)
+/* 261130 구운 효과 시트(Hovl RPG VFX → tools/fx_convert.py 로 밝은 바탕용 변환, assets/fx/FX_LICENSE.txt).
+   못 읽었으면 조용히 건너뛴다 */
+const FX_DIR="assets/fx/", FX_N={swirl:9,ring:1}, FXI={};
+for(const k in FX_N){ try{ const im=new Image(); im.onload=()=>{FXI[k]=im}; im.src=FX_DIR+"fx_"+k+".webp" }catch(e){} }
+function aura(g,k,x,y,size,dur,body,spread){ if(!g||!FXI[k]) return; (g.aura||(g.aura=[])).push({k,x,y,size,t:0,dur,body,spread}) }
+function drawAura(c,g,dt){ if(!g.aura||!g.aura.length) return;
+  c.save(); c.beginPath(); c.rect(-W,-H,W*3,g.top+g.h+H); c.clip();   // 판 바닥 아래로는 안 그림(바닥 밑에 흩어지던 작은 고리 없앰, 조율 판정 11/30)
+  for(let i=g.aura.length-1;i>=0;i--){ const a=g.aura[i]; a.t+=dt; const k=a.t/a.dur; if(k>=1){ g.aura.splice(i,1); continue }
+    if(a.body&&a.body.position){ a.x=a.body.position.x; a.y=a.body.position.y }
+    const n=FX_N[a.k], f=Math.min(n-1,k*n|0);
+    const s=a.spread? a.size*(.45+.55*(1-Math.pow(1-k,2)))                                         // 주문 완료: 퍼지며 사라짐
+      : a.size*(n>1?.85+.15*Math.min(1,k*4):.55+.45*(1-Math.pow(1-Math.min(1,k*2.5),3)));            // 고리는 튀어나오듯 커진다
+    c.save(); c.globalAlpha=a.spread? Math.max(0,1-k*k) : k<.65?1:Math.max(0,(1-k)/.35); c.translate(a.x,a.y); if(n===1) c.rotate(a.t*1.6);
+    for(let r=0;r<(a.spread?2:1);r++) c.drawImage(FXI[a.k],f*256,0,256,256,-s/2,-s/2,s,s);       // 두 번 겹쳐 금색을 한 단계 진하게
+    c.restore() }
+  c.restore() }
 function render(dt){
   if(FXHOLD) dt=0;
   const c=ctx; c.setTransform(SC*DPR,0,0,SC*DPR,0,0);
@@ -1402,6 +1946,7 @@ function render(dt){
   if(g.punch>0){ const k=1+g.punch; c.translate(W/2,H*.6); c.scale(k,k); c.translate(-W/2,-H*.6); g.punch=Math.max(0,g.punch-dt*.5) }
   c.translate(W/2,BOT); c.scale(g.zoom,g.zoom); c.translate(-W/2,-BOT);
   drawBox(c,g);
+  drawAura(c,g,dt);   // 구운 금빛 효과 — 요리 뒤에 깐다(얼굴을 가리지 않게)
   // 조준선 + 들고 있는 것
   const spent=g.lim&&g.state!=="finale"&&g.drops>=g.lim;
   $("#hud .next").style.visibility=spent||(g.lim&&g.state!=="finale"&&g.drops>=g.lim-1)?"hidden":"";   // 다음 것을 못 쓰면 숨김(QA 8차 N-18)
@@ -1501,6 +2046,10 @@ function drawBox(c,g){
   c.fillStyle=wd; c.beginPath(); c.roundRect(L-fw,T-8,fw,g.h+8+fw,[10,0,0,10]); c.fill(); c.beginPath(); c.roundRect(R,T-8,fw,g.h+8+fw,[0,10,10,0]); c.fill();
   c.fillStyle="#9a5f2b"; c.beginPath(); c.roundRect(L-fw,BOT,g.w+fw*2,fw,[0,0,10,10]); c.fill();
   c.fillStyle="rgba(255,230,190,.5)"; c.fillRect(L-fw+3,T-4,4,g.h); c.fillRect(R+3,T-4,4,g.h);
+  if(feverOK(g)){ const on=g.fevT>0, k=on?g.fevT/FEV_SEC:g.fev, hh=(g.h-8)*Math.min(1,k);   /* 손님 몰림 게이지: 왼쪽 나무 테두리 안 */
+    c.fillStyle="rgba(90,50,20,.35)"; c.fillRect(L-fw+5,T,fw-10,g.h);
+    c.fillStyle=on?(Math.floor(g.time*8)%2?"#ffd23a":"#ff7a3a"):k>.8?"#ffb020":"#ffd23a"; c.fillRect(L-fw+5,BOT-hh,fw-10,hh);
+    if(on){ c.fillStyle="rgba(255,190,70,.13)"; c.fillRect(L,T,g.w,g.h) } }
 }
 function drawFood(c,lv,x,y,a,s,mode,sh){
   const sp=sprite(lv,mode,sh), n=sp.width/SS*(s||1);
@@ -1539,9 +2088,21 @@ function drawShop(c,y0,own){
   MENU=m0;
 }
 /* 가게 꾸미기 화면: 아홉 가지, 동전으로 산다 */
+let DECOTAB="deco";
 function renderDeco(){
-  $("#decoTitle").textContent=t("shopT"); $("#decoCoin").innerHTML=`<span class="coin"></span>${SV.coin||0}`;
-  const Gd=$("#decoGrid"); Gd.innerHTML="";
+  $("#decoTitle").textContent=t(DECOTAB==="deco"?"shopT":DECOTAB==="kit"?"kitT":"toolT"); $("#decoCoin").innerHTML=`<span class="coin"></span>${SV.coin||0}`;
+  for(const [id,k] of [["tabDeco","deco"],["tabKit","kit"],["tabTool","tool"]]){ const b=$("#"+id); b.textContent=t(id); b.classList.toggle("on",DECOTAB===k); b.onclick=()=>{ SFX.click(); DECOTAB=k; $("#deco").scrollTop=0; renderDeco() } }
+  const Gd=$("#decoGrid"); Gd.innerHTML=""; Gd.classList.toggle("list",DECOTAB!=="deco");
+  const poor=()=>{ SFX.warn(); toast(t("needCoin")) }, coinTag=pr=>`<span class="coin"></span>${pr}`;
+  const row=(ic,name,desc,btn,cls,fn)=>{ const el=document.createElement("div"); el.className="kt";
+    el.innerHTML=`<div class="ic">${ic}</div><div class="tx">${name}<small>${desc}</small></div><button class="${cls}">${btn}</button>`; el.querySelector("button").onclick=fn; Gd.appendChild(el) };
+  if(DECOTAB==="kit") KIT_K.forEach((k,i)=>{ const lv=kitLv(k), max=lv>=5, pr=KIT_COST[i][lv];
+    row(KIT_IC[i],`${STR[LANG].kit[i]} <span class="pips">${"★".repeat(lv)}${"☆".repeat(5-lv)}</span>`,STR[LANG].kitD[i],max?t("maxLv"):coinTag(pr),max?"own":(SV.coin||0)>=pr?"":"poor",()=>{
+      if(max) return; if((SV.coin||0)<pr) return poor(); SV.coin-=pr; SV.kit=Object.assign({},SV.kit); SV.kit[k]=lv+1; save(); SFX.clear(); toast(t("kitUp",{n:STR[LANG].kit[i],l:lv+1})); renderDeco() }) });
+  if(DECOTAB==="tool") TOOL_K.forEach((k,i)=>{ const pr=TOOL_PRICE[i];
+    row(TOOL_IC[i],`${STR[LANG].tools[i]} <span class="pips">×${toolN(k)}</span>`,STR[LANG].toolD[i],coinTag(pr),(SV.coin||0)>=pr?"":"poor",()=>{
+      if((SV.coin||0)<pr) return poor(); SV.coin-=pr; addTool(k,1); save(); SFX.clear(); renderDeco() }) });
+  if(DECOTAB!=="deco"){ const b=document.createElement("button"); b.className="morecoin"; b.textContent=t("moreCoin"); b.onclick=()=>{ SFX.click(); openPayShop() }; Gd.appendChild(b); return }
   DECO_PRICE.forEach((pr,i)=>{
     const own=!!SV.deco[i], el=document.createElement("div"); el.className="dc";
     el.innerHTML=`<canvas width="360" height="260"></canvas>${STR[LANG].deco[i]}<button class="${own?"own":SV.coin>=pr?"":"poor"}">${own?t("owned"):`<span class="coin"></span> ${pr}`}</button>`;
@@ -1576,6 +2137,7 @@ function hudMeter(g){
   if(g.d.t==="rush"){ s="⏱ "+Math.ceil(g.timeLeft); warn=g.timeLeft<15 }
   else if(g.ch===-1){ s="♥".repeat(Math.max(0,g.lives))+"♡".repeat(3-Math.max(0,g.lives))+(g.orderOn?" ⏱ "+Math.ceil(g.pat):""); warn=g.orderOn&&g.pat<8 }
   else if(g.lim&&g.state!=="finale"){ const n=Math.max(0,g.lim-g.drops); s=t("left",{n}); warn=n<=3 }
+  if(g.side){ const k=Math.max(0,g.sidePat/g.sideMax), b=$("#sideBar"); b.style.width=(k*100)+"%"; b.classList.toggle("warn",k<.3) }
   if(s!==g.meterS){ g.meterS=s; el.textContent=s; el.classList.toggle("on",!!s) } el.classList.toggle("warn",warn);
 }
 let bannerTO=0;
@@ -1585,6 +2147,33 @@ function setBannerSub(s){ const e=$("#bsub"); if(e&&e.textContent!==s) e.textCon
 function hideBanner(){ $("#banner").classList.remove("on") }
 function showHint(x){ const g=G, h=$("#hint"); h.style.left=((x??g.cx)-60)+"px"; h.style.top=(heldY(g)*1+((BOT-heldY(g))*(1-g.zoom))+90)+"px"; h.classList.toggle("pt",x!=null); h.classList.add("on") }
 function hideHint(){ $("#hint").classList.remove("on") }
+/* 도구 단추(판 아래 바닥 띠). 퍼즐 판은 정해진 순서가 답이라 안 씀 */
+function renderTools(){ const el=$("#tools"); if(!el) return; const g=G;
+  const on=!!g&&SCREEN==="play"&&!g.ended&&g.d&&g.d.t!=="pz";
+  el.classList.toggle("on",on); if(!on){ el.innerHTML=""; return }
+  el.innerHTML=TOOL_K.map((k,i)=>{ const n=toolN(k), ad=!n&&!g.toolAd&&adCanReward();
+    return `<button data-k="${k}" class="${g.rmMode&&k==="rm"?"act":""}" aria-label="${STR[LANG].tools[i]}">${TOOL_IC[i]}${n?`<b>${n}</b>`:ad?`<b class="ad">▶</b>`:`<b class="no">0</b>`}</button>` }).join("");
+  el.querySelectorAll("button").forEach(b=>{ b.onpointerdown=e=>e.stopPropagation(); b.onclick=e=>{ e.stopPropagation(); useTool(b.dataset.k) } });
+}
+function useTool(k){ const g=G; if(!g||g.ended||g.paused||g.state==="over"||g.d.t==="pz") return; SFX.click();
+  if(k==="rm"&&g.rmMode){ g.rmMode=false; return renderTools() }
+  if(!toolN(k)){
+    if(!g.toolAd&&adCanReward()){ g.paused=true; showRewarded(r=>{ if(G!==g) return; g.paused=false;   // 판마다 한 번: 광고 보고 1개
+      if(r==="ok"){ g.toolAd=1; addTool(k,1); save(); toast(t("toolGot")); doTool(g,k) } else { toast(r==="skipped"?t("adSkip"):t("adFail")); renderTools() } }); return }
+    SFX.warn(); return toast(t("toolNone")) }
+  doTool(g,k) }
+function doTool(g,k){
+  if(k==="rm"){ g.rmMode=true; toast(t("rmHint")); return renderTools() }
+  addTool(k,-1); save();
+  if(k==="sh"){ for(const b of foods()) if(!b.dead){ Body.setVelocity(b,{x:(Math.random()-.5)*16,y:-7-Math.random()*8}); Body.setAngularVelocity(b,(Math.random()-.5)*.3) } wakeAll(g); g.shake=Math.max(g.shake||0,16); g.overT=0; SFX.land(); buzz(2) }
+  if(k==="sw"){ const o=g.cur; for(let i=0;i<10&&g.cur===o;i++) g.cur=pick(g); if(g.cur===o) g.cur=o>1?o-1:o+1;
+    for(let i=g.txt.length-1;i>=0;i--) if(g.txt[i].held) g.txt.splice(i,1); seeHeld(g); SFX.pop() }
+  renderTools() }
+function rmAt(g,p){ let best=null, bd=1e9;
+  for(const b of foods()){ if(b.dead) continue; const d=Math.hypot(b.position.x-p.x,b.position.y-p.y); if(d<b.circleRadius*1.15&&d<bd){ bd=d; best=b } }
+  g.rmMode=false;
+  if(best){ addTool("rm",-1); save(); burst(g,best.position.x,best.position.y,best.lv,12); Comp.remove(g.eng.world,best); wakeAll(g); g.overT=0; SFX.serve(); buzz(2) }
+  renderTools() }
 let toastTO=0;
 function toast(s){ const e=$("#toast"); e.textContent=s; e.style.top=SCREEN==="deco"?(H-230)+"px":"";   // 꾸미기 화면은 칸을 덮지 않게 아래쪽(QA 9차 S-01)
   e.classList.add("on"); clearTimeout(toastTO); toastTO=setTimeout(()=>e.classList.remove("on"),2200) }
@@ -1592,7 +2181,7 @@ function toast(s){ const e=$("#toast"); e.textContent=s; e.style.top=SCREEN==="d
 /* ═════════════ 화면 전환 ═════════════ */
 let lockTO=0;
 function inputLock(){ const a=$("#app"); a.style.pointerEvents="none"; clearTimeout(lockTO); lockTO=setTimeout(()=>a.style.pointerEvents="",350) }
-function show(id){ if(SCREEN!==id) inputLock(); SCREEN=id; for(const l of["hud","home","chap","dex","deco","pshop","story"]) $("#"+l).classList.toggle("on",l===id||(id==="play"&&l==="hud")) }
+function show(id){ if(SCREEN!==id) inputLock(); SCREEN=id; for(const l of["hud","home","chap","dex","deco","pshop","story"]) $("#"+l).classList.toggle("on",l===id||(id==="play"&&l==="hud")); renderTools() }
 function modal(html){ $("#card").innerHTML=html; $("#modal").classList.add("on") }
 function closeModal(){ $("#modal").classList.remove("on") }
 
@@ -1608,7 +2197,7 @@ function unlocked(ch,s){
 function startStage(ch,si){
   closeModal(); hideBanner(); hideHint();
   if(ch>0&&si===0&&!SV.introSeen[ch]){ SV.introSeen[ch]=1; save(); return playStory(ch,"intro",()=>startStage(ch,si)) }
-  newGame(ch,si); show("play"); hudScore(); hudNext(); hudGoal();
+  newGame(ch,si); show("play"); hudScore(); hudNext(); hudGoal(); hudSide(G);
   if(ch===-2) showBanner(t("dailyT"),null,1800);                       // 오늘의 주문은 시작을 알린다(QA 6차 N-13)
   else if(G.d.t==="pz") showBanner(t("pzTag"),t("pzGoal",{n:G.lim,f:foodName(G.d.g)}),1800);
   else if(G.d.t==="rush") showBanner(t("rushTag"),t("rushGoal",{s:G.d.sec,n:G.d.ord.length}),1800);
@@ -1616,24 +2205,25 @@ function startStage(ch,si){
   // 마지막 대연쇄 판: 연쇄가 시작되는 같은 음식 위를 손가락으로 짚어 준다(못 맞히면 막혀서 실패하던 판)
   if(G.d.aim){ const t=foods().find(b=>b.lv===G.d.aim); if(t){ G.aimX=t.position.x; setTimeout(()=>{if(G&&G.drops===0)showHint(t.position.x)},400) } }
 }
-function startEndless(){ closeModal(); hideBanner(); hideHint(); newGame(-1,0); show("play"); hudScore(); hudNext(); hudGoal() }
+function startEndless(){ closeModal(); hideBanner(); hideHint(); newGame(-1,0); show("play"); hudScore(); hudNext(); hudGoal(); hudSide(G) }
 
 function stars(g){ const d=g.d;
   if(d.t==="pz") return 3;
   if(d.t==="rush"){ const k=g.timeLeft/d.sec; return g.ch===0?(k>=.25?3:2):k>=.35?3:k>=.15?2:1 }   // 1장은 다 받으면 최소 별 2개(처음 하는 사람 배려, 출시관리 판정 11/01)
   if(!d.g) return 0; const p=par(d); return g.drops<=p?3:g.drops<=p*1.4?2:1 }
 function endStage(g,win){
-  if(g.ended) return; g.ended=true; hideBanner(); hideHint();
+  if(g.ended) return; g.ended=true; g.rmMode=false; hideBanner(); hideHint(); renderTools();
   const key=g.ch+"-"+g.si, endless=g.ch===-1, daily=g.ch===-2;
   let st=0, bonus=0;
   const prev=SV.stars[key]||0;
   if(win){ st=stars(g); bonus=g.d.t?Math.round((g.d.t==="rush"?g.timeLeft*3:30)):Math.max(0,par(g.d)-g.drops)*10; g.score+=bonus; hudScore();
-    if(prev<st&&!daily) SV.stars[key]=st; }
+    if(prev<st&&!daily) SV.stars[key]=st; if(!endless) mis("win",1); }
   if(endless&&g.score>SV.best){ SV.best=g.score; g.newBest=true }
   // 동전: 주문을 마치면 손님이 낸다(목표가 클수록·별이 많을수록, 처음 깬 판은 덤). 무한은 점수 40점에 1개. 게임 안에서만 쓰고 실제 결제는 없다
   if(win&&g.ch>=0){ const big=g.d.t==="rush"?Math.max(...g.d.ord)+1:g.d.g; g.coin=big*4+st*5+(prev?0:20); if(g.guest){ SV.met[g.guest]=1; addHeart(g,g.guest) } }
   else if(win&&daily){ const first=SV.daily!==today(); g.coin=first?80+st*10:g.d.g*2; SV.daily=today(); if(g.guest) addHeart(g,g.guest) }   // 오늘의 주문: 하루 첫 성공은 동전 듬뿍
   else if(endless) g.coin=Math.floor(g.score/40);
+  if(g.coin>0&&kitLv("coin")) g.coin=Math.round(g.coin*(1+.1*kitLv("coin")));   // 동전 주머니
   g.coin+=g.bonus;
   SV.coin=(SV.coin||0)+g.coin;
   SV.played=(SV.played||0)+1; save();
@@ -1661,6 +2251,7 @@ function resultCard(g,win,st,bonus){
   if(!endless&&win) h+=`<div class="stars">${[0,1,2].map(i=>`<b class="${i<st?'':'e'}">★</b>`).join("")}</div>`;
   h+=`<p style="margin:0">${t("score")}</p><div class="big">${g.score}</div>`;
   if(g.newBest) h+=`<p style="color:#e8584a;margin:0 0 10px">${t("newBest")}</p>`;
+  if(g.sideN) h+=`<p class="trait" style="margin:0 0 6px">${t("sideSum",{n:g.sideN,c:g.sideTip})}</p>`;
   if(win&&daily&&g.coin>=80) h+=`<p class="trait">${t("dailyBonus")}</p>`;
   if(g.coin) h+=`<p class="gain"><span class="coin"></span> <span id="coinUp">${t("coins",{n:0})}</span></p>`;
   if(g.coin>=10&&!g.ad2x&&(IAP.hasAdFree()||adCanReward())) h+=`<button class="btn ck-adoffer" id="rAd2x">${t(IAP.hasAdFree()?"ad2xFree":"ad2x",{n:g.coin})}</button>`;   // 261117 수익
@@ -1681,7 +2272,7 @@ function resultCard(g,win,st,bonus){
     function after2(fn){
       // 장 마지막 이야기 뒤에는 홈으로: 새 꾸미기를 보여 주고, 알림이 다음 대사창과 겹치지 않게(QA M-04)
       // 장 마무리 이야기 → 홈 → 할머니 수첩 한 장(다음 장 예고) → 장 완료 알림
-      if(finalCh) return playStory(g.ch,"outro",()=>{ goHome(); pageCard(g.ch,()=>{ toast(g.ch===3||g.ch===5?t("menuNew",{m:STR[LANG].menuName[g.ch===3?1:2]}):t("chDone",{c:g.ch+1}));
+      if(finalCh) return playStory(g.ch,"outro",()=>{ goHome(); pageCard(g.ch,()=>{ const nm=MENUS().find(m=>MENU_AT[m]===g.ch); toast(nm!=null?t("menuNew",{m:STR[LANG].menuName[nm]}):t("chDone",{c:g.ch+1}));
         if(g.ch===NCH-1) setTimeout(()=>{ if(SCREEN==="home") toast(t("theEnd")) },2600) }) });  // 마지막 장 끝 안내(QA N-04)
       if(g.ch===0&&g.si===0&&!SV.introSeen[0]){ SV.introSeen[0]=1; save(); return playStory(0,"intro",fn) }
       fn();
@@ -1694,6 +2285,7 @@ function resultCard(g,win,st,bonus){
     $("#rRetry").onclick=()=>{SFX.click(); endless?startEndless():startStage(g.ch,g.si)};
     $("#rHome").onclick=()=>{SFX.click(); goHome()};
   }
+  if(!PORTAL&&window.XP){ const c=$("#card"); if(c){ const sl=document.createElement("div"); sl.id="xp-slot"; sl.style.cssText="margin-top:14px;text-align:center"; c.appendChild(sl); XP.mount(sl) } }   // 261205 교차 홍보 단추(결과 화면 한 곳)
   bindAd2x(g);
 }
 /* 261117 수익 — 이번 판 동전을 광고 한 편으로 2배(판당 1번, 이용자가 눌러야만). 광고 없이 즐기기 구매자는 광고 없이 */
@@ -1713,10 +2305,10 @@ function pageCard(ch,done){
   SFX.sparkle(); $("#pgOk").onclick=()=>{SFX.click(); closeModal(); if(done) done()};
 }
 function countCoins(n){ const e=$("#coinUp"); if(!e) return; const t0=performance.now(), d=Math.min(900,300+n*8);
-  (function f(){ const k=Math.min(1,(performance.now()-t0)/d); e.textContent=t("coins",{n:Math.round(n*k)}); if(k<1&&$("#coinUp")===e) requestAnimationFrame(f); else if(k>=1) SFX.click() })() }
+  (function f(){ const k=Math.min(1,(performance.now()-t0)/d); e.textContent=t("coins",{n:Math.round(n*k)}); if(k<1&&$("#coinUp")===e) requestAnimationFrame(f); else if(k>=1) SFX.serve()   /* 동전 다 세면 동전 소리 */ })() }
 function animateStars(n){ document.querySelectorAll(".stars b").forEach((b,i)=>setTimeout(()=>{b.classList.add("on"); if(i<n) SFX.star(i)},250+i*260)) }
 function failStage(g,why){
-  if(g.state==="over") return; g.state="over"; g.why=why||""; SFX.fail(); hideBanner();
+  if(g.state==="over") return; g.state="over"; g.why=why||""; hudSide(g); SFX.fail(); hideBanner();
   if(why==="pz"||why==="lives") return endStage(g,false);
   if(!g.adUsed && IAP.hasAdFree()){   // 광고 없이 즐기기: 이어하기를 광고 없이 한 번
     const sub=why==="out"?t("contSubOut"):why==="time"?t("contSubTime"):t("contSub");
@@ -1742,9 +2334,27 @@ function continueStage(g){
   else if(g.why==="time") g.timeLeft+=20;
   else // 선 위쪽 구역에 걸친 것만 치운다(통을 비우면 실패가 의미 없어진다)
     for(const b of foods()) if(b.position.y-b.rr<g.top+100){ burst(g,b.position.x,b.position.y,b.lv,10); Comp.remove(g.eng.world,b) }
-  wakeAll(g); g.overT=0; g.state="play"; g.cool=.3; g.why=""; g.t0=performance.now();   // 이어하기 단추 연타가 낙하로 이어지지 않게(포털 QA S-5)
+  wakeAll(g); g.overT=0; g.state="play"; if(sideOK(g)&&!g.side) g.sideAt=g.time+4; g.cool=.3; g.why=""; g.t0=performance.now(); setTimeout(renderTools,0);   // 이어하기 단추 연타가 낙하로 이어지지 않게(포털 QA S-5)
 }
-function goHome(){ closeModal(); hideBanner(); hideHint(); G=null; MENU=0; show("home"); renderHome(); if(!attendMaybe()) reviewMaybe() }
+function misList(){ const n=dayNo(), side=!!SV.stars["0-4"];
+  const all=[{k:"win",n:2+n%2},{k:"chain",n:3+n%3},{k:"make",n:6+n%2},{k:"side",n:2+n%3}].filter(m=>m.k!=="side"||side);
+  const drop=n%all.length; return all.filter((m,i)=>all.length<=3||i!==drop).slice(0,3) }
+function misState(){ if(!SV.mis||SV.mis.d!==today()) SV.mis={d:today(),p:{},got:{},all:0}; return SV.mis }
+function mis(k,v,max){ if(!SV.stars) return; const m=misState(); m.p[k]=max?Math.max(m.p[k]||0,v):(m.p[k]||0)+v }
+function misOk(m){ return (misState().p[m.k]||0)>=m.n }
+function misLabel(m){ return m.k==="make"?t("mis_make",{f:foodName(m.n)}):t("mis_"+m.k,{n:m.n}) }
+function misBtn(){ const b=$("#misBtn"); if(!b) return; const L=misList(), st=misState(), a=L.filter(misOk).length, can=L.some(m=>misOk(m)&&!st.got[m.k])||(a===3&&!st.all);
+  b.textContent=t("misBtn",{a}); b.classList.toggle("dot",can); b.classList.toggle("fin",!!st.all) }
+function openMis(){ const L=misList(), st=misState();
+  const rows=L.map(m=>{ const p=Math.min(m.n,m.k==="make"?((st.p.make||0)>=m.n?m.n:0):(st.p[m.k]||0)), ok=misOk(m), got=st.got[m.k];
+    return `<div class="misRow"><span>${misLabel(m)}<small>${m.k==="make"?(ok?"✔":""):p+"/"+m.n}</small></span><button class="btn ${got?'sub':ok?'green':'sub'}" data-k="${m.k}" ${!ok||got?"disabled":""}>${got?t("misDone"):t("misGet")+" 30"}</button></div>` }).join("");
+  const a=L.filter(misOk).length;
+  modal(`<h2>📋 ${t("misT")}</h2>${rows}<div class="misRow all"><span>${t("misAll")}</span><button class="btn ${st.all?'sub':a===3?'green':'sub'}" id="misAllBtn" ${a<3||st.all?"disabled":""}>${st.all?t("misDone"):t("misGet")}</button></div><button class="btn sub" id="misClose">${t("close")}</button>`);
+  document.querySelectorAll(".misRow button[data-k]").forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(st.got[k]) return; st.got[k]=1; SV.coin=(SV.coin||0)+30; save(); SFX.clear(); toast(t("misGot",{n:30})); renderHome(); openMis() });
+  $("#misAllBtn").onclick=()=>{ if(st.all) return; st.all=1; const k=TOOL_K[dayNo()%3]; addTool(k,1); SV.coin=(SV.coin||0)+100; save(); SFX.win(); toast(t("misAllGot",{t:TOOL_IC[TOOL_K.indexOf(k)]+" "+t("tools")[TOOL_K.indexOf(k)]})); renderHome(); openMis() };
+  $("#misClose").onclick=()=>{ SFX.click(); closeModal() } }
+function goHome(){ closeModal(); hideBanner(); hideHint(); G=null; MENU=0; show("home"); renderHome(); if(SV.stars["6-4"]&&!SV.p2){ SV.p2=1; save(); toast(t("part2")) } else { shelfMaybe(); if(!attendMaybe()) reviewMaybe() } }
+function shelfMaybe(){ const n=kitLv("shelf"); if(!n||SV.shelfDay===today()) return false; SV.shelfDay=today(); TOOL_K.forEach(k=>addTool(k,n)); save(); toast(t("shelfGift",{n})); return true }   // 2부 안내: 7장까지 깬 기존 이용자에게 한 번
 /* 출석 보상: 첫 판을 마친 뒤, 하루 처음 홈에 오면 한 번. 어제 받았으면 연속(7일 주기), 하루 건너뛰면 1일째부터 */
 const ATT_COIN=[20,30,40,50,60,80,150];
 function ymd(d){ return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate() }
@@ -1756,7 +2366,7 @@ function attendMaybe(){
   const cells=ATT_COIN.map((v,i)=>`<div class="${i<k?"got":i===k?"now":""}${i===6?" d7":""}">${t("attDay",{d:i+1})}<b>${i<k?"✓":v}</b></div>`).join("");
   modal(`<h2>${t("attT",{n})}</h2><p>${missed?t("attMiss"):t("attSub")}</p><div class="att">${cells}</div>
     <button class="btn green" id="attGet"><span class="coin"></span> ${t("attGet",{c})}</button>`);
-  $("#attGet").onclick=()=>{ SFX.click(); if(SV.att.last===today()) return closeModal();
+  $("#attGet").onclick=()=>{ if(SV.att.last===today()){ SFX.click(); return closeModal() } SFX.serve();   // 출석 동전 받기: 동전 소리
     SV.att={last:today(),n}; SV.coin=(SV.coin||0)+c; save(); closeModal(); renderHome(); toast(t("attGot",{c})); buzz(1) };
   return true;
 }
@@ -1773,7 +2383,7 @@ function reviewMaybe(){ try{
 /* ═════════════ 홈 · 장 선택 · 메뉴판 ═════════════ */
 function renderHome(){
   document.documentElement.lang=LANG;
-  $("#logoTxt").textContent=t("title"); $("#logoTxt").style.fontSize=LANG==="ko"?"132px":"78px";
+  $("#logoTxt").textContent=t("title"); $("#logoTxt").style.fontSize=LANG==="ko"?"132px":(LANG==="ja"||LANG==="zh")?"104px":"78px";
   $("#logoSub").textContent=t("sub");
   const [c,s]=nextUncleared();
   $("#playBtn").innerHTML=`▶ ${t("play")} <span style="font-size:28px;opacity:.85">· ${t("cont",{c:c+1,s:s+1})}</span>`;
@@ -1782,6 +2392,7 @@ function renderHome(){
   const dd=SV.daily===today(), db=$("#dailyBtn"); db.style.display=SV.stars["0-4"]?"":"none";   // 1장을 마치면 열린다
   db.textContent=dd?t("dailyDone"):t("daily"); db.classList.toggle("done",dd);
   $("#endlessBtn").style.opacity=SV.stars["0-4"]?1:.5;
+  $("#misBtn").style.display=SV.stars["0-0"]?"":"none"; misBtn();   // 첫 판을 깨면 보인다
   if(PORTAL) $("#payBtn").style.display="none";   // 웹 포털: 결제 없음
 }
 let CHV=0;
@@ -1794,6 +2405,7 @@ function renderChap(){
   for(let s=0;s<5;s++){
     const d=ST[ch][s], st=SV.stars[ch+"-"+s]||0, ok=unlocked(ch,s);
     const b=document.createElement("button"); b.className="stg"+(ok?"":" lock")+(s===4?" special":"");
+    MENU=CH_MENU[ch];   // 판 이름도 그 장 메뉴판으로(전엔 그림만 바꿔서 4·6장 이름이 분식으로 나옴)
     b.innerHTML=`<canvas width="168" height="168"></canvas><div class="t">${t("stage",{s:s+1})}${s===4?" · "+t("special"):""}<small>${!ok?"🔒 "+t("locked"):d.t==="pz"?t("pzTag")+" · "+foodName(d.g):d.t==="rush"?t("rushTag")+" · "+t("rushGoal",{s:d.sec,n:d.ord.length}):t("goal",{f:foodName(d.g)})}</small></div><div class="s">${[0,1,2].map(i=>i<st?"<b>★</b>":"☆").join("")}</div>`;
     MENU=CH_MENU[ch]; drawIcon(b.querySelector("canvas"),d.g||Math.max(...d.ord),!ok); MENU=0;
     b.onclick=()=>{SFX.click(); startStage(ch,s)};
@@ -1813,7 +2425,7 @@ function renderDex(){
   if(DEXTAB==="food"){
     // 메뉴판 고르기(연 것만)
     const bar=document.createElement("div"); bar.className="mbar";
-    [0,1,2].forEach(m=>{ const b=document.createElement("button"); b.textContent=menuOpen(m)?STR[LANG].menuName[m]:"🔒"; b.className=m===DEXMENU?"on":""; b.disabled=!menuOpen(m);
+    MENUS().forEach(m=>{ const b=document.createElement("button"); b.textContent=menuOpen(m)?STR[LANG].menuName[m]:"🔒"; b.className=m===DEXMENU?"on":""; b.disabled=!menuOpen(m);
       b.onclick=()=>{SFX.click(); DEXMENU=m; renderDex()}; bar.appendChild(b) }); Gd.appendChild(bar);
     MENU=DEXMENU;
     const known=MENU?0:Math.max(5,SV.maxLv||0);
@@ -1928,15 +2540,14 @@ function openSettings(){
     <div class="opt"><span>${t("music")}</span>${tog("oBgm",bgmOn())}</div>
     ${PORTAL&&FINE&&!navigator.maxTouchPoints?"":`<div class="opt"><span>${t("vib")}</span>${tog("oVib",SV.vib)}</div>`}
     ${(window.CKN&&CKN.available())?`<div class="opt"><span>${t("noti")}</span>${tog("oNoti",CKN.isOn())}</div>`:""}
-    <div class="opt"><span>${t("lang")}</span><button class="tog on" id="oLang">${LANG==="ko"?"한국어":"English"}</button></div>
+    <div class="opt"><span>${t("lang")}</span><button class="tog on" id="oLang">${{ko:"한국어",en:"English",ja:"日本語",zh:"中文",es:"Español",pt:"Português"}[LANG]||"English"}</button></div>
     ${AD.privacyReq?`<button class="btn sub" id="oPriv" style="margin-top:22px">${t("privacyOpt")}</button>`:""}
     <button class="btn" id="oClose">${t("close")}</button>
-    <button class="link" id="oPP">${t("privacy")}</button>
-    ${PORTAL?"":`<div class="xpromo">${t("more")}<br>${[["cheonki","gCk"],["dokkaebi","gDk"],["robotssireum","gRs"],["jeongsi","gJs"],["fusionace","gFa"]].map(([id,k])=>`<a href="https://play.google.com/store/apps/details?id=com.mgcommerce.${id}">${t(k)}</a>`).join("")}</div>`}`);
+    <button class="link" id="oPP">${t("privacy")}</button>`);
   $("#oSfx").onclick=()=>{ if(PHONE_QUIET&&!QUIET_OK){QUIET_OK=true;SV.sfx=1} else SV.sfx=SV.sfx?0:1; save();applySound();openSettings();SFX.click()};
   $("#oBgm").onclick=()=>{ if(PHONE_QUIET&&!QUIET_OK){QUIET_OK=true;SV.bgm=1} else SV.bgm=SV.bgm?0:1; save();applySound();openSettings();SFX.click()};
   const ov=$("#oVib"); if(ov) ov.onclick=()=>{SV.vib=SV.vib?0:1;save();openSettings();SFX.click();buzz(2)};
-  $("#oLang").onclick=()=>{LANG=LANG==="ko"?"en":"ko";SV.lang=LANG;save();bgCache=null;applyLang();openSettings();SFX.click()};
+  $("#oLang").onclick=()=>{LANG={ko:"en",en:"ja",ja:"zh",zh:"es",es:"pt",pt:"ko"}[LANG]||"ko";SV.lang=LANG;save();bgCache=null;applyLang();openSettings();SFX.click()};
   $("#oClose").onclick=()=>{SFX.click();closeModal()};
   const oN=$("#oNoti"); if(oN) oN.onclick=()=>{ SFX.click(); CKN.toggle() };
   $("#oPP").onclick=()=>{SFX.click();closeModal();$("#ppFrame").src="privacy.html#"+LANG;$("#pp").classList.add("on")};
@@ -1951,6 +2562,10 @@ $("#ppBack").onclick=()=>{$("#pp").classList.remove("on")};
 const IAP=(()=>{
   const KEY="donggeul.iap.v1";
   const ITEMS=[
+    {id:"coins_s",kind:"coins",n:500,price:"₩1,200",ko:"동전 한 주머니",en:"Pouch of Coins",dko:"동전 500개 · 도구 사기와 주방 키우기에 써요",den:"500 coins for tools and kitchen upgrades"},
+    {id:"coins_m",kind:"coins",n:2000,price:"₩3,900",ko:"동전 한 상자",en:"Box of Coins",dko:"동전 2,000개 · 한 주머니보다 23% 더",den:"2,000 coins · 23% more than the pouch"},
+    {id:"coins_l",kind:"coins",n:6000,price:"₩9,900",ko:"동전 금고",en:"Coin Vault",dko:"동전 6,000개 · 한 주머니보다 45% 더",den:"6,000 coins · 45% more than the pouch"},
+    {id:"menu_world",kind:"menu",price:"₩2,500",ko:"세계 메뉴판",en:"World Menus",dko:"중식·일식·양식 메뉴판을 무한·오늘의 주문에서 바로 열어요 (이야기 8~10장은 그대로)",den:"Unlock Chinese, Japanese & Western menus in Endless and Daily now (chapters 8–10 stay as they are)"},
     {id:"adfree",kind:"adfree",price:"₩4,900",ko:"광고 없이 즐기기",en:"Play Without Ads",
       dko:"판 사이 광고가 평생 없고, 이어하기(+8번·+20초)도 광고 없이 바로 받아요",den:"No ads between stages, forever. Continues (+8 drops, +20s) are instant, no ads."},
     {id:"theme_night",kind:"theme",theme:"night",price:"₩1,200",ko:"밤 포장마차",en:"Night Food Stall",dko:"노을 하늘과 꼬마전구가 켜진 저녁 가게",den:"Sunset sky and twinkling string lights."},
@@ -1964,21 +2579,30 @@ const IAP=(()=>{
   let enabled=fake, busy=false, onChange=()=>{};
   const item=id=>ITEMS.find(i=>i.id===id);
   const np=()=>{ try{ const C=window.Capacitor; return (C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.NativePurchases)||null }catch(e){ return null } };
-  const nm=it=>LANG==="ko"?it.ko:it.en;
+  const JA={coins_s:["コインぶくろ","コイン500枚・道具とキッチン強化に使えます"],coins_m:["コインの箱","コイン2,000枚・ぶくろより23%お得"],coins_l:["コイン金庫","コイン6,000枚・ぶくろより45%お得"],menu_world:["世界のメニュー","中華・和食・洋食のメニューをエンドレスと今日の注文ですぐ解放(お話8〜10章はそのまま)"],adfree:["広告なしで遊ぶ","ステージの間の広告がずっとなし。続ける(+8回・+20秒)も広告なしですぐ"],theme_night:["夜の屋台","夕焼け空と豆電球がともる夜のお店"],theme_spring:["桜のお店","ピンクの日よけに花びらが舞う春のお店"],theme_winter:["雪のお店","日よけに雪がつもった冬のお店"],support:["応援パック","広告なしで遊ぶ+応援者だけの「金色のお店」テーマ"]};
+  const ZH={coins_s:["金幣袋","500金幣・可買道具和升級廚房"],coins_m:["金幣箱","2,000金幣・比金幣袋多23%"],coins_l:["金幣金庫","6,000金幣・比金幣袋多45%"],menu_world:["世界菜單","在無限模式和今日訂單直接開啟中式・日式・西式菜單(故事第8〜10章不變)"],adfree:["免廣告遊玩","關卡之間永久沒有廣告，繼續(+8次・+20秒)也免看廣告"],theme_night:["夜市小攤","晚霞與小燈泡亮起的夜晚小店"],theme_spring:["櫻花小店","粉紅遮陽棚與飄落花瓣的春天小店"],theme_winter:["下雪的小店","遮陽棚積滿白雪的冬天小店"],support:["贊助包","免廣告遊玩+贊助者專屬「金色小店」主題"]};
+  const ES={coins_s:["Bolsa de monedas","500 monedas · para herramientas y mejoras de cocina"],coins_m:["Caja de monedas","2,000 monedas · 23% más que la bolsa"],coins_l:["Cofre de monedas","6,000 monedas · 45% más que la bolsa"],menu_world:["Menú del mundo","Desbloquea ya los menús chino, japonés y occidental en Sin fin y Pedido de hoy (la historia de los capítulos 8–10 no cambia)"],adfree:["Jugar sin anuncios","Sin anuncios entre niveles, para siempre. Seguir (+8 tiros, +20s) al instante, sin anuncios"],theme_night:["Puesto nocturno","Cielo de atardecer y foquitos encendidos"],theme_spring:["Tienda de cerezos","Toldo rosa y pétalos que caen"],theme_winter:["Tienda nevada","Nieve acumulada sobre el toldo"],support:["Paquete de apoyo","Jugar sin anuncios + tema exclusivo «Tienda dorada»"]};
+  const PT={coins_s:["Saco de moedas","500 moedas · para ferramentas e melhorias da cozinha"],coins_m:["Caixa de moedas","2.000 moedas · 23% a mais que o saco"],coins_l:["Cofre de moedas","6.000 moedas · 45% a mais que o saco"],menu_world:["Menu do mundo","Libera já os menus chinês, japonês e ocidental no Sem fim e no Pedido de hoje (a história dos capítulos 8–10 não muda)"],adfree:["Jogar sem anúncios","Sem anúncios entre as fases, para sempre. Continuar (+8 jogadas, +20s) na hora, sem anúncios"],theme_night:["Barraca noturna","Céu de pôr do sol e luzinhas acesas"],theme_spring:["Loja das cerejeiras","Toldo rosa e pétalas caindo"],theme_winter:["Loja com neve","Neve acumulada no toldo"],support:["Pacote de apoio","Jogar sem anúncios + tema exclusivo «Loja dourada»"]};
+  const LOC={ja:JA,zh:ZH,es:ES,pt:PT}, lo=it=>LOC[LANG]&&LOC[LANG][it.id];
+  const nm=it=>LANG==="ko"?it.ko:lo(it)?lo(it)[0]:it.en;
+  const ds=it=>LANG==="ko"?it.dko:lo(it)?lo(it)[1]:it.den;
   function hasAdFree(){ return !!PORTAL||!!(own.adfree||own.support) }
   function ownsTheme(k){ return k==="base"||(k==="gold"?!!own.support:!!own["theme_"+k]) }
-  function grant(id,quiet){ const it=item(id); if(!it) return; own[id]=true; saveOwn();
+  function grant(id,quiet){ const it=item(id); if(!it) return;
+    if(it.kind==="coins"){ SV.coin=(SV.coin||0)+it.n; save(); onChange(); if(!quiet) toast(t("coins",{n:it.n})); return }   // 소모품: 소유 표시 없이 동전만
+    own[id]=true; saveOwn();
     if(it.theme){ SV.theme=it.theme; save() } onChange(); if(!quiet) toast(t("bought",{n:nm(it)})) }
   async function buy(id){
     const it=item(id); if(!it) return;
-    if(own[id]) return toast(t("hasIt"));
+    const cons=it.kind==="coins";
+    if(own[id]&&!cons) return toast(t("hasIt"));
     if(fake) return grant(id);
     const NP=np(); if(!NP||!enabled||!it.live) return toast(t("noBuy"));
     if(busy) return; busy=true;
     try{
-      const tr=await NP.purchaseProduct({productIdentifier:id,productType:"inapp",isConsumable:false});
+      const tr=await NP.purchaseProduct({productIdentifier:id,productType:"inapp",isConsumable:cons});   // 동전 꾸러미는 플러그인이 지급 뒤 소비(다시 살 수 있게)
       if(!tr||String(tr.purchaseState)!=="1") return toast(t("pend"));
-      grant(id);
+      grant(id); if(cons) return;
       const tok=tr.purchaseToken||tr.transactionId;
       if(tok&&tr.isAcknowledged===false){ try{ await NP.acknowledgePurchase({purchaseToken:tok}) }catch(e){} }
     }catch(e){ const m=String((e&&(e.message||e.code))||e); if(!/cancel/i.test(m)){ console.warn("[IAP] 구매 실패",e); toast(t("buyFail")) } }
@@ -1990,9 +2614,11 @@ const IAP=(()=>{
     try{
       const pr=await NP.getPurchases({productType:"inapp"}); let n=0;
       for(const tr of (pr&&pr.purchases)||[]){
-        if(String(tr.purchaseState)!=="1"||!item(tr.productIdentifier)) continue;
-        if(!own[tr.productIdentifier]){ grant(tr.productIdentifier,true); n++ }
+        const it=item(tr.productIdentifier);
+        if(String(tr.purchaseState)!=="1"||!it) continue;
         const tok=tr.purchaseToken||tr.transactionId;
+        if(it.kind==="coins"){ if(!tok) continue; try{ await NP.consumePurchase({purchaseToken:tok}); grant(it.id); n++ }catch(e){} continue }   // 지급 전에 앱이 꺼진 꾸러미: 먼저 소비 성공해야 지급(두 번 지급 방지)
+        if(!own[tr.productIdentifier]){ grant(tr.productIdentifier,true); n++ }
         if(tok&&tr.isAcknowledged===false){ try{ await NP.acknowledgePurchase({purchaseToken:tok}) }catch(e){} }
       }
       if(manual) toast(n?t("restN",{n}):t("rest0"));
@@ -2011,7 +2637,7 @@ const IAP=(()=>{
       onChange();
     }catch(e){ console.warn("[IAP] 초기화 실패",e) }
   }
-  return {ITEMS,init,buy,restore,hasAdFree,ownsTheme,owns:id=>!!own[id],nm,
+  return {ITEMS,init,buy,restore,hasAdFree,ownsTheme,owns:id=>!!own[id],nm,ds,
     _grant:id=>grant(id,true), _clear:()=>{own={};saveOwn();onChange()}};
 })();
 function renderPayShop(){
@@ -2021,9 +2647,12 @@ function renderPayShop(){
     const el=document.createElement("div"); el.className="it"+(it.kind!=="theme"?" top":"");
     const mine=IAP.owns(it.id), th=it.theme, inUse=th&&themeOf()===th;
     const btn=!mine?`<button>${it.price}</button>`:th?(inUse?`<button class="own">${t("using")}</button>`:`<button class="use">${t("useIt")}</button>`):`<button class="own">${t("owned")}</button>`;
-    el.innerHTML=`<canvas width="400" height="300"></canvas><div class="tx"><b>${IAP.nm(it)}</b><small>${LANG==="ko"?it.dko:it.den}</small></div>${btn}`;
+    el.innerHTML=`<canvas width="400" height="300"></canvas><div class="tx"><b>${IAP.nm(it)}</b><small>${IAP.ds(it)}</small></div>${btn}`;
     const c=el.querySelector("canvas").getContext("2d");
     if(th){ c.drawImage(makeBG(th,720,540,470),0,0,720,540,0,0,400,300); const m0=MENU; MENU=0; c.save(); c.scale(400/720,300/540); drawFood(c,8,250,360,0,.8); drawFood(c,6,470,370,0,.8); c.restore(); MENU=m0 }
+    else if(it.kind==="coins"){ c.fillStyle="#fff0d6"; c.fillRect(0,0,400,300); const k=it.n>=6000?9:it.n>=2000?6:3;
+      for(let i=0;i<k;i++){ const x=200+((i%3)-1)*92+(Math.floor(i/3)%2)*20, y=205-Math.floor(i/3)*46; c.fillStyle="#c98a12"; c.beginPath(); c.ellipse(x,y+8,50,22,0,0,7); c.fill(); c.fillStyle="#ffd23a"; c.beginPath(); c.ellipse(x,y,50,22,0,0,7); c.fill(); c.strokeStyle="#e8a412"; c.lineWidth=4; c.beginPath(); c.ellipse(x,y,34,14,0,0,7); c.stroke() } }
+    else if(it.kind==="menu"){ c.fillStyle="#fff0d6"; c.fillRect(0,0,400,300); const m0=MENU; c.save(); c.scale(400/720,300/540); [[3,7,170],[4,9,360],[5,8,550]].forEach(([m,lv,x])=>{ MENU=m; drawFood(c,lv,x,270,0,.85) }); c.restore(); MENU=m0 }
     else { c.fillStyle=it.kind==="bundle"?"#ffe08a":"#fff0d6"; c.fillRect(0,0,400,300); c.font="150px Jua"; c.textAlign="center"; c.textBaseline="middle"; c.fillText(it.kind==="bundle"?"🎁":"🚫",200,150) }
     el.querySelector("button").onclick=()=>{ SFX.click();
       if(!mine) return IAP.buy(it.id);
@@ -2031,7 +2660,7 @@ function renderPayShop(){
     L.appendChild(el);
   }
   const base=document.createElement("button"); base.className="btn sub"; base.style.cssText="margin:8px auto 18px;width:100%";
-  base.textContent=(LANG==="ko"?"기본 가게":"Classic Shop")+(themeOf()==="base"?" · "+t("using"):"");
+  base.textContent=({ko:"기본 가게",ja:"いつものお店",zh:"經典小店",es:"Tienda clásica",pt:"Loja clássica"}[LANG]||"Classic Shop")+(themeOf()==="base"?" · "+t("using"):"");
   base.onclick=()=>{ SFX.click(); SV.theme="base"; save(); bgCache=null; renderPayShop() };
   L.appendChild(base);
   const rs=document.createElement("button"); rs.className="link"; rs.textContent=t("restore"); rs.onclick=()=>{ SFX.click(); IAP.restore(true) };
@@ -2114,6 +2743,7 @@ function toWorld(e){
 cv.addEventListener("pointerdown",e=>{
   // 새 판 시작 직후 0.4초는 무시(결과 화면 버튼 연타가 첫 낙하로 이어지지 않게, QA M-01)
   auInit(); if(SCREEN!=="play"||!G||G.paused||G.state==="over"||G.ended||performance.now()-G.t0<400) return;
+  if(G.rmMode){ rmAt(G,toWorld(e)); return }
   G.aiming=true; G.aimX=toWorld(e).x;
 });
 addEventListener("pointermove",e=>{ if(G&&G.aiming) G.aimX=toWorld(e).x });
@@ -2146,15 +2776,16 @@ function pause(){
 $("#playBtn").onclick=()=>{ SFX.click(); const [c,s]=nextUncleared(); startStage(c,s) };
 $("#chapBtn").onclick=()=>{ SFX.click(); CHV=nextUncleared()[0]; show("chap"); renderChap() };
 $("#endlessBtn").onclick=()=>{ SFX.click(); if(!SV.stars["0-4"]) return toast(t("endlessLock"));
-  const open=[0,1,2].filter(menuOpen); if(open.length<2){ SV.emenu=0; return startEndless() }
+  const open=MENUS().filter(menuOpen); if(open.length<2){ SV.emenu=0; return startEndless() }
   modal(`<h2>${t("menuPick")}</h2>`+open.map(m=>`<button class="btn sub mp" data-m="${m}"><canvas width="120" height="120"></canvas>${STR[LANG].menuName[m]}</button>`).join("")+`<button class="link" id="mpX">${t("close")}</button>`);
-  document.querySelectorAll("#card .mp").forEach(b=>{ MENU=+b.dataset.m; drawIcon(b.querySelector("canvas"),[8,8,7][MENU]); MENU=0 });   // 메뉴판 대표 음식(떡볶이·해물파전·갈비찜 — 색이 서로 다르게, QA 9차 S-02)
+  document.querySelectorAll("#card .mp").forEach(b=>{ MENU=+b.dataset.m; drawIcon(b.querySelector("canvas"),[8,8,7,7,9,8][MENU]); MENU=0 });   // 메뉴판 대표 음식(떡볶이·해물파전·갈비찜 — 색이 서로 다르게, QA 9차 S-02)
   document.querySelectorAll("#card [data-m]").forEach(b=>b.onclick=()=>{ SFX.click(); SV.emenu=+b.dataset.m; save(); startEndless() });
   $("#mpX").onclick=()=>{SFX.click();closeModal()} };
 $("#dexBtn").onclick=()=>{ SFX.click(); DEXTAB="food"; show("dex"); renderDex() };
 $("#tabFood").onclick=()=>{ SFX.click(); DEXTAB="food"; renderDex() };
 $("#tabGuest").onclick=()=>{ SFX.click(); DEXTAB="guest"; renderDex() };
 $("#tabNote").onclick=()=>{ SFX.click(); DEXTAB="note"; renderDex() };
+$("#misBtn").onclick=()=>{ SFX.click(); openMis() };
 $("#dailyBtn").onclick=()=>{ SFX.click(); startStage(-2,0) };
 $("#shopBtn").onclick=()=>{ SFX.click(); show("deco"); renderDeco() };
 $("#payBtn").onclick=()=>{ SFX.click(); openPayShop() };
@@ -2205,16 +2836,20 @@ adBoot(); checkRinger();
   });
   const NK=[["오늘의 주문이 들어왔어요","손님이 기다려요! 오늘의 주문을 받아 볼까요?"],["떡볶이가 식기 전에","동글동글 합쳐서 오늘도 맛있게 만들어 봐요."],["단골손님이 찾아왔어요","오늘은 누가 올까요? 분식집 문을 열어 주세요."],["가게 꾸미기 동전이 모였어요","새 꾸미기로 가게를 바꿔 볼까요?"],["3분 머지 퍼즐","짧게 한 판, 오늘의 최고 점수에 도전해요."]];
   const NE=[["Today's order is in","A customer is waiting! Take today's order?"],["Before the tteokbokki gets cold","Merge and cook something tasty today."],["A regular is here","Who's coming today? Open the snack bar."],["Decor coins are piling up","Give your shop a new look?"],["A 3-minute merge puzzle","One quick round for today's high score."]];
+  const NJ=[["今日の注文が来ました","お客さんが待ってるよ! 今日の注文を受けてみる?"],["トッポッキが冷めないうちに","今日もまあるくくっつけて、おいしく作ろう。"],["常連さんが来たよ","今日は誰が来るかな? お店を開けてね。"],["かざり用のコインがたまったよ","新しいかざりでお店を変えてみる?"],["3分のくっつけパズル","今日のハイスコアに一回だけ挑戦。"]];
+  const NS=[["Llegó el pedido de hoy","¡Un cliente espera! ¿Tomas el pedido de hoy?"],["Antes de que se enfríe el tteokbokki","Junta comida y cocina algo rico hoy."],["Llegó un cliente fiel","¿Quién vendrá hoy? Abre la tienda."],["Ya juntaste monedas para decorar","¿Le das un nuevo look a tu tienda?"],["Un puzle de 3 minutos","Una ronda rápida por el récord de hoy."]];
+  const NP=[["O pedido de hoje chegou","Um cliente está esperando! Vai pegar o pedido de hoje?"],["Antes que o tteokbokki esfrie","Junte comida e faça algo gostoso hoje."],["Um cliente fiel chegou","Quem vem hoje? Abra a loja."],["Você juntou moedas para decorar","Que tal um visual novo para a loja?"],["Um quebra-cabeça de 3 minutos","Uma rodada rápida pelo recorde de hoje."]];
+  const NZ=[["今日訂單來了","客人在等喔! 要接今日訂單嗎?"],["趁辣炒年糕還熱","今天也把食物湊在一起，做得好好吃。"],["常客來了","今天誰會來呢? 快開店吧。"],["裝飾金幣存夠了","用新裝飾換換小店的樣子?"],["3分鐘拼拼樂","挑戰一次今天的最高分。"]];
   CKN.setup({
     key:"donggeul.noti.v1", hour:19, min:30, accent:"#e8584a", bg:"#4a2e17", toast:m=>toast(m),
-    daily:(d,k)=>{ const a=(LANG==="ko"?NK:NE)[(k-1)%5];
+    daily:(d,k)=>{ const a=(LANG==="ko"?NK:LANG==="ja"?NJ:LANG==="zh"?NZ:LANG==="es"?NS:LANG==="pt"?NP:NE)[(k-1)%5];
       const at=SV.att||{}, n=at.last===today()?at.n+1:0;   // 오늘 출석했으면 내일 알림에 연속 출석 보상을 알림
-      if(k===1&&n>1){ const c=ATT_COIN[(n-1)%7]; return LANG==="ko"?{title:`출석 ${n}일째 보상이 기다려요`,body:`오늘 들르면 동전 ${c}개! 연속 출석을 이어 가요.`}:{title:`Day ${n} check-in reward is ready`,body:`Stop by today for ${c} coins and keep your streak going.`} }
+      if(k===1&&n>1){ const c=ATT_COIN[(n-1)%7]; return LANG==="pt"?{title:`Prêmio do dia ${n} pronto!`,body:`Passe hoje para ganhar ${c} moedas e manter a sequência.`}:LANG==="es"?{title:`¡Premio del día ${n} listo!`,body:`Pasa hoy por ${c} monedas y sigue tu racha.`}:LANG==="zh"?{title:`第${n}天簽到獎勵等著你`,body:`今天來就有${c}金幣! 繼續連續簽到吧。`}:LANG==="ja"?{title:`${n}日目のログイン報酬があるよ`,body:`今日来るとコイン${c}枚! 連続ログインを続けよう。`}:LANG==="ko"?{title:`출석 ${n}일째 보상이 기다려요`,body:`오늘 들르면 동전 ${c}개! 연속 출석을 이어 가요.`}:{title:`Day ${n} check-in reward is ready`,body:`Stop by today for ${c} coins and keep your streak going.`} }
       return {title:a[0], body:a[1]} },
-    ask:()=>LANG==="ko"
+    ask:()=>LANG==="pt"?{title:"Quer aviso do pedido de hoje?", body:"Todo dia às 19h30, um aviso quando houver clientes esperando.", yes:"Sim, me avise", no:"Não, obrigado"}:LANG==="es"?{title:"¿Te avisamos del pedido de hoy?", body:"Cada día a las 7:30 p. m., un aviso cuando haya clientes esperando.", yes:"Sí, avísame", no:"No, gracias"}:LANG==="zh"?{title:"要通知你今日訂單嗎?", body:"每天晚上7點半，有客人在等時用一句話通知你。", yes:"通知我", no:"不用了"}:LANG==="ja"?{title:"今日の注文をお知らせしますか?", body:"毎晩7時半、お客さんが待っているときに一行でお知らせします。", yes:"お知らせして", no:"いいえ"}:LANG==="ko"
       ? {title:"오늘의 주문을 알려드릴까요?", body:"매일 저녁 7시 반, 분식집 손님 소식을 한 줄로 알려드려요.", yes:"알려주세요", no:"괜찮아요"}
       : {title:"Get today's order?", body:"Every evening at 7:30 PM, one line when customers are waiting.", yes:"Yes, notify me", no:"No thanks"},
-    msg:()=>LANG==="ko"
+    msg:()=>LANG==="pt"?{on:"Avisos ligados — até as 19h30", off:"Avisos desligados", denied:"Permita os avisos deste jogo nos ajustes do celular"}:LANG==="es"?{on:"Avisos activados — nos vemos a las 7:30 p. m.", off:"Avisos desactivados", denied:"Permite los avisos de este juego en los ajustes del teléfono"}:LANG==="zh"?{on:"已開啟通知 — 晚上7點半見", off:"已關閉通知", denied:"請在手機設定中允許這個遊戲的通知"}:LANG==="ja"?{on:"お知らせをオンにしました — 夜7時半に会おうね", off:"お知らせをオフにしました", denied:"スマホの設定でこのゲームの通知を許可してください"}:LANG==="ko"
       ? {on:"알림을 켰어요 — 저녁 7시 반에 만나요", off:"알림을 껐어요", denied:"휴대폰 설정에서 동글분식 알림을 허용해 주세요"}
       : {on:"Notifications on — see you at 7:30 PM", off:"Notifications off", denied:"Please allow notifications for this game in your phone settings"},
     onChange:()=>{ if($("#oNoti")) openSettings() }
@@ -2252,5 +2887,6 @@ window.__DG={get G(){return G}, get SV(){return SV}, IAP, openPayShop, DROPW, ge
     ST[0][2]={t:"pz",g:3+n,w:660,pre,q:[3,3]}; startStage(0,2); ST[0][2]=keep; const t=foods().find(b=>b.lv===3); return t?t.position.x:G.cx },
   reset:()=>{localStorage.removeItem(SAVE_KEY);location.reload()}, setLang:l=>{LANG=l;SV.lang=l;save();applyLang()}};
 </script>
+<script src="xp/xpromo.js" data-self="donggeul"></script>
 </body>
 </html>

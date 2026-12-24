@@ -763,7 +763,7 @@ body:has(#ov.on) #tut #tutskip{min-height:36px;padding:4px 8px}
   /* ── 고빈도 사운드 스로틀 (ms) ── */
   /* 초당 여러 번 나는 소리는 막아야 한다. 관통탄이 한 프레임에 여덟을
      맞히면 여덟 번 울리는데, 귀는 그걸 구분하지 못하고 합산만 커진다 */
-  var THROTTLE = { shoot: 26, hit: 22, chew: 160, select: 40, coin: 18, aim: 140, kill: 45, react: 90, summon: 400 };
+  var THROTTLE = { shoot: 26, hit: 22, chew: 160, select: 40, coin: 18, aim: 140, kill: 45, react: 90, summon: 400, dropHeavy: 90, dropLight: 70 };
   var lastAt = { shoot: -1e9, hit: -1e9, chew: -1e9, select: -1e9, coin: -1e9, aim: -1e9, kill: -1e9, react: -1e9, summon: -1e9 };
   /* 우선순위 — 떼로 잡는 순간엔 사격·명중·구슬이 보이스를 다 먹어서
      피격·저체력·보스 예비동작까지 버려졌다(QA 260925 D-3, 버림 1,261건).
@@ -2031,7 +2031,7 @@ body:has(#ov.on) #tut #tutskip{min-height:36px;padding:4px 8px}
   var SKIN  = "#e8d3bd";
   var HAIR  = "#262b38";
   var INKD  = "#1d2129";
-  var PAPER = "#f2f5fa", PAPER2 = "#dfe6f2";
+  var PAPER = "#f2f5fa", PAPER2 = "#dfe6f2", PAPER3 = "#b9c2d2";
   var OUT   = "rgba(6,8,13,0.85)";
   var YEL   = "#f5c451", YEL2 = "#d9a94e";
   var RED   = "#ff6b6b";
@@ -2110,7 +2110,7 @@ body:has(#ov.on) #tut #tutskip{min-height:36px;padding:4px 8px}
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
   }
   function hairCap(ctx, hx, hy, hr, drop) {
-    ctx.fillStyle = HAIR;
+    ctx.fillStyle = BLD.fem ? HAIR_F : HAIR;
     ctx.beginPath();
     ctx.arc(hx, hy, hr, Math.PI, 0, false);
     ctx.lineTo(hx + hr, hy + 1.5);
@@ -2120,11 +2120,18 @@ body:has(#ov.on) #tut #tutskip{min-height:36px;padding:4px 8px}
                          hx - hr, hy - hr * 0.25);
     ctx.closePath(); ctx.fill();
   }
+  /* ── 261201 체형(정시 1.6) — 같은 직급 그림에 마른·보통·뚱뚱 × 작은·보통·큰, 여성 실루엣을 입힌다.
+     tw 몸통 폭 · belly 배(셔츠가 재킷 밖으로 불룩) · lw 팔다리 굵기 · h 키(발밑 기준) · head 머리 · fem 여성(긴 머리·치마)
+     bob 걸음 출렁 배율 · jig 뚱뚱한 배 출렁(걸음 두 배 박자로 몸통 폭이 흔들린다). 기본값이면 그림은 예전과 한 픽셀도 같다. */
+  var HAIR_F = "#5a3a2a", SKIRT = "#3d4560", SKIRT2 = "#8e9ab8";   // 여성: 갈색 긴 머리·남회 치마에 밝은 단
+  var BLD0 = { id: "", tw: 1, belly: 0, lw: 1, h: 1, head: 1, fem: 0, bob: 1, jig: 0 };
+  var BLD = BLD0;
   function unit(ctx, cx, cy, s, fn) {
     ctx.save();
     ctx.translate(cx, cy);
     var k = s / 100;
     ctx.scale(k, k);
+    if (BLD.h !== 1) { ctx.translate(0, 34); ctx.scale(1, BLD.h); ctx.translate(0, -34); }
     fn(ctx);
     ctx.restore();
   }
@@ -2238,7 +2245,7 @@ body:has(#ov.on) #tut #tutskip{min-height:36px;padding:4px 8px}
       M.f1.y = 34 - gg.lf * (gg.dk ? 1.25 : 1) * mcL(W.f1y, u);
       M.f2.x = wc + gg.st * mcL(W.f2x, u);
       M.f2.y = 34 - gg.lf * (gg.dk ? 0.8 : 1) * mcL(W.f2y, u);
-      M.oy = -gg.bn * (0.15 + 0.5 * mcL(W.bob, u));   // 골반 출렁(위가 +) — 예전 sin² 와 같은 폭
+      M.oy = -gg.bn * BLD.bob * (0.15 + 0.5 * mcL(W.bob, u));   // 골반 출렁(위가 +) — 예전 sin² 와 같은 폭. 261201 체형별 배율
       M.ox = (gg.sw || 0) * s1;           // gm 롤 · drunk 들썩임
       M.lean = gg.ln + (gg.wob || 0) * Math.sin(ph + 0.5) + 0.03 * mcL(W.ln, u);
       M.swF = gg.arm * mcL(W.aF, u); M.swB = gg.arm * mcL(W.aB, u);   // 같은 쪽 다리 반대로 흔드는 실제 팔
@@ -2300,13 +2307,33 @@ body:has(#ov.on) #tut #tutskip{min-height:36px;padding:4px 8px}
   function tors(ctx, M, hy, fn) {          // 상체: 골반 기준 기울기
     ctx.save();
     ctx.translate(0, hy); ctx.rotate(M.lean); ctx.translate(0, -hy);
+    var tw = BLD.tw;
+    if (BLD.jig && M.a === "walk") tw *= 1 + BLD.jig * Math.sin(M.p * 12.566);   // 배가 출렁
+    if (tw !== 1) { ctx.translate(0, hy); ctx.scale(tw, 1); ctx.translate(0, -hy); }
     fn(ctx);
+    if (BLD.belly > 0) {                   /* 261201 판정: 옆으로 튀어나온 「흰 자루」가 아니라 정면 가운데 — 재킷 앞섶 사이로 셔츠 배가 둥글게.
+                                              몸통 그림 위에 얹되 몸통 외곽선 안쪽에 머문다 */
+      var bw = 4.6 + 2.6 * BLD.belly, bh = 5.2 + 2 * BLD.belly, by = hy - 7.5;
+      ctx.beginPath(); ctx.ellipse(-2, by, bw, bh, 0, 0, Math.PI * 2);
+      ctx.fillStyle = PAPER; ctx.fill(); ctx.strokeStyle = "rgba(6,8,13,0.55)"; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(-2, by + bh * 0.35, bw * 0.75, bh * 0.45, 0, 0, Math.PI); ctx.fillStyle = "rgba(0,0,0,.13)"; ctx.fill();   // 아래 그늘
+      dot(ctx, -2, by - bh * 0.35, 0.9, PAPER3); dot(ctx, -2, by + bh * 0.15, 0.9, PAPER3);   // 단추
+    }
     ctx.restore();
   }
   function headAt(ctx, M, hcx, hcy, fn) {  // 머리: 오프셋 + 자체 기울기
     ctx.save();
     ctx.translate(M.hx, M.hy);
     if (M.hr) { ctx.translate(hcx, hcy); ctx.rotate(M.hr); ctx.translate(-hcx, -hcy); }
+    var hk = BLD.head / (BLD.tw || 1);     // 몸통 폭 배율이 머리까지 번지지 않게 되돌린다
+    if (BLD.head !== 1 || BLD.tw !== 1) { ctx.translate(hcx, hcy + 9); ctx.scale(hk, BLD.head); ctx.translate(-hcx, -hcy - 9); }
+    if (BLD.fem) {                         // 어깨까지 오는 머리 — 얼굴 뒤에
+      /* 얼굴 아래로는 안 비치게(수염처럼 보인다) — 정수리 뒤 + 귀 옆 두 갈래만 어깨까지 */
+      ctx.fillStyle = HAIR_F; ctx.strokeStyle = OUT; ctx.lineWidth = 1.6;
+      rrPath(ctx, hcx - 12.6, hcy - 12, 25.2, 14, 9); ctx.fill(); ctx.stroke();
+      rrPath(ctx, hcx - 13.4, hcy - 6, 6.4, 21, 3.2); ctx.fill(); ctx.stroke();
+      rrPath(ctx, hcx + 7, hcy - 6, 6.4, 21, 3.2); ctx.fill(); ctx.stroke();
+    }
     fn(ctx);
     ctx.restore();
   }
@@ -2333,16 +2360,26 @@ body:has(#ov.on) #tut #tutskip{min-height:36px;padding:4px 8px}
     ctx.lineCap = "round"; ctx.lineJoin = "round";
     ctx.beginPath();                       // 골반→무릎→발목 한 획 — 두 번 칠한다
     ctx.moveTo(hx, hy); ctx.lineTo(kx, ky); ctx.lineTo(ax, ay);
-    ctx.strokeStyle = OUT; ctx.lineWidth = gg.w + 2.2; ctx.stroke();
-    ctx.strokeStyle = col; ctx.lineWidth = gg.w; ctx.stroke();
-    shoeAt(ctx, ax - gg.shw * 0.62, ay + 4.5, gg.shw);
+    var lw = gg.w * BLD.lw;
+    ctx.strokeStyle = OUT; ctx.lineWidth = lw + 2.2; ctx.stroke();
+    ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke();
+    shoeAt(ctx, ax - gg.shw * 0.62, ay + 4.5, gg.shw * (0.85 + 0.15 * BLD.lw));
   }
   function legs(ctx, M, gg, colF, colB) {
     drawLeg(ctx, M, gg.hipx, gg.hy, M.f1, gg, colB);    // 뒷다리 — 어둡게 (깊이)
     drawLeg(ctx, M, -gg.hipx, gg.hy, M.f2, gg, colF);
+    if (BLD.fem) {                         // 무릎 위 치마 — 골반에서 퍼진다
+      var hx = gg.hipx * BLD.tw + 4, y0 = gg.hy - 3, y1 = gg.hy + 10;
+      ctx.save(); ctx.translate(M.lean * 6, 0);
+      ctx.beginPath(); ctx.moveTo(-hx, y0); ctx.lineTo(hx, y0); ctx.lineTo(hx + 4.5, y1); ctx.lineTo(-hx - 4.5, y1); ctx.closePath();
+      ctx.fillStyle = SKIRT; ctx.fill(); ctx.strokeStyle = OUT; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.strokeStyle = SKIRT2; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(-hx - 3.4, y1 - 1.6); ctx.lineTo(hx + 3.4, y1 - 1.6); ctx.stroke();   // 밝은 단
+      ctx.restore();
+    }
   }
   /* 곧은 팔: ang 0=아래, +=앞(-x) */
   function arm(ctx, sx, sy, base, off, len, w, col, hr) {
+    w *= BLD.lw;
     var a2 = base + off;
     var ex = sx - Math.sin(a2) * len, ey = sy + Math.cos(a2) * len;
     limb(ctx, sx, sy, ex, ey, w, col);
@@ -3204,6 +3241,8 @@ body:has(#ov.on) #tut #tutskip{min-height:36px;padding:4px 8px}
     });
   }
 
+  /* 261201 체형을 정해 그림을 그린다(baked 가 부른다). b 가 없으면 기본 체형 */
+  window.SPRITE_BUILD = function (b, fn) { var prev = BLD; BLD = b || BLD0; try { return fn(); } finally { BLD = prev; } };
   window.SPRITES_RANK = {
     intern: intern, staff: staff, senior: senior, manager: manager,
     gm: gm, audit: audit, drunk: drunk, hero: hero,
@@ -4455,12 +4494,12 @@ function localizeData(){
      place −26.1 → −30
      levelup −14.4 → −24 · win −19.4 → −22 · lose −13.0 → −22
        (이 셋은 화면이 멈춘 뒤에 울리니 앞에 나와도 된다) */
-const SFX_GAIN={ hit:.237, kill:.478, killBoss:.62 /* 261130 QA J-4: 파일 자체가 1.23 으로 찢어져 3.1dB 낮춰 다시 굽고 게인으로 보충 */, coin:.478, place:.638,
+const SFX_GAIN={ dropHeavy:.50, dropLight:.42 /* 261201 체형 쓰러짐: Kenney Impact(CC0) Soft heavy 낮춤·Generic light 높임 */, hit:.237, kill:.478, killBoss:.62 /* 261130 QA J-4: 파일 자체가 1.23 으로 찢어져 3.1dB 낮춰 다시 굽고 게인으로 보충 */, coin:.478, place:.638,
                  levelup:.331, win:.741, lose:.355,
                  /* 261128 녹음 추가(정규화는 옛 파일 기준: select·cash=place, doorOpen=kill). select 는 판·메뉴에서 37곳이라 place 보다 4dB 낮게 */
                  select:.40, cash:.55, doorOpen:.45 };
 /* 같은 소리가 연달아 나면 귀가 기계음으로 듣는다. 재생 속도를 살짝 흔든다 */
-const SFX_VARY={ hit:.10, kill:.07, coin:.06 };
+const SFX_VARY={ hit:.10, kill:.07, coin:.06, dropHeavy:.05, dropLight:.08 };
 /* 콤보 사다리 — 연속으로 처치할수록 처치음이 올라간다.
    합성 쪽에만 있던 것이라 음원을 붙이면서 사라졌다. 짧은 소리라
    재생 속도만 밀어도 그대로 산다. */
@@ -5523,10 +5562,13 @@ const E = {
    지금 스폰은 ZONES[].kinds/rate/n 과 FORMS 가, 보스는 ZONES[].boss 가 정한다. */
 
 /* ── 상태 ────────────────────────────────────────────────────── */
-let cv, ctx, G=null, raf=null, VW=960, VH=600, DPR=1, ZOOM=1;
+let cv, ctx, G=null, raf=null, VW=960, VH=600, DPR=1, ZOOM=1, SZ=1;   // SZ: 등장 반경용 배율 — 보이는 배율(ZOOM)과 떼어 둔다(261208)
 /* 배율 — 짧은 변 기준. 세로 화면(폰)에서 시야가 좁아지면
    적이 화면 끝에서 갑자기 튀어나와 피할 수가 없다. */
-function calcZoom(){ return clamp(Math.min(VW,VH)/540, 0.85, 1.8); }
+/* 261208 세로 폰은 폭 기준. 예전 식(짧은 변/540)은 412폭 폰을 0.85 로 깎아 주인공이 56px 로 보였다 —
+   밸런스를 맞춘 PC 가로 화면(1180×760 → 1.41)의 60%. 세로 화면은 폭 360 단위가 화면을 채우게 한다(412폭 → 1.14, 주인공 75px).
+   가로 화면(검사 스위트 포함)은 예전 식 그대로. */
+function calcZoom(){ return VH>VW*1.2 ? clamp(VW/360, 0.85, 1.8) : clamp(Math.min(VW,VH)/540, 0.85, 1.8); }
 const keys = Object.create(null);
 
 /* ══════════════ 첫 판 안내 ══════════════════════════════════
@@ -5767,16 +5809,50 @@ const otMul = g => g.ot ? 1 + Math.min(1, (g.otT||0)/150) * 0.6 : 1;
 function foeHpScale(g){  return zCurve(g,ZHP)  * otMul(g) * loopMul(g); }
 function foeDmgScale(g){ return zCurve(g,ZDMG) * otMul(g) * loopMul(g); }
 function foeSpdScale(g){ return zCurve(g,ZSPD); }   // 보스도 걸린다 — 느린 보스는 위협이 아니다
+/* 261201 정시 1.6 체형 — 같은 직급도 마른·보통·뚱뚱 × 작은·보통·큰, 여성. 그림만(판정·속도·체력은 그대로).
+   게임 난수(rnd)를 쓰지 않는다 — 시드 결정성·밸런스 검사가 흔들리지 않게 적 번호로 고른다. */
+const BLD_W={ thin:[0.78,0,0.70,1.3], mid:[1,0,1,1], fat:[1.30,1.1,1.40,0.7] };    // 몸통 폭·배·팔다리 굵기·걸음 출렁
+const BLD_H={ small:[0.84,1.12], mid:[1,1], tall:[1.18,0.95] };                      // 키·머리
+const BLD_G={ thin:{sp:1.12,hp:0.82,kbR:1.15,shove:1}, mid:{sp:1,hp:1,kbR:1,shove:1}, fat:{sp:0.88,hp:1.25,kbR:0.65,shove:1.5} };
+const BLD_GH={ small:0.88, mid:1, tall:1.10 };
+const BLD_ALL={};
+for(const w in BLD_W) for(const h in BLD_H) for(const fem of [0,1]){
+  const id=w+"_"+h+(fem?"_f":"");
+  BLD_ALL[id]={ id, tw:BLD_W[w][0], belly:BLD_W[w][1], lw:BLD_W[w][2], bob:BLD_W[w][3], h:BLD_H[h][0], head:BLD_H[h][1], jig:w==="fat"?0.03:0, fem,
+    /* 게임 성격(판정 261201): 뚱뚱=느림·체력↑·덜 밀림·세게 밀침 / 마른=빠름·체력↓ / 작은=판정 작음(맞히기 어려움) / 큰=판정 큼(공격 거리↑) */
+    wN:w, hN:h, spM:BLD_G[w].sp, hpM:BLD_G[w].hp, kbR:BLD_G[w].kbR, shove:BLD_G[w].shove, rM:BLD_GH[h] };
+}
+/* 직급마다 어울리는 체형 쪽으로 기운다(인턴은 작고 마름, 과장은 배, 차장은 큼) — 무리에서 같은 몸이 줄지어 서지 않게 */
+const BLD_RANK={ intern:["thin_small","mid_small"], rookie:["thin_small","thin_mid","mid_small"],
+  staff:["thin_mid","mid_mid","fat_mid","mid_tall"], senior:["thin_tall","mid_tall","mid_mid"],
+  manager:["fat_mid","fat_tall","mid_mid"], hrteam:["thin_tall","thin_mid"], drunk:["fat_mid","fat_small"],
+  vendor:["fat_mid","mid_mid"] };   // 직급마다 2~4가지 — 가짓수가 늘수록 처음 굽는 비용·메모리가 는다(PC 420명 FPS로 조정)
+const BLD_FEM={ intern:.45, staff:.4, hrteam:.5 };
+/* 직급마다 체형 배율의 평균이 1이 되게 나눈다 — 체형은 「같은 직급 안의 차이」라서, 직급 평균 속도·체력(=밸런스)은 예전 그대로다.
+   (261201 처음엔 안 나눴더니 인턴이 다 마르고 빠르고 과장이 다 뚱뚱해 16판 패배가 6 → 11 로 늘었다) */
+const BLD_NORM={};
+for(const k in BLD_RANK){ const L=BLD_RANK[k], m={sp:0,hp:0,r:0};
+  for(const id of L){ const b=BLD_ALL[id]; m.sp+=b.spM/L.length; m.hp+=b.hpM/L.length; m.r+=b.rM/L.length; }
+  BLD_NORM[k]=m; }
+function foeBuild(g,kind){
+  const L=BLD_RANK[kind]; if(!L) return null;
+  const n=g.nBld=(g.nBld||0)+1;
+  const h=Math.imul(n^0x9e3779b9, 2654435761)>>>0;     // 번호 → 고른 섞임
+  const fem=((h>>>8)%100)/100 < (BLD_FEM[kind]||0);
+  return BLD_ALL[L[h%L.length]+(fem?"_f":"")];
+}
 function spawnAt(g,kind,x,y){
   const d=E[kind];
-  const shp=d.boss ? d.hp : Math.round(d.hp*foeHpScale(g)*(g.rndHp||1));
+  const bld=d.boss?null:foeBuild(g,kind), bn=bld?BLD_NORM[kind]:null;
+  const shp=d.boss ? d.hp : Math.round(d.hp*foeHpScale(g)*(g.rndHp||1)*(bld?bld.hpM/bn.hp:1));
   const sdmg=d.boss ? d.dmg : d.dmg*foeDmgScale(g);
-  g.foes.push({kind, x, y, hp:shp, maxhp:shp, spd:d.spd*foeSpdScale(g), dmg:sdmg,
-               r:d.r, xp:d.xp, boss:!!d.boss, hit:0, slow:1, kb:0, kbx:0, kby:0,
+  g.foes.push({kind, x, y, hp:shp, maxhp:shp, spd:d.spd*foeSpdScale(g)*(bld?bld.spM/bn.sp:1), dmg:sdmg,
+               r:d.r*(bld?bld.rM/bn.r:1), xp:d.xp, boss:!!d.boss, hit:0, slow:1, kb:0, kbx:0, kby:0,
                walk:rnd(), face:-1,
                atkT:d.atkCd?d.atkCd*0.6:0, sumT:d.summonCd||0,
                rage:0, wind:0, dash:0, dvx:0, dvy:0,
-               mv:0, mvx:0, mvy:0, mvT:0, cx:0, cy:0});
+               mv:0, mvx:0, mvy:0, mvT:0, cx:0, cy:0, bld});
+  if(d.boss) hfx(g,"blue",x,y,150,.32);   // 261201 보스 등장 — 파랑 법진
 }
 /* ── 마감 압박 ─────────────────────────────────────────────────
    16시부터 스폰이 「가고 있는 쪽」으로 쏠린다.
@@ -5789,7 +5865,7 @@ function closingBias(g){
   return clamp((g.zone-4)/4,0,1)*0.72;         // 뒤쪽 구역일수록 앞을 막는다
 }
 function spawnRing(g,kind,n,inside){
-  const P=g.P, R=Math.max(VW,VH)/ZOOM*0.62+90;
+  const P=g.P, R=Math.max(VW,VH)/SZ*0.62+90;
   const bias=closingBias(g);
   const hm=Math.hypot(P.hx,P.hy);
   const hd=hm>0.15 ? Math.atan2(P.hy,P.hx) : null;   // 멈춰 있으면 쏠릴 방향이 없다
@@ -5805,7 +5881,7 @@ function spawnRing(g,kind,n,inside){
       /* 4차 QA J1-a: 진행 방향 바로 앞(8·9구역은 그쪽으로 쏠림)·세로 화면 좌우 128px 에서 나와 컷인 중에 부딪혔다.
          진행 방향 ±70도면 반대편으로 뒤집고, 거리는 최소 240 (난수는 그대로 소비) */
       if(hd!==null){ let df=Math.abs(((aa-hd)%6.2832+9.4248)%6.2832-3.1416); if(df<1.22) aa+=Math.PI; }
-      const hx=VW/ZOOM/2, hy=VH/ZOOM/2, c=Math.abs(Math.cos(aa)), sn=Math.abs(Math.sin(aa));
+      const hx=VW/SZ/2, hy=VH/SZ/2, c=Math.abs(Math.cos(aa)), sn=Math.abs(Math.sin(aa));
       r=Math.max(240, Math.min(c>1e-3?hx/c:1e9, sn>1e-3?hy/sn:1e9)*0.85); }
     spawnAt(g,kind,P.x+Math.cos(aa)*r,P.y+Math.sin(aa)*r);
   }
@@ -5821,7 +5897,7 @@ function spawnRing(g,kind,n,inside){
 
    우리 식으로 옮긴다. 사무실에서 사람이 몰려오는 모양들이다. */
 function spawnWall(g,kind,n){                        // 복도 한쪽에서 밀려온다
-  const P=g.P, R=Math.max(VW,VH)/ZOOM*0.66+110;
+  const P=g.P, R=Math.max(VW,VH)/SZ*0.66+110;
   const a=rnd()*Math.PI*2;                   // 오는 방향
   const ux=Math.cos(a), uy=Math.sin(a);
   const px=-uy, py=ux;                               // 벽이 늘어서는 축
@@ -5835,7 +5911,7 @@ function spawnWall(g,kind,n){                        // 복도 한쪽에서 밀�
   flash(g,"줄지어 옵니다",0);          // 늘 나오는 말이라 낮게
 }
 function spawnClose(g,kind,n){                       // 둘러싸고 조여든다
-  const P=g.P, R=Math.max(VW,VH)/ZOOM*0.60+90;
+  const P=g.P, R=Math.max(VW,VH)/SZ*0.60+90;
   const a0=rnd()*Math.PI*2;
   const cx=P.x, cy=P.y;
   for(let i=0;i<n;i++){
@@ -5848,7 +5924,7 @@ function spawnClose(g,kind,n){                       // 둘러싸고 조여든�
   flash(g,"둘러쌉니다",0);
 }
 function spawnSpiral(g,kind,n){                      // 나선으로 감아 들어온다
-  const P=g.P, R=Math.max(VW,VH)/ZOOM*0.62+90;
+  const P=g.P, R=Math.max(VW,VH)/SZ*0.62+90;
   const a0=rnd()*Math.PI*2;
   for(let i=0;i<n;i++){
     const a=a0+i*0.46, r=R*(1+i*0.035);
@@ -5928,7 +6004,7 @@ function doSpawns(g,dt){
   g.propCd-=dt;
   if(g.propCd<=0){
     g.propCd=2.6+rnd()*2.2;
-    const P=g.P, R=Math.max(VW,VH)/ZOOM*0.58+70;
+    const P=g.P, R=Math.max(VW,VH)/SZ*0.58+70;
     const kinds=["desk_p","part_p","water_p","copy_p","plant_p","chair_p"];
     const alive=g.foes.reduce((a,f)=>a+(E[f.kind].prop?1:0),0);
     if(alive<14){
@@ -5942,7 +6018,7 @@ function doSpawns(g,dt){
   g.recycleT=(g.recycleT||0)-dt;
   if(g.recycleT<=0){
     g.recycleT=0.5;
-    const P=g.P, R=Math.max(VW,VH)/ZOOM*0.62+90, far=R*2.1;
+    const P=g.P, R=Math.max(VW,VH)/SZ*0.62+90, far=R*2.1;
     const bias=closingBias(g), hm=Math.hypot(P.hx,P.hy);
     const hd=hm>0.15 ? Math.atan2(P.hy,P.hx) : null;
     for(const f of g.foes){
@@ -6224,6 +6300,7 @@ function sayNear(g,x,y){
 /* 빠져나왔다 — 화면이 밝아지고 뒤엣것들이 밀려난다 */
 function leaveZone(g,last){
   const P=g.P;
+  if(last){ hfx(g,"gold",g.gate.x,g.gate.y,260,.4); hfx(g,"gold",P.x,P.y,170,.35); }
   g.flash=1; g.hitstop=Math.max(g.hitstop,last?0.30:0.18);
   g.fx.push({type:"ring",x:g.gate.x,y:g.gate.y,t:0,r0:24,r1:last?520:320,c:"#57d98a"});
   /* 붙잡으려던 것들이 뒤로 밀려난다 — 이게 퇴근의 쾌감이다 */
@@ -6368,7 +6445,7 @@ function stepPolicy(g,dt){
     if(g.annualCd<=0){
       g.annualCd=46-P.annual*8;
       g.annualT=3; P.inv=Math.max(P.inv,3);
-      flash(g,"연차 — 3초간 아무도 못 건드립니다"); S("nuke");
+      flash(g,"연차 — 3초간 아무도 못 건드립니다"); S("nuke"); hfx(g,"blue",P.x,P.y,170);
       g.fx.push({type:"ring",x:P.x,y:P.y,t:0,r0:16,r1:160,c:"#57d98a"});
     }
   }
@@ -6577,6 +6654,7 @@ function fireWeapons(g,dt){
       }
       g.fx.push({type:"quit",t:0});
       g.fx.push({type:"ring",x:P.x,y:P.y,t:0,r0:30,r1:520,c:"#f5c451"});
+      if(id==="resign") hfx(g,"blue",P.x,P.y,210);
       g.shake=Math.max(g.shake,20); g.hitstop=Math.max(g.hitstop,.14);
       S("nuke"); flash(g,"퇴사 — "+n+"명 정리");
       g.cds[id]=L.cd; continue;
@@ -6636,6 +6714,9 @@ function tagFoe(f, tag, sec){
   if(tag==="wet")  f.wet =Math.max(f.wet ||0, sec);
   else if(tag==="cc") f.cc=Math.max(f.cc||0, sec);
 }
+/* 261201 큰 순간 효과(Hovl 구운 그림, 밝은 노랑·흰 심지 / 파랑) — 콤보·레벨업·보스 등장/처치·퇴근 성공·퇴사·연차.
+   0.3초 안에 사라진다. 숫자(floats)는 효과보다 나중에 그려 위 층에 남는다. 그림이 없으면 아무것도 안 그린다 */
+function hfx(g,k,x,y,s,life){ g.fx.push({type:"hfx",k,x,y,s,t:0,life:life||.3}); }
 /* 반응이 났다는 걸 화면이 말해야 한다. 안 보이면 없는 것과 같다 */
 function reactFx(g,x,y,c,r){
   if(g.fx.length<26) g.fx.push({type:"ring",x:x,y:y,t:0,r0:8,r1:r,c:c});
@@ -6681,7 +6762,7 @@ function damage(g,f,dmg,sx,sy,kb,src){
     }
   }
   f.hp-=dmg; g.dmgDealt+=dmg; f.hit=.12;
-  if(kb){ const dx=f.x-sx, dy=f.y-sy, d=Math.hypot(dx,dy)||1, k=kb*(g.P.push||1);
+  if(kb){ const dx=f.x-sx, dy=f.y-sy, d=Math.hypot(dx,dy)||1, k=kb*(g.P.push||1)*(f.bld?f.bld.kbR:1);
           f.kbx=dx/d*k; f.kby=dy/d*k; f.kb=.14; }
   /* 숫자가 수십 개 뜨면 화면이 안 읽힌다. 큰 타격만.
      그런데 문턱 25·12px 이 너무 인색해서 「때렸다」는 느낌이 화면에
@@ -6931,11 +7012,20 @@ function killFoe(g,f,i){
   }
   // 시체 — 쓰러지는 동작을 재생하고 바닥에 잠시 남는다.
   // 죽은 게 그냥 사라지면 "갈아버렸다"는 감각이 남지 않는다.
-  g.bodies.push({kind:f.kind, x:f.x, y:f.y, face:f.face, boss:f.boss, t:0,
-                 fall:f.boss?.55:.4, life:f.boss?5:3.5});
-  if(g.bodies.length>48) g.bodies.splice(0, g.bodies.length-48);
   // 타격이 온 방향(플레이어 → 적)으로 치우쳐 흩어진다. 방향이 읽히면 충격이 커진다.
   const away=Math.atan2(f.y-g.P.y, f.x-g.P.x);
+  /* 261201 체형별 쓰러짐(판정): 큰 = 천천히 넘어진다 · 작은 = 맞은 쪽 반대로 튕겨 날아간다 · 뚱뚱 = 쿵, 바닥이 울리고 먼지 */
+  const fb=f.bld, tall=fb&&fb.hN==="tall", small=fb&&fb.hN==="small", fat=fb&&fb.wN==="fat";
+  const bd0={kind:f.kind, x:f.x, y:f.y, face:f.face, boss:f.boss, bld:fb, t:0,
+             fall:f.boss?.55:(tall?.7:.4), life:f.boss?5:3.5};
+  if(small){ bd0.vx=Math.cos(away)*260; bd0.vy=Math.sin(away)*260-60; }
+  g.bodies.push(bd0);
+  if(g.bodies.length>48) g.bodies.splice(0, g.bodies.length-48);
+  if(fat && !f.boss) S("dropHeavy"); else if(small) S("dropLight");   // 체형 소리 무게 — 뚱뚱은 낮고 둔탁하게, 작으면 가볍고 높게
+  if(fat && !f.boss){
+    g.fx.push({type:"lvring",x:f.x,y:f.y+14,t:0,r0:8,r1:50,c:"#8f97a6",w:6,life:.45});   // 먼지 고리(「ring」은 그리는 쪽이 없어 lvring 을 쓴다)
+    kick(g,0,1,3.2);                                                        // 바닥이 울린다
+  }
   g.fx.push({type:"burst",x:f.x,y:f.y,t:0,boss:f.boss,r:f.r,
              bits:burstBits(f.boss?18:8,away,f.boss,f.kind)});
   /* 쏟아진 것은 바닥에 남는다 — 커피도 꽃가루도. 지나온 자리가 보여야
@@ -6955,13 +7045,14 @@ function killFoe(g,f,i){
   g.combo++; g.comboT=0.85; g.comboPop=1;
   if(g.combo>g.comboBest) g.comboBest=g.combo;
   if(g.combo%10===0){ g.flash=Math.max(g.flash,.5); S("coin"); }
+  if(g.combo===50) hfx(g,"gold",g.P.x,g.P.y,140);
   /* 100·200·300 연속 첫 도달 — 한 판에 각 한 번. 띠·토스트는 쓰지 않는다(float 만) */
   if(g.comboMark<COMBO_MARKS.length && g.combo>=COMBO_MARKS[g.comboMark][0]){
-    echoFloat(g, T(COMBO_MARKS[g.comboMark][1])); g.comboMark++;
+    echoFloat(g, T(COMBO_MARKS[g.comboMark][1])); g.comboMark++; hfx(g,"gold",g.P.x,g.P.y,180);
     S("nuke"); g.flash=Math.max(g.flash,.4);
   }
   S("kill",!!f.boss,g.combo);
-  if(f.boss){ buzz([60,40,90]); bossCut(f,"out"); }
+  if(f.boss){ buzz([60,40,90]); bossCut(f,"out"); hfx(g,"gold",f.x,f.y,190,.35); }
 }
 
 /* ── 갱신 ────────────────────────────────────────────────────── */
@@ -7182,7 +7273,7 @@ function step(g,dt){
           S("hit");
         }
       }
-      else if(P.inv<=0 && !(f.enterT>0) && hurtPlayer(g,f.dmg*(f.hushDmg||1),P.x-f.x,P.y-f.y,7)) return;
+      else if(P.inv<=0 && !(f.enterT>0) && (shoveP(g,f), hurtPlayer(g,f.dmg*(f.hushDmg||1),P.x-f.x,P.y-f.y,7*(f.bld?f.bld.shove:1)))) return;
     }
   }
   // 적끼리 겹침 완화 — 뭉쳐서 한 덩어리로 보이는 걸 막는다
@@ -7353,6 +7444,7 @@ function step(g,dt){
   // 시체 — 쓰러지는 동작이 끝나면 서서히 사라진다
   for(let i=g.bodies.length-1;i>=0;i--){
     const bd=g.bodies[i]; bd.t+=dt;
+    if(bd.vx!==undefined && bd.t<0.32){ const k=1-bd.t/0.32; bd.x+=bd.vx*dt*k; bd.y+=bd.vy*dt*k; }   // 작은 몸 — 튕겨 날아가다 멈춘다
     if(bd.t>bd.life) g.bodies.splice(i,1);
   }
   // 이펙트
@@ -7394,6 +7486,7 @@ const COMBO_MARKS=[[100,"100연속 — 손이 풀렸다"],[200,"200연속 — �
 const LV_TIER = lv => lv%10===0 ? 2 : lv%5===0 ? 1 : 0;
 const LV_WAIT = [0.26, 0.48, 0.72];
 function levelBurst(g){
+  hfx(g,"gold",g.P.x,g.P.y,130);
   const P=g.P, lv=g.lv, tier=LV_TIER(lv);
   const grow = 1 + Math.min(1, (lv-1)/18) * 0.7;     // 레벨이 오를수록 굵어진다
   const gold="#f5c451", warm="#ffd978";
@@ -7477,7 +7570,17 @@ function revive(g){
    - 끝까지 보지 않으면(보상 콜백 없음) 이어하기 없음
    - 광고 중엔 판이 서 있고(g.paused) 소리도 멈춘다
    광고는 판을 시작할 때 미리 받아 둔다(요청만, 재생 아님). 초기화 실패는 조용히 무시한다. */
-const AD={ unit:"ca-app-pub-6236741252322658/2302907231", init:false, ready:false, lst:false, busy:false, earned:false, done:null };
+/* 261201 자기 클릭(무효 트래픽) 방지 — 시험 환경에서는 실광고 단위를 절대 부르지 않는다.
+   시험 모드: 에뮬레이터(UA 의 sdk_gphone 등) · 실기 QA 표시(localStorage jeongsi.adsTest = "1").
+   시험 모드에서는 구글 공식 테스트 광고 단위 + initializeForTesting(클릭해도 수익·무효 트래픽에 안 잡힌다). */
+function adTestMode(){
+  try{ if(/sdk_gphone|Android SDK built for|Emulator|generic_x86|google_sdk/i.test(navigator.userAgent||"")) return true;
+       if(localStorage.getItem("jeongsi.adsTest")==="1") return true; }catch(e){}
+  return false;
+}
+const AD_TEST={ rewarded:"ca-app-pub-3940256099942544/5224354917", interstitial:"ca-app-pub-3940256099942544/1033173712", banner:"ca-app-pub-3940256099942544/9214589741" };
+function adUnit(real,kind){ return adTestMode() ? AD_TEST[kind] : real; }
+const AD={ unit:adUnit("ca-app-pub-6236741252322658/2302907231","rewarded"), init:false, ready:false, lst:false, busy:false, earned:false, done:null };
 function adPlugin(){
   try{ const C=window.Capacitor;
     if(!(C&&C.isNativePlatform&&C.isNativePlatform())) return null;
@@ -7486,7 +7589,7 @@ function adPlugin(){
 async function adEnsureInit(A){
   if(AD.init) return true;
   try{
-    await A.initialize({ tagForChildDirectedTreatment:false });   // 광고 등급 상한은 코드가 아니라 AdMob 계정 설정(MA + 민감 카테고리 차단)으로 관리
+    await A.initialize({ tagForChildDirectedTreatment:false, initializeForTesting:adTestMode() });   // 광고 등급 상한은 코드가 아니라 AdMob 계정 설정(MA + 민감 카테고리 차단)으로 관리
     AD.init=true; return true;
   }catch(e){ return false; }
 }
@@ -7509,7 +7612,7 @@ async function adPrep(){
 }
 /* 261106 수익 — 전면 광고(판 사이). 결과 화면에서 「다시 출근·처음으로」를 누를 때만, 판 2개마다 최대 1번.
    설치 후 첫 판 끝·광고(보상형 포함) 뒤 90초 안·이번 판에 보상형을 본 판은 없음. 준비 안 됐거나 실패하면 기다리게 하지 않고 바로 넘어간다 */
-const ITL={ unit:"ca-app-pub-6236741252322658/4349817196", ready:false, at:0, lst:false, busy:false, done:null, shown:false };
+const ITL={ unit:adUnit("ca-app-pub-6236741252322658/4349817196","interstitial"), ready:false, at:0, lst:false, busy:false, done:null, shown:false };
 function itlState(){ SAVE.itl=SAVE.itl||{}; return SAVE.itl; }
 function itlMarkAd(){ itlState().last=Date.now(); writeSave(SAVE); }
 function itlShouldShow(o,now,sawAd){
@@ -7731,6 +7834,12 @@ function renderQuitAsk(g){
 /* 플레이어 피격 — 접촉·돌진·충격파가 전부 여기로 온다.
    제도(이어폰 = 무적 시간, 주 52시간 = 17시 이후 피해 감소)가 규칙을 바꾸는 자리라 한 곳에 둔다.
    쓰러졌으면 true. */
+/* 261201 뚱뚱한 적은 부딪히면 주인공을 밀쳐낸다(몸무게) — 체형 shove 가 1보다 클 때만, 맞는 순간 한 번 */
+function shoveP(g,f){
+  const s=f.bld?f.bld.shove:1; if(s<=1) return;
+  const P=g.P, dx=P.x-f.x, dy=P.y-f.y, d=Math.hypot(dx,dy)||1, k=16*(s-1);
+  P.x+=dx/d*k; P.y+=dy/d*k;
+}
 function hurtPlayer(g,dmg,kx,ky,power){
   const P=g.P;
   const late = hourOf(g.t)>=17 ? (P.late||1) : 1;
@@ -7957,23 +8066,27 @@ function bodyScale(g2, kind, size, ox, oy, fn){
 }
 const FRAMES={ walk:12, hit:4, die:8, attack:4, idle:1 };   // 261130 걷기 12칸 — 실제 걸음 곡선이 8칸이면 디딤·들림이 뭉개진다
 const BAKE=2;
+const BAKE_CAP=900;   // 261201 구운 그림 최대 개수(한 장 약 0.1MB)
 const _cache=new Map();
-function baked(kind,size,action,fi){
-  const key=kind+"|"+size+"|"+action+"|"+fi;
-  if(_cache.has(key)) return _cache.get(key);
+function baked(kind,size,action,fi,bld){
+  const key=kind+"|"+size+"|"+action+"|"+fi+(bld?"|"+bld.id:"");
+  const hit=_cache.get(key); if(hit!==undefined) return hit;
+  /* 261201 체형이 붙으면 그림 가짓수가 몇 배가 된다 — 폰 메모리를 지키려고 오래 안 쓴 것부터 버린다(체형 없는 기본 그림은 안 버린다) */
+  if(bld && _cache.size>BAKE_CAP){ for(const k of _cache.keys()){ if(k.split("|").length>4){ _cache.delete(k); break; } } }
   const R=window.SPRITES_RANK, SP=window.SPRITES;
   const fn=(R&&R[kind])||(SP&&SP.foes&&SP.foes[kind]);
   if(!fn){ _cache.set(key,null); return null; }
   /* 여백 — 주인공은 빛이 번질 자리가, 큰 체형은 늘어날 자리가 더 든다 */
   const B=BODY[kind]||[1,1];
-  const pad=Math.ceil(size*(kind==="hero"?0.74:0.62)*Math.max(1,B[0],B[1]));
+  const pad=Math.ceil(size*(kind==="hero"?0.74:0.62)*Math.max(1,B[0],B[1])*(bld?Math.max(1,bld.h,1+(bld.tw-1)*0.6+bld.belly*0.08,bld.head*0.95):1));   // 체형만큼만 — 넉넉히 잡으면 캔버스 넓이가 곱으로 커져 420명에서 프레임이 떨어졌다
   const c=document.createElement("canvas");
   c.width=c.height=Math.ceil(pad*2*BAKE);
   const x=c.getContext("2d");
   x.scale(BAKE,BAKE);
   const n=FRAMES[action]||1;
-  try{ bodyScale(x,kind,size,pad,pad,
-                 ()=>fn(x,pad,pad,size,{a:action,p:n>1?fi/n:0,t:0})); }
+  const draw=()=>bodyScale(x,kind,size,pad,pad,
+                 ()=>fn(x,pad,pad,size,{a:action,p:n>1?fi/n:0,t:0}));
+  try{ if(bld&&window.SPRITE_BUILD) window.SPRITE_BUILD(bld,draw); else draw(); }
   catch(e){ _cache.set(key,null); return null; }
   /* ── 외곽선 ──────────────────────────────────────────────────
      어두운 바닥 위에 어두운 정장이 서 있으면 형체가 배경에 먹힌다.
@@ -8022,7 +8135,7 @@ function baked(kind,size,action,fi){
   _cache.set(key,c);
   return c;
 }
-function blit(g2,kind,size,action,p,x,y){
+function blit(g2,kind,size,action,p,x,y,bld){
   /* 산 스프라이트 시트가 있으면 그것부터. 가로로 8프레임을 기대한다 */
   const sheet=asset(kind==="hero"?"hero":"foe-"+kind);
   if(sheet){
@@ -8037,7 +8150,7 @@ function blit(g2,kind,size,action,p,x,y){
   }
   const n=FRAMES[action]||1;
   const fi=n>1 ? clamp(Math.floor(p*n),0,n-1) : 0;
-  const c=baked(kind,size,action,fi);
+  const c=baked(kind,size,action,fi,bld);
   if(!c) return false;
   g2.drawImage(c, x-c._pad, y-c._pad, c._pad*2, c._pad*2);
   return true;
@@ -8105,7 +8218,7 @@ function drawFoe(g,f,sx,sy){
   if(f.face>0) ctx.scale(-1,1);
   const ps=poseOf(f,g);
   /* 구운 게 없으면 직접 그린다 — 체형은 양쪽에 똑같이 걸어야 어긋나지 않는다 */
-  if(!blit(ctx,f.kind,size,ps.a,ps.p,0,0) && fn)
+  if(!blit(ctx,f.kind,size,ps.a,ps.p,0,0,f.bld) && fn)
     bodyScale(ctx,f.kind,size,0,0,()=>fn(ctx,0,0,size,ps));
   ctx.restore();
   if(f.hit>0){                           // 얇은 링만 — 흰 덩어리로 얼굴을 지우지 않는다
@@ -8874,9 +8987,9 @@ function drawWorld(g){
     ctx.translate(sx,sy);
     if(bd.face>0) ctx.scale(-1,1);
     const sz=bd.boss?76:52;
-    if(!blit(ctx,bd.kind,sz,"die",pr,0,0)){
+    if(!blit(ctx,bd.kind,sz,"die",pr,0,0,bd.bld)){
       ctx.rotate(pr*1.35); ctx.globalAlpha*=0.75;
-      blit(ctx,bd.kind,sz,"idle",0,0,0);
+      blit(ctx,bd.kind,sz,"idle",0,0,0,bd.bld);
     }
     ctx.restore();
   }
@@ -8995,6 +9108,20 @@ function drawWorld(g){
       ctx.globalAlpha=1; }
     else if(e.type==="quit"){
       ctx.fillStyle="rgba(245,196,81,"+(a*.5)+")"; ctx.fillRect(0,0,VWz,VHz); }
+    else if(e.type==="hfx"){
+      const im=asset("fx-"+e.k); if(!im) continue;
+      const n=12, fi=Math.min(n-1,Math.floor(e.t/e.life*n)), cw=im.naturalWidth/4;
+      ctx.save(); ctx.globalCompositeOperation="lighter"; ctx.globalAlpha=(fi>=n-3?(n-fi)/3:1)*0.72;   // 캐릭터가 비쳐 보이게
+      ctx.drawImage(im,(fi%4)*cw,Math.floor(fi/4)*cw,cw,cw,X(e.x)-e.s/2,Y(e.y)-e.s/2,e.s,e.s);
+      ctx.restore(); }
+    else if(e.type==="ring"){
+      /* 261201 고리 — 처음 넣을 때부터 그리는 쪽이 없어 23곳(문 열림·문 통과·보스 등장/처치·연차·무기 반응…)이 화면에 안 나왔다.
+         퍼지며 얇아지고 0.5초에 사라진다. 적이 몰렸을 땐 작은 고리(무기 반응 등)는 건너뛴다 — 화면이 안 읽힌다 */
+      if(busy && e.r1<110) continue;
+      const u=e.t/.5; if(u>1) continue;
+      const ease=1-Math.pow(1-u,2.4), rad=e.r0+(e.r1-e.r0)*ease, al=(1-u)*(1-u);
+      ctx.save(); ctx.strokeStyle=e.c; ctx.globalAlpha=al*.8; ctx.lineWidth=(e.r1>=200?5:3.2)*(1-u*.7)+0.8;
+      ctx.beginPath(); ctx.arc(X(e.x),Y(e.y),Math.max(1,rad),0,7); ctx.stroke(); ctx.restore(); }
     else if(e.type==="lvring"){
       /* 레벨업 고리 — 굵게 시작해 얇아지며 퍼진다. dl 만큼 늦게 출발해
          여러 겹이 차례로 번진다(한꺼번에 나가면 한 겹으로 보인다) */
@@ -11164,13 +11291,9 @@ function renderEnd(g){
     <button class="ghost" id="toShare" style="font-size:13px;padding:11px">${T("오늘 한 장 남기기")}</button>
     <button class="ghost" id="toHome" style="font-size:13px;padding:11px">${T("처음으로")}</button>
     </div>
-    ${PORTAL?"":`<div class="xpromo" style="margin-top:10px;font-size:12px;color:var(--mute,#8a8f9c);text-align:center">${T("앰지커머스의 다른 게임")}
-      <a href="https://play.google.com/store/apps/details?id=com.mgcommerce.cheonki&referrer=utm_source%3Djeongsi%26utm_medium%3Dcrosspromo" style="color:var(--accent);text-decoration:none;padding:6px 8px;display:inline-block">${T("천기누설")}</a>
-      <a href="https://play.google.com/store/apps/details?id=com.mgcommerce.fusionace&referrer=utm_source%3Djeongsi%26utm_medium%3Dcrosspromo" style="color:var(--accent);text-decoration:none;padding:6px 8px;display:inline-block">FUSION ACE</a>
-      <a href="https://play.google.com/store/apps/details?id=com.mgcommerce.dokkaebi&referrer=utm_source%3Djeongsi%26utm_medium%3Dcrosspromo" style="color:var(--accent);text-decoration:none;padding:6px 8px;display:inline-block">${T("도깨비 여행")}</a>
-      <a href="https://play.google.com/store/apps/details?id=com.mgcommerce.robotssireum&referrer=utm_source%3Djeongsi%26utm_medium%3Dcrosspromo" style="color:var(--accent);text-decoration:none;padding:6px 8px;display:inline-block">${T("로봇씨름")}</a>
-      <a href="https://play.google.com/store/apps/details?id=com.mgcommerce.donggeul&referrer=utm_source%3Djeongsi%26utm_medium%3Dcrosspromo" style="color:var(--accent);text-decoration:none;padding:6px 8px;display:inline-block">${T("동글분식")}</a></div>`}`);
+    ${PORTAL?"":`<div id="xpSlot"></div>`}`);
   $("#again").onclick=()=>{ S("select"); adBreak(g,()=>start(myGrudge())); };
+  if(!PORTAL){ try{ const xs=$("#xpSlot"); if(xs && window.XP) window.XP.mount(xs); }catch(e){} }
   { const ab=$("#adBonus"); if(ab) ab.onclick=()=>{
       if(AD.busy || ab.dataset.done) return;
       S("select"); ab.disabled=true;
@@ -11246,7 +11369,7 @@ function resize(){
   VW=window.innerWidth; VH=window.innerHeight;
   cv.width=Math.round(VW*DPR); cv.height=Math.round(VH*DPR);
   ctx.setTransform(DPR,0,0,DPR,0,0);
-  ZOOM=calcZoom();
+  ZOOM=calcZoom(); SZ=Math.min(ZOOM, clamp(Math.min(VW,VH)/540, 0.85, 1.8));   // 세로 폰에서 화면을 당겨도 적은 예전 거리에서 나온다(난이도 불변)
   if(!G) lobbyBackdrop();          // 로비에서 창 크기가 바뀌면 다시 깔아야 한다
 }
 function start(grudge, seed){
@@ -11692,7 +11815,7 @@ var CKN = (function () {
 
 /* 261117 정시 퇴근 설정 — 배너는 로비·결과 화면(판이 없거나 끝난 뒤 카드가 떠 있을 때)만 */
 CKB.setup({
-  unit: 'ca-app-pub-6236741252322658/4962950893',   // jeongsi_banner
+  unit: adUnit('ca-app-pub-6236741252322658/4962950893','banner'),   // jeongsi_banner (시험 모드면 테스트 단위)
   ensureInit: function(A){ return adEnsureInit(A); },
   noAds: function(){ return noAds(); },
   want: function(){ var ov=document.getElementById('ov'); return (!G || G.over) && !!ov && ov.classList.contains('on'); },
@@ -11731,5 +11854,6 @@ CKN.setup({
   onChange: function(){ try { if (window.__jsNotiBtn) window.__jsNotiBtn(); } catch(e) {} }
 });
 </script>
+
 </body>
 </html>

@@ -187,3 +187,9 @@ pyftsubset GothicA1-Regular.ttf --text-file=chars.txt --flavor=woff2 \
 | [@capacitor-community/admob](https://github.com/capacitor-community/admob) 8.1.0 | MIT | 「광고 보고 이어하기」 보상형 광고(Google AdMob) 연결. 앱에서만 쓰이며 이용자가 직접 고를 때만 광고가 재생된다 |
 
 MIT 라이선스: Copyright (c) 2019 Capacitor Community 외 기여자. 소프트웨어를 사용·복사·수정·배포할 수 있으며, 위 저작권 표시와 라이선스 전문(저장소 `LICENSE`)을 함께 둔다. 소프트웨어는 어떤 보증도 없이 「있는 그대로」 제공된다.
+
+## 261201 정시 1.6 — 체형 쓰러짐 소리·큰 순간 효과
+- `sfx/dropHeavy.ogg` — Kenney Impact Sounds › impactSoft_heavy_002 (CC0). 1.4kHz 저역통과·0.88배 낮춤, 최고 −10dB, 모노 Vorbis.
+- `sfx/dropLight.ogg` — Kenney Impact Sounds › impactGeneric_light_001 (CC0). 500Hz 고역통과·1.15배 높임, 최고 −12dB, 모노 Vorbis.
+- `img/fx-gold.webp` — Hovl Studio AAA Projectiles Vol 1 › Hit 25 orange explosion(Unity Asset Store 표준 EULA, 구매)을 AssetBake_cheonki 에서 구운 프레임을 밝기만 남겨 노랑·흰 심지로 다시 칠한 12칸 시트(원본 미포함).
+- `img/fx-blue.webp` — Hovl Studio RPG VFX Bundle › Hyperdymension circle(같은 EULA)을 같은 방식으로 파랑으로 다시 칠한 12칸 시트.

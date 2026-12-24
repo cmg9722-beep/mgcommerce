@@ -1,0 +1,7 @@
+동글분식 효과 그림 라이선스 장부 (2026-11-30)
+게임에는 아래 원본을 밝은 바탕용 금빛 시트(webp)로 변환한 파일만 들어 있다. 원본은 재배포하지 않는다.
+원본: Hovl Studio "RPG VFX Bundle"(Unity Asset Store, 표준 EULA — 구매 라이선스, 게임에 포함해 배포 가능·원본 단독 재배포 금지)
+굽기: D:\UnityProjects\AssetBake_cheonki (Out\cand_sun, Out\ult_taeguk) / 변환: tools/fx_convert.py
+
+fx_swirl.webp ← Magic circle sun(cand_sun) 프레임 6~22 짝수, 금색 두 단계로 다시 칠함 — 3연쇄 이상
+fx_ring.webp  ← ult_taeguk 마지막 프레임의 바깥 궤도 고리만(가운데 무늬 지움) — 큰 요리·목표 완성·주문 완료
