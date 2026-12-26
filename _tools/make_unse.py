@@ -50,7 +50,7 @@ tp=open(R+'/_tools/unse_template.html',encoding='utf-8').read()
 def page(path,f,title,desc,ogt,ogd,ogi,robots):
     h=tp
     for k,v in dict(TITLE=title,DESC=desc,URL='https://mgcommerce.net'+path,OGT=ogt,OGD=ogd,OGI=ogi,ROBOTS=robots,F=str(f),DATA=json.dumps(T,ensure_ascii=False),ZDATA=json.dumps(Z,ensure_ascii=False),
-      GRID=''.join(f'<img src="/unse/img/t{i}.jpg" width="180" height="180" alt="{d[0]}">' for i,d in enumerate(D)),TTI=''.join(f'<p><b>{n}</b> {t}</p>' for n,_,t in Zs)).items(): h=h.replace('@@'+k+'@@',v)
+      GRID=''.join(f'<img src="/unse/img/t{i}.jpg" width="180" height="180" alt="{d[0]}">' for i,d in enumerate(D)),TTI=''.join(f'<p><a style="color:#ffd27a" href="/unse/{e}/"><b>{n} 운세 자세히</b></a><br>{t}</p>' for (n,_,t),e in zip(Zs,'rat ox tiger rabbit dragon snake horse sheep monkey rooster dog pig'.split()))).items(): h=h.replace('@@'+k+'@@',v)
     os.makedirs(R+path,exist_ok=True); open(R+path+'index.html','w',encoding='utf-8',newline='\n').write(h)
 page('/unse/',-1,'2027년 무료 신년운세 — 나의 수호신수 찾기 (정미년 띠별·월별 운세)','생일만 넣으면 2027년 정미년 나의 수호신수와 재물운·연애운·일운, 월별 흐름이 바로 나옵니다. 가입 없는 무료 신년운세, 친구와 궁합도 볼 수 있습니다.','2027년 나의 수호신수는?','생일만 넣으면 바로 나오는 무료 신년운세. 친구와 궁합 점수까지','og.jpg','')
 for i,d in enumerate(D):
