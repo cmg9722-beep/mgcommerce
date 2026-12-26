@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@</title>
+<meta name="description" content="@@DESC@@">
+@@ROBOTS@@<link rel="canonical" href="https://mgcommerce.net/unse/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="@@URL@@">
+<meta property="og:title" content="@@OGT@@">
+<meta property="og:description" content="@@OGD@@">
+<meta property="og:image" content="https://mgcommerce.net/unse/img/@@OGI@@">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0a14">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0d0a14;color:#f3ecdf;font:16px/1.7 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
+.w{max-width:480px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:29px;line-height:1.35;text-align:center;color:#ffe2a0}
+h2{font-size:19px;color:#ffd27a;margin:0 0 8px}
+.sub{text-align:center;color:#c9bda8;margin:8px 0 16px}
+.g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 18px}
+.g img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #3b2f4a}
+.c{background:#191324;border:1px solid #3b2f4a;border-radius:18px;padding:18px;margin:0 0 14px}
+.r{display:flex;gap:8px}
+select{flex:1;min-width:0;height:54px;font-size:17px;background:#0d0a14;color:#fff;border:1px solid #6b5680;border-radius:12px;padding:0 8px}
+button,.b{display:block;width:100%;min-height:56px;border:0;border-radius:14px;font-family:inherit;font-weight:700;font-size:18px;line-height:1.3;padding:15px 12px;margin-top:12px;text-align:center;text-decoration:none;cursor:pointer;color:#241600;background:linear-gradient(#ffe08a,#f0a52e)}
+.k{background:#fee500;color:#191600}.p{background:#1f8a54;color:#fff}.s{background:#2b2238;color:#f3ecdf}
+.n{font-size:13px;color:#a79bb0;margin-top:10px;text-align:center}
+.hero{position:relative;text-align:center;padding:0;overflow:hidden}
+.hero img{width:100%;display:block}.hero div{padding:14px 18px 20px}
+.nm{font-size:33px;font-weight:800;color:#ffe2a0;line-height:1.3}.tag{color:#ffb86b;font-weight:700}
+.sc{display:flex;align-items:center;gap:10px;margin:9px 0}.sc b{width:48px}.sc i{flex:1;height:12px;background:#0d0a14;border-radius:6px;overflow:hidden}.sc i u{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#f0a52e,#ff5c4d)}.sc span{width:44px;text-align:right;font-weight:700}
+.m{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;font-size:15px}.m b{color:#ffd27a}.m .t{color:#8effb5}.m .d{color:#ff9d8f}
+.big{font-size:54px;font-weight:800;text-align:center;color:#ff8f6b;line-height:1.2}
+.fr{display:none;text-align:center;border-color:#ffb86b}.fr img{width:120px;border-radius:50%}
+#res{display:none}details p{margin:6px 0 10px}summary{cursor:pointer;padding:7px 0;color:#ffd27a;font-weight:700}
+footer{font-size:12px;color:#8d8197;text-align:center;margin-top:24px}footer a{color:#b9accb}
+</style>
+</head>
+<body><div class="w">
+<div class="c fr" id="fr"><img id="fi" alt=""><p style="margin-top:8px"><b id="ft"></b><br>내 수호신수와 궁합은 몇 점일까요?</p></div>
+<div id="in">
+<h1>2027년, 나를 지키는<br>수호신수는?</h1>
+<p class="sub">생일만 넣으면 바로 나오는 무료 신년운세</p>
+<div class="g">@@GRID@@</div>
+<div class="c">
+<div class="r"><select id="y" aria-label="태어난 해"></select><select id="mo" aria-label="월"></select><select id="d" aria-label="일"></select></div>
+<button id="go">내 수호신수 보기</button>
+<p class="n">양력 생일로 골라 주세요. 가입 없음, 생일은 저장하거나 보내지 않습니다.</p>
+</div>
+</div>
+<div id="res">
+<div class="c hero"><img id="ri" alt=""><div><p class="tag">2027년 나의 수호신수</p><p class="nm" id="rn"></p><p id="rt"></p></div></div>
+<div class="c" id="mc" style="display:none"><h2 style="text-align:center">친구와 나의 궁합</h2><p class="big" id="ms"></p><p style="text-align:center" id="mt"></p></div>
+<button class="k" id="sh">친구에게 보내기 (궁합 점수가 나와요)</button>
+<button class="s" id="sv">결과 그림 저장</button>
+<div class="c" style="margin-top:14px"><h2>2027년 총운</h2><p id="ov"></p><div id="sc" style="margin-top:12px"></div></div>
+<div class="c" style="text-align:center"><h2 id="gh"></h2><p>내 오행의 힘으로 요괴를 봉인하는 퍼즐 게임 <b>천기누설</b>에서는 이 신수들이 보스로 나옵니다. 같은 오행 셋을 맞춰 이겨 보세요.</p><a class="b p" id="pl" rel="noopener">천기누설 무료로 받기 (구글 플레이)</a></div>
+<div class="c"><h2>재물운</h2><p id="o1"></p></div>
+<div class="c"><h2>연애·사람운</h2><p id="o2"></p></div>
+<div class="c"><h2>일·공부운</h2><p id="o3"></p></div>
+<div class="c"><h2 id="zt"></h2><p id="zz"></p></div>
+<div class="c"><h2>월별 흐름</h2><div class="m" id="mm"></div></div>
+<button class="s" id="ag">다른 생일로 다시 보기</button>
+</div>
+<div class="c" style="margin-top:26px"><h2>2027년 정미년은 어떤 해?</h2><p>2027년은 정미년(丁未年), 붉은 양의 해입니다. 하늘의 기운은 촛불 같은 불(丁), 땅의 기운은 한여름의 마른 흙(未)입니다. 사주에서는 태어난 날의 하늘 글자(일간)가 이 두 기운과 어떻게 만나는지로 한 해의 흐름을 봅니다.</p>
+<details><summary>2027년 삼재띠는?</summary><p>돼지띠·토끼띠·양띠입니다. 2025년에 들어온 삼재가 나가는 마지막 해(날삼재)입니다.</p></details>
+<details><summary>띠별 2027년 한 줄 운세</summary>@@TTI@@</details>
+<details><summary>어떻게 계산하나요?</summary><p>양력 생일을 60갑자로 바꿔 태어난 날의 일간과 띠를 구하고, 정미년의 두 글자와의 관계(십신·합충)로 풀이합니다. 띠는 입춘(2월 4일)을 기준으로 나눕니다. 재미로 보는 운세이니 중요한 결정은 따로 판단해 주세요.</p></details></div>
+<footer>그림은 게임 천기누설의 캐릭터이며 AI로 제작했습니다.<br><a href="/games/cheonki/">천기누설 소개</a> · <a href="/cheonki.html">개인정보처리방침</a> · <a href="mailto:contact@mgcommerce.net">문의</a><br>앰지커머스(MG Commerce) · 사업자등록번호 635-55-01028</footer>
+</div>
+<script>
+var F=@@F@@,T=@@DATA@@,Z=@@ZDATA@@;
+var $=function(i){return document.getElementById(i)},me=null;
+var EL=[0,0,1,1,2,2,3,3,4,4],EN=['나무','불','흙','쇠','물'],BE=[4,2,0,0,2,1,1,2,3,3,2,4],BY=[1,1,0,1,0,0,1,1,0,1,0,0]; /* 지지 본기의 오행·음양(0 양,1 음) */
+BY=[1,1,0,1,0,0,1,1,0,1,0,0];
+function rel(d,e,y){var r=(e-EL[d]+5)%5,s=(d%2)===y;return r*2+(s?0:1)} /* 0비견1겁재2식신3상관4편재5정재6편관7정관8편인9정인 */
+var RS=[66,58,86,70,82,90,56,84,64,88];
+var RT=['내 힘으로 밀고 가는 달','나눠 쓰면 이득, 욕심은 금물','먹을 복, 만들 복이 들어오는 달','말이 앞서기 쉬운 달, 한 박자 쉬기','뜻밖의 기회가 오가는 달','꾸준히 한 일이 돈이 되는 달','부담이 커지는 달, 쉬는 날 먼저 잡기','인정받고 자리가 잡히는 달','생각이 많은 달, 공부에는 좋음','도와주는 사람이 나타나는 달'];
+function jdn(y,m,d){return Math.floor(Date.UTC(y,m-1,d)/864e5)+2440588}
+function calc(y,m,d){var x=(jdn(y,m,d)+49)%60,yy=(m<2||(m==2&&d<4))?y-1:y;return{s:x%10,b:x%12,z:((yy-4)%12+12)%12}}
+function cl(v){return Math.max(41,Math.min(98,Math.round(v)))}
+function months(s){var a=[];for(var i=0;i<12;i++){var st=(8+i)%10,br=(2+i)%12;var v=RS[rel(s,EL[st],st%2)]*.6+RS[rel(s,BE[br],BY[br])]*.4;a.push({m:i<11?(i+2)+'월':'1월',v:v,t:RT[rel(s,EL[st],st%2)]})}return a}
+var HAP=[5,6,7,8,9,0,1,2,3,4];
+function match(a,b){if(HAP[a]===b)return[97,'하늘이 맺어 준 천간합! 만나면 서로 부족한 곳이 채워지는 사이입니다.'];var r=(EL[b]-EL[a]+5)%5;
+if(r===0)return a===b?[84,'같은 수호신수! 말하지 않아도 통하지만 고집도 똑같습니다.']:[80,'같은 기운을 가진 사이. 편하지만 가끔 경쟁이 붙습니다.'];
+if(r===1)return[90,'내가 친구를 키워 주는 사이. 고맙다는 말만 있으면 오래갑니다.'];if(r===4)return[92,'친구가 나를 도와주는 사이. 힘들 때 먼저 떠오르는 사람입니다.'];
+return a%2===b%2?[61,'부딪히며 크는 사이. 둘이 뭉치면 의외로 가장 강합니다.']:[72,'밀고 당기는 사이. 서로 다른 점이 매력입니다.']}
+function img(i){return '/unse/img/g'+i+'.jpg'}
+(function(){var y=$('y'),h='<option value="">년</option>';for(var i=2026;i>=1930;i--)h+='<option value="'+i+'">'+i+'년</option>';y.innerHTML=h;h='<option value="">월</option>';for(i=1;i<13;i++)h+='<option value="'+i+'">'+i+'월</option>';$('mo').innerHTML=h;
+function days(){var v=$('d').value,n=new Date(+$('y').value||2000,+$('mo').value||1,0).getDate(),q='<option value="">일</option>';for(var i=1;i<=n;i++)q+='<option value="'+i+'">'+i+'일</option>';$('d').innerHTML=q;if(v&&v<=n)$('d').value=v}
+days();y.onchange=$('mo').onchange=days;
+if(F>=0){$('fr').style.display='block';$('fi').src=img(F);$('ft').textContent='친구의 2027 수호신수는 '+T[F].n+'!'}})();
+$('go').onclick=function(){var y=+$('y').value,m=+$('mo').value,d=+$('d').value;if(!y||!m||!d){alert('태어난 해, 월, 일을 모두 골라 주세요.');return}
+me=calc(y,m,d);var t=T[me.s],z=Z[me.z];$('ri').src=img(me.s);$('ri').alt=t.n;$('rn').textContent=t.n;$('rt').textContent=t.tag;$('ov').textContent=t.o;$('o1').textContent=t.a;$('o2').textContent=t.l;$('o3').textContent=t.w;
+$('zt').textContent=z.n+'의 2027년';$('zz').textContent=z.t;var j=(me.b*7+me.s*3)%7-3;
+me.sc=[['재물',cl(t.s[0]+z.v+j)],['사람',cl(t.s[1]+z.v-j)],['일',cl(t.s[2]+z.v+(me.b%5)-2)],['활력',cl(t.s[3]+z.v-(me.b%4)+1)]];
+$('sc').innerHTML=me.sc.map(function(a){return'<div class="sc"><b>'+a[0]+'</b><i><u style="width:'+a[1]+'%"></u></i><span>'+a[1]+'점</span></div>'}).join('');
+var ms=months(me.s),o=ms.slice().sort(function(a,b){return b.v-a.v}),hi=o[0].v,lo=o[11].v;
+$('mm').innerHTML=ms.map(function(a){var c=a.v===hi?' class="t"':a.v===lo?' class="d"':'';return'<b>'+a.m+'</b><span'+c+'>'+a.t+(a.v===hi?' (최고)':a.v===lo?' (조심)':'')+'</span>'}).join('')+'<b></b><span class="n" style="text-align:left">1월은 2028년 1월입니다.</span>';
+if(F>=0){var q=match(me.s,F);$('mc').style.display='block';$('ms').textContent=q[0]+'점';$('mt').textContent='나 '+t.n+' × 친구 '+T[F].n+'. '+q[1]}
+$('gh').textContent=t.n+', 게임에서 만나 보기';$('fr').style.display='none';$('in').style.display='none';$('res').style.display='block';scrollTo(0,0)};
+$('ag').onclick=function(){$('res').style.display='none';$('in').style.display='block';if(F>=0)$('fr').style.display='block';scrollTo(0,0)};
+$('pl').href='https://play.google.com/store/apps/details?id=com.mgcommerce.cheonki&referrer='+encodeURIComponent('utm_source=unse2027&utm_medium='+(F>=0?'friend':'direct')+'&utm_campaign=ck_unse');
+$('sh').onclick=function(){var u='https://mgcommerce.net/unse/'+me.s+'/',x='내 2027 수호신수는 '+T[me.s].n+'! 너는 뭐야? 궁합도 나와';
+if(navigator.share){navigator.share({title:'2027 나의 수호신수',text:x,url:u}).catch(function(){});return}
+var s=x+'\n'+u;function ok(){alert('복사했습니다. 카톡 대화창에 붙여넣어 주세요.')}
+function old(){var a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();var k=false;try{k=document.execCommand('copy')}catch(e){}a.remove();k?ok():prompt('아래 주소를 복사해 주세요.',u)}
+navigator.clipboard?navigator.clipboard.writeText(s).then(ok,old):old()};
+$('sv').onclick=function(){var c=document.createElement('canvas');c.width=1080;c.height=1350;var g=c.getContext('2d'),im=new Image();im.onload=function(){g.fillStyle='#0d0a14';g.fillRect(0,0,1080,1350);g.drawImage(im,140,90,800,800);
+var gr=g.createLinearGradient(0,700,0,890);gr.addColorStop(0,'rgba(13,10,20,0)');gr.addColorStop(1,'#0d0a14');g.fillStyle=gr;g.fillRect(0,700,1080,190);g.textAlign='center';var f='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+g.fillStyle='#ffb86b';g.font='700 46px '+f;g.fillText('2027년 나의 수호신수',540,80);g.fillStyle='#ffe2a0';g.font='800 104px '+f;g.fillText(T[me.s].n,540,940);g.fillStyle='#f3ecdf';g.font='40px '+f;g.fillText(T[me.s].tag,540,1010);
+me.sc.forEach(function(a,i){var x=165+i*250;g.fillStyle='#c9bda8';g.font='38px '+f;g.fillText(a[0],x,1100);g.fillStyle='#ff8f6b';g.font='800 72px '+f;g.fillText(a[1],x,1180)});
+g.fillStyle='#ffe2a0';g.font='700 42px '+f;g.fillText('너의 수호신수는?  mgcommerce.net/unse',540,1290);
+c.toBlob(function(b){var fl;try{fl=new File([b],'2027_수호신수.jpg',{type:'image/jpeg'})}catch(e){}
+if(fl&&navigator.canShare&&navigator.canShare({files:[fl]})){navigator.share({files:[fl]}).catch(function(){});return}
+var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='2027_수호신수.jpg';a.click()},'image/jpeg',.9)};im.src=img(me.s)};
+</script>
+</body></html>
