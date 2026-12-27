@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <link rel="icon" href="data:,">
-<title>🌌 천기누설 天機漏洩 v20.0 — 하늘이 숨긴 운명을 폭로하라</title>
+<title>🌌 천기누설 天機漏洩 v20.0.1 — 하늘이 숨긴 운명을 폭로하라</title>
 <style>
 /* v14.1 — 구글 폰트 외부 요청 제거 (QA m-12). 앱이 켜질 때마다 fonts.googleapis.com 에
    요청이 나가 데이터 안전 「수집 없음」·오프라인과 어긋났다. Noto Sans KR 는 안드로이드
@@ -3263,6 +3263,8 @@ var I18N_EN = {
 "같은 색 3개 맞춰서 보스를 잡아라!":"Match 3 of a color to take down bosses!",
 "같은 색 타일 3개를 일렬로 만들어보세요":"Line up 3 tiles of the same color",
 "개인정보처리방침":"Privacy Policy",
+"음악: 국립국악원 국악 디지털 음원 (공공누리 제1유형, 편곡)":"Music: National Gugak Center digital sound sources (KOGL Type 1), arranged",
+"대금 박종현 · 가야금 윤다영 · 거문고 김서영 · 태평소 박새한":"Daegeum · Gayageum · Geomungo · Taepyeongso",
 "게임 방법":"How to Play",
 "격 파":"DEFEATED",
 "격노":"Rage",
@@ -3917,7 +3919,7 @@ var I18N_EN = {
 "천기(天機)를 누설하면 운(運)이 깨진다 — 신중하라":"Leak Heaven's Secret and your fortune breaks — be careful",
 "천기(天機)를 해금하라!":"Unlock Heaven's Secret!",
 "천기누설":"Heaven's Secret",
-"천기누설 · v20.0":"Cheonki · v20.0",
+"천기누설 · v20.0.1":"Cheonki · v20.0.1",
 "천기누설 도인":"Master of Heaven's Secret",
 "천기누설 백업 데이터가 아닙니다.":"This isn't Cheonki backup data.",
 "천기누설 행운 — 기(氣) +30 ·":"Heaven's Secret bonus — Qi +30 ·",
@@ -4068,7 +4070,7 @@ var I18N_EN = {
 "🌌 전능":"🌌 Almighty",
 "🌌 천기":"🌌 Ascension",
 "🌌 천기 강화 트리":"🌌 Heaven's Upgrade Tree",
-"🌌 천기누설 天機漏洩 v20.0 — 하늘이 숨긴 운명을 폭로하라":"🌌 Cheonki 天機漏洩 v20.0 — Reveal the fate Heaven has hidden",
+"🌌 천기누설 天機漏洩 v20.0.1 — 하늘이 숨긴 운명을 폭로하라":"🌌 Cheonki 天機漏洩 v20.0.1 — Reveal the fate Heaven has hidden",
 "🌍 별자리 (Global)":"🌍 Zodiac (Global)",
 "🌐 언어: 한국어":"🌐 Language: English",
 "🌑 어둠 확산!":"🌑 Spreading Dark!",
@@ -4536,7 +4538,7 @@ function i18nToggleLang(){
 <!-- 인트로 화면 (단계 1: 로고 등장) -->
 <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━ -->
 <div class="screen v84-bg" id="s-intro" onclick="onIntroTap()">
-  <div class="intro-version">v20.0</div>
+  <div class="intro-version">v20.0.1</div>
   <div class="intro-title-wrap">
     <div class="intro-title v84-glow" id="intro-title-han">
       <span class="brush-char v84" style="animation-delay:0s">天</span>
@@ -4555,7 +4557,7 @@ function i18nToggleLang(){
 <div class="screen" id="s-saju" style="display:none">
   <button class="sbtn sec" id="saju-back-btn" onclick="cancelSaju()" style="position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:12px;min-height:44px;min-width:44px;padding:8px 14px;font-size:13px;margin:0">← 돌아가기</button>
   <h1 style="color:#c084fc;font-family:'Noto Serif KR',serif;font-size:24px">天機漏洩<br>
-    <span style="font-size:12px;color:#a78bfa;letter-spacing:4px">천기누설 · v20.0</span></h1>
+    <span style="font-size:12px;color:#a78bfa;letter-spacing:4px">천기누설 · v20.0.1</span></h1>
   <p style="color:#c4b5fd;font-size:13px"><span id="saju-intro-txt">생년만 입력하면 당신만의 강한 원소(용신)가 정해져요</span><br>
     <small style="color:#7c3aed">용신 타일 매칭 시 데미지 2.2배(+120%)!</small><br><small id="saju-fun-note" style="color:#8b84a8;font-size:11px">사주·용신은 게임을 위한 재미 요소입니다</small></p>
 
@@ -4639,7 +4641,7 @@ function i18nToggleLang(){
 
   <!-- v13.6 UI Zone B — 히어로: 타이틀 + 명언(1줄) + orbs -->
   <h1 class="hero-title" style="color:#c084fc;font-family:'Noto Serif KR',serif">天機漏洩<br>
-    <span style="font-size:14px;color:#a78bfa;letter-spacing:4px;display:inline-block;line-height:1.6;padding:2px 8px 4px;text-indent:4px">천기누설 · v20.0</span></h1>
+    <span style="font-size:14px;color:#a78bfa;letter-spacing:4px;display:inline-block;line-height:1.6;padding:2px 8px 4px;text-indent:4px">천기누설 · v20.0.1</span></h1>
 
   <!-- v9.2 사주 명언 — 1줄 말줄임, 탭하면 전체 토스트 -->
   <div class="saju-quote" id="saju-quote-box" onclick="try{showToast(document.getElementById('saju-quote-text').textContent)}catch(e){}">
@@ -4737,6 +4739,7 @@ function i18nToggleLang(){
   <button class="sbtn sec" onclick="openDataBackup()" style="font-size:12px;padding:8px 16px">데이터 백업 (내보내기/가져오기)</button>
   <button class="sbtn sec" id="lang-btn-home" onclick="i18nToggleLang()" style="font-size:12px;padding:8px 16px">🌐 언어: 한국어</button>
   <button class="sbtn sec" onclick="openPrivacy()" style="font-size:11px;padding:6px 14px;color:#9a93c0">개인정보처리방침</button>
+  <div class="mus-credit" style="margin-top:8px;font-size:11px;line-height:1.5;color:#9a93c0;text-align:center"><span>음악: 국립국악원 국악 디지털 음원 (공공누리 제1유형, 편곡)</span><br><span>대금 박종현 · 가야금 윤다영 · 거문고 김서영 · 태평소 박새한</span></div>
   </details>
   <div id="progressive-unlock-hint" class="ij-next" style="color:#9a93c0;display:none">🔒 첫 런을 끝내면 신수 장착·일진 보스·대결이 열립니다</div>
   <!-- v13.6 UI — 독립 버전 표기 (h1 서브타이틀과 시각 분리) -->
