@@ -7332,7 +7332,7 @@ function _applyWorldBgmFx(world) {
 }
 
 /* 3차 QA 8-4③: boss.mp3는 87%가 300Hz 아래라 폰에서 전투곡보다 4dB 작게 들렸다(본색을 드러냈는데 음악이 얇아짐).
-   저역 셸프 -5dB + 1.4kHz 피크 +5dB. 전투곡 그래프와 같은 규칙(file:// 은 만들지 않음, 엘리먼트당 1회) */
+   저역 셸프 -5dB + 1.4kHz 피크 +5dB 였는데, 261227 곡을 바꾸며 파일 자체를 맞춰 두 값 모두 0으로 함(새 곡에 걸면 얇고 날카로워짐). 전투곡 그래프와 같은 규칙(file:// 은 만들지 않음, 엘리먼트당 1회) */
 var _bossFxSrc = null;
 function _ensureBossFxGraph() {
   if (_bossFxSrc) return;
@@ -7340,8 +7340,8 @@ function _ensureBossFxGraph() {
   var ctx = getAudioCtx(); if (!ctx) return;
   var el = _getBgmAudio('boss'); if (!el) return;
   _bossFxSrc = ctx.createMediaElementSource(el);
-  var ls = ctx.createBiquadFilter(); ls.type = 'lowshelf'; ls.frequency.value = 220; ls.gain.value = -5;
-  var pk = ctx.createBiquadFilter(); pk.type = 'peaking'; pk.frequency.value = 1400; pk.Q.value = 0.8; pk.gain.value = 5;
+  var ls = ctx.createBiquadFilter(); ls.type = 'lowshelf'; ls.frequency.value = 220; ls.gain.value = 0;
+  var pk = ctx.createBiquadFilter(); pk.type = 'peaking'; pk.frequency.value = 1400; pk.Q.value = 0.8; pk.gain.value = 0;
   _bossFxSrc.connect(ls); ls.connect(pk); pk.connect(_masterOut(ctx));
 }
 
