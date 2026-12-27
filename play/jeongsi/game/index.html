@@ -45,6 +45,15 @@
   src:url(assets/fonts/GothicA1-700-subset.woff2) format('woff2')}
 @font-face{font-family:'Gothic A1';font-style:normal;font-weight:800;font-display:swap;
   src:url(assets/fonts/GothicA1-800-subset.woff2) format('woff2')}
+/* 261225 빠져 있던 글자(칼·씨·응…)만 담은 보충분 — 위 넷과 같은 글꼴. 새 문구를 넣으면 test/cases/fonts.mjs 가 빈 글자를 잡는다 */
+@font-face{font-family:'Black Han Sans';font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/BlackHanSans-add.woff2) format('woff2');unicode-range:U+20A9,U+AD1C,U+AED0,U+B014,U+B154,U+B2EB,U+B2ED,U+B538,U+B550,U+B6F4,U+B9D9,U+BCA4,U+BCBC,U+C05C,U+C069,U+C27C,U+C27D,U+C528,U+C539,U+C557,U+C570,U+C571,U+C5C4,U+C5FD,U+C695,U+C724,U+C751,U+C824,U+C90D,U+C9E7,U+CC2E,U+CC30,U+CD09,U+CDE8,U+CE7C,U+CEE8,U+CEF7,U+CF24,U+CF64,U+D0B7,U+D1A1,U+D2C8,U+D31D,U+D3F4,U+D401,U+D515,U+D5C8,U+D5C9,U+D63C,U+D64D,U+D658,U+D69F,U+D7A3}
+@font-face{font-family:'Gothic A1';font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/GothicA1-400-add.woff2) format('woff2');unicode-range:U+20A9,U+2713,U+AD1C,U+AED0,U+B014,U+B154,U+B2EB,U+B2ED,U+B538,U+B550,U+B6F4,U+B9D9,U+BCA4,U+BCBC,U+C05C,U+C069,U+C27C,U+C27D,U+C528,U+C539,U+C557,U+C570,U+C571,U+C5C4,U+C5FD,U+C695,U+C724,U+C751,U+C824,U+C90D,U+C9E7,U+CC2E,U+CC30,U+CD09,U+CDE8,U+CE7C,U+CEE8,U+CEF7,U+CF24,U+CF64,U+D0B7,U+D1A1,U+D2C8,U+D31D,U+D3F4,U+D401,U+D515,U+D5C8,U+D5C9,U+D63C,U+D64D,U+D658,U+D69F,U+D7A3}
+@font-face{font-family:'Gothic A1';font-style:normal;font-weight:700;font-display:swap;
+  src:url(assets/fonts/GothicA1-700-add.woff2) format('woff2');unicode-range:U+20A9,U+2713,U+AD1C,U+AED0,U+B014,U+B154,U+B2EB,U+B2ED,U+B538,U+B550,U+B6F4,U+B9D9,U+BCA4,U+BCBC,U+C05C,U+C069,U+C27C,U+C27D,U+C528,U+C539,U+C557,U+C570,U+C571,U+C5C4,U+C5FD,U+C695,U+C724,U+C751,U+C824,U+C90D,U+C9E7,U+CC2E,U+CC30,U+CD09,U+CDE8,U+CE7C,U+CEE8,U+CEF7,U+CF24,U+CF64,U+D0B7,U+D1A1,U+D2C8,U+D31D,U+D3F4,U+D401,U+D515,U+D5C8,U+D5C9,U+D63C,U+D64D,U+D658,U+D69F,U+D7A3}
+@font-face{font-family:'Gothic A1';font-style:normal;font-weight:800;font-display:swap;
+  src:url(assets/fonts/GothicA1-800-add.woff2) format('woff2');unicode-range:U+20A9,U+2713,U+AD1C,U+AED0,U+B014,U+B154,U+B2EB,U+B2ED,U+B538,U+B550,U+B6F4,U+B9D9,U+BCA4,U+BCBC,U+C05C,U+C069,U+C27C,U+C27D,U+C528,U+C539,U+C557,U+C570,U+C571,U+C5C4,U+C5FD,U+C695,U+C724,U+C751,U+C824,U+C90D,U+C9E7,U+CC2E,U+CC30,U+CD09,U+CDE8,U+CE7C,U+CEE8,U+CEF7,U+CF24,U+CF64,U+D0B7,U+D1A1,U+D2C8,U+D31D,U+D3F4,U+D401,U+D515,U+D5C8,U+D5C9,U+D63C,U+D64D,U+D658,U+D69F,U+D7A3}
 :root{--bg:#0b0e14;--panel:#141922;--line:#232a36;--ink:#e8ecf4;--dim:#7d8699;
       --accent:#f5c451;--good:#57d98a;--bad:#ff6b6b;--blue:#9ec8ff;--deep:#6f9fd8;
       /* 칩·기록칸 — 기존에 없던 컴포넌트라 토큰을 새로 둔다 */
@@ -4341,12 +4350,17 @@ const L10N = { ko:null, en:{
 
   "가까이 오는 사람에게 반려 도장이 자동으로 찍힙니다. 손은 피하는 데 씁니다.":"Your rejection stamp hits whoever comes close. Your hands are for dodging.",
   "경험치가 차면 셋 중 하나를 고릅니다. 무기 칸은 여섯 개뿐이니 신중하게.":"Fill the XP bar and pick one of three. You only get six weapon slots — choose carefully.",
-  "화면 가장자리 화살표가 출구를 가리킵니다. 아홉 구역을 지나면 정문입니다.":"The arrow at the screen edge points to the exit. Nine zones, then the main entrance.",
+  "화살표가 출구입니다. 뒤에서 쫓아옵니다! 시간 안에 닿으면 칼퇴 — 다음 구역을 더 빠르게 시작합니다.":"Follow the arrow — they're right behind you! Make it in time to clock out on the dot and start the next zone faster.",
   "오늘 이 구역에서 처리해야 할 몫입니다. 0이 되면 문이 열립니다.":"That's your quota for this zone. At zero, the door opens.",
   "W · A · S · D 또는 화살표로 움직여 보세요.":"Move with W · A · S · D or the arrow keys.",
   "화면을 끌어 보세요. 손가락을 떼면 멈춥니다.":"Drag anywhere on the screen. Lift your finger to stop.",
   "카드가 싸우는 방식을 정합니다":"Cards decide how you fight","이 숫자를 0으로 만드세요":"Get this number to zero",
   "공격은 알아서 나갑니다":"Attacks fire on their own","움직이기만 하면 됩니다":"All you do is move",
+  "정답은 없습니다":"there is no right answer","구역 몫":"zone quota","이 직급은 내일도 따라옵니다":"this rank carries into tomorrow","능력 그대로 · 직급 그대로":"Same power · same rank","내일도 오늘만큼만 합니다":"same workload tomorrow",
+  "100연속 — 손이 풀렸다":"100 combo — warmed up","200연속 — 다 들고 간다":"200 combo — clearing house","300연속":"300 combo",
+  "문이 열렸습니다 — 뛰세요!":"The door is open — RUN!","칼퇴!":"ON THE DOT!","{0}연속":"{0} in a row","칼퇴까지":"Reach the exit","칼퇴까지 · {0}연속 중":"Reach the exit · streak {0}",
+  "칼퇴 기세":"On a roll","칼퇴 {0}연속이 끊겼습니다":"Clock-out streak of {0} broken","칼퇴 실패 — 그래도 문은 열려 있습니다":"Too slow — but the door's still open",
+  "칼퇴 {0}번 · 최고 {1}연속":"On the dot ×{0} · best streak {1}","시간 안에 닿으면 칼퇴!":"Reach it in time to clock out on the dot!","어디 가세요?":"Where are you going?","아직 안 끝났는데":"We're not done yet",
   "문이 열리면 그리로":"When the door opens, head for it","출구":"Exit","문이 열리면 화살표 쪽 출구로 나가세요":"When the door opens, follow the arrow to the exit","적이 몰리면 가장자리로 돌며 피하세요":"When they swarm, circle along the edges to dodge","건너뛰기":"Skip",
   "Lv {0}":"Lv {0}","Lv {0} !":"Lv {0} !","Lv {0} !!":"Lv {0} !!",
   "사람 얘기는 다 내 귀로 들어온다. 그게 힘이 될 때도 있다.":"Everything people say reaches my ears. Sometimes that's power.",
@@ -5599,7 +5613,7 @@ const TUT=[
     d:()=>"경험치가 차면 셋 중 하나를 고릅니다. 무기 칸은 여섯 개뿐이니 신중하게.",
     done:(g)=>g.lv>=2, hi:"#xpb" },
   { id:"gate", t:"문이 열리면 그리로",
-    d:()=>"화면 가장자리 화살표가 출구를 가리킵니다. 아홉 구역을 지나면 정문입니다.",
+    d:()=>"화살표가 출구입니다. 뒤에서 쫓아옵니다! 시간 안에 닿으면 칼퇴 — 다음 구역을 더 빠르게 시작합니다.",
     done:(g)=>g.zone>=1, hi:"#zone" },
 ];
 const tutSeen = () => { try{ return !!localStorage.getItem(TUT_KEY); }catch(e){ return true; } };
@@ -5687,6 +5701,7 @@ function newGame(grudge){
     ot:false, otT:0, warned:false,
     combo:0, comboT:0, comboBest:0, comboPop:0, flash:0, comboMark:0, echo:[],
     toast:"", toastT:0, toastPr:0, paused:false, best:0, tut:null, lvWait:0, lvHold:0, uid:0,
+    kal:null, kalN:0, kalS:0, kalMax:0, kalT:0, kalShow:0,
   };
 }
 
@@ -5791,7 +5806,7 @@ function applyPerks(g){
    속도만으로 이미 압박이 생기니(적이 쫓아온다) 나머지 둘은 예전 수준으로 되돌린다.
    같은 피해라도 이제 훨씬 자주 닿기 때문에 초반 피해는 오히려 1.0 아래로 둔다. */
 const ZHP  = [1.00, 1.04, 1.09, 1.14, 1.20, 1.26, 1.33, 1.40, 1.48];
-const ZDMG = [0.90, 0.95, 1.00, 1.05, 1.10, 1.15, 1.20, 1.25, 1.30];
+const ZDMG = [0.90, 0.95, 1.02, 1.12, 1.22, 1.32, 1.42, 1.52, 1.62];   // 261225 칼퇴 기세·상자로 세진 만큼 뒤 구역을 맵게(전 1.30까지)
 const ZSPD = [1.00, 1.04, 1.08, 1.12, 1.16, 1.20, 1.24, 1.28, 1.32];
 /* 난이도를 진도에 묶었더니 구멍이 생겼다 — 안 움직이면 구역이 안 넘어가고,
    구역이 안 넘어가면 난이도가 영원히 1구역이다.
@@ -6100,13 +6115,82 @@ function nearest(g,x,y,maxd){
 /* ── 문 ────────────────────────────────────────────────────────
    구역 몫을 끝내면 출구가 열린다. 화면에 「저기로 가면 된다」가
    생기는 순간이고, 이게 없으면 하루가 한 덩어리로 흘러간다. */
+/* ── 칼퇴 추격 (261225) ────────────────────────────────────────
+   문이 열린 뒤가 산책이었다 — 24시드 × 2저장 실측에서 문 하나에 4.7초, 맞는 횟수 0.9번.
+   제목이 「정시 퇴근」인데 퇴근하는 순간이 제일 싱거웠다. 이제 문이 열리면
+   등 뒤에서 「잠깐만요!」 무리가 뛰어오고, 정해진 시간 안에 문에 닿으면 칼퇴다.
+     성공 — 연속 기록 +1, 다음 구역을 「칼퇴 기세」(손·발 빨라짐)로 시작, 4연속마다 상자
+     실패 — 연속이 끊긴다. 벌은 그것뿐이다(문은 그대로 열려 있다)
+   야근(18시 이후·엔드리스)엔 칼퇴가 없으니 걸리지 않는다. */
+const KAL_R = 760, KAL_SLACK = 1.0, KAL_REACT = 1.6;   // 문까지 거리 · 직선 대비 여유 · 반응 시간(초)
+const KAL_BUFF = 5, KAL_HASTE = 0.65, KAL_SPD = 1.15, KAL_CHEST = 4, KAL_PAY = 4;
+const kalBusy = g => kalRun(g) || !!(g.gate && g.kal && g.kal.done && (g.gate.p>0 || g.kalShow>0));   // 추격~문을 나설 때까지(문을 지나쳐 버리면 풀린다)
+const kalRun = g => !!(g.kal && !g.kal.done && !g.kal.fail && g.gate);
+function kalStart(g,a){
+  const P=g.P;
+  g.kal={ z:g.zone, t:0, lim:(KAL_R-72)/P.spd*KAL_SLACK+KAL_REACT-g.zone*.1+((SAVE.days|0)<FIRST_REVIVE_DAYS?.8:0), done:0, fail:0, tick:9 };
+  /* 쫓아오는 무리 — 문 반대쪽 화면 바로 밖에서. 내 속도와 거의 같아 곧장 뛰면 안 잡히고,
+     머뭇거리거나 돌아가면 잡힌다. 던지는 직급은 멈춰 서서 추격이 안 되니 뺀다 */
+  const ks=zoneOf(g).kinds.filter(k=>!E[k].shoot), kinds=ks.length?ks:["staff"];
+  const hx=VW/ZOOM/2, hy=VH/ZOOM/2, n=Math.min(20, 8+Math.round(g.zone*1.5));
+  for(let i=0;i<n;i++){
+    const b=a+Math.PI+(n>1?(i/(n-1)-.5):0)*1.9+(rnd()-.5)*.12;
+    const c=Math.abs(Math.cos(b)), sn=Math.abs(Math.sin(b));
+    const r=Math.min(c>1e-3?hx/c:1e9, sn>1e-3?hy/sn:1e9)+34+rnd()*60;
+    spawnAt(g,kinds[(rnd()*kinds.length)|0],P.x+Math.cos(b)*r,P.y+Math.sin(b)*r);
+    const f=g.foes[g.foes.length-1];
+    f.spd0=f.spd; f.spd=P.spd*(0.96+rnd()*.12); f.chase=1; f.xp=Math.max(1,Math.round(f.xp*.35));
+  }
+  /* 앞을 막는 사람 — 뒤에서만 오면 곧장 뛰면 끝이라 봇이 100% 성공했다. 문 쪽에서도 마주 와서 비켜 가게 한다 */
+  const m=4+Math.round(g.zone*1.4);
+  for(let i=0;i<m;i++){
+    const b=a+(i/(m-1)-.5)*1.5, r=KAL_R*(.50+rnd()*.32);
+    spawnAt(g,kinds[(rnd()*kinds.length)|0],P.x+Math.cos(b)*r,P.y+Math.sin(b)*r);
+    const f=g.foes[g.foes.length-1]; f.spd0=f.spd; f.spd=Math.max(f.spd,P.spd*.62); f.chase=1; f.xp=Math.max(1,Math.round(f.xp*.35));
+  }
+  const L=["잠깐만요!","어디 가세요?","아직 안 끝났는데","이것만 보고 가시죠"];
+  for(let i=0;i<3 && i<n;i++){ const f=g.foes[g.foes.length-1-((i*n/3)|0)]; f.say=L[(rnd()*L.length)|0]; f.sayT=f.sayT0=2.2; }
+}
+function kalCalm(g){ for(const f of g.foes) if(f.chase){ f.chase=0; f.spd=f.spd0||f.spd; } }
+function kalStep(g,dt){
+  if(g.kalT>0){
+    g.kalT-=dt;
+    if(g.kalT>0 && ((g.kalT*4)|0)!==(((g.kalT+dt)*4)|0) && g.fx.length<20)
+      g.fx.push({type:"ring",x:g.P.x,y:g.P.y+10,t:0,r0:14,r1:74,c:"#f5c451"});
+  }
+  const K=g.kal; if(!K || K.done || K.fail || !g.gate) return;
+  K.t+=dt;
+  const left=K.lim-K.t, n=Math.ceil(left);
+  if(n<K.tick && n<=3 && n>0){ K.tick=n; S("windup"); buzz(18); }
+  if(left<=0){
+    K.fail=1;
+    if(g.kalS>=2) flash(g,TF("칼퇴 {0}연속이 끊겼습니다",g.kalS),2); else flash(g,"칼퇴 실패 — 그래도 문은 열려 있습니다",2);
+    g.kalS=0; S("deny"); kalCalm(g);
+  }
+}
+/* 제때 문에 닿았다 */
+function kalHit(g){
+  const K=g.kal; if(!K || K.done || K.fail) return;
+  K.done=1; g.kalN++; g.kalS++; g.kalMax=Math.max(g.kalMax,g.kalS);
+  g.kalShow=1.5;
+  g.hitstop=Math.max(g.hitstop,.16); g.flash=Math.max(g.flash,.9); kick(g,0,-1,13); buzz([25,30,45]);
+  hfx(g,"gold",g.P.x,g.P.y,190,.35); S("promo"); S("nuke");
+}
+/* 문을 나섰다 — 기세를 안고 다음 구역으로 */
+function kalLeave(g){
+  const K=g.kal; g.kal=null; kalCalm(g);
+  if(!K || !K.done || g.zone>=ZONES.length-1) return;
+  g.kalT=KAL_BUFF;
+  if(g.kalS>0 && g.kalS%KAL_CHEST===0) g.drops.push({kind:"chest",plain:1,x:g.P.x,y:g.P.y-40,t:0});
+}
 function openGate(g){
-  const P=g.P, Z=zoneOf(g);
+  const P=g.P, Z=zoneOf(g), kal=!g.ot && !loopN(g) && !(g.kal && g.kal.z===g.zone);
   const hm=Math.hypot(P.hx,P.hy)||1;
   const a=Math.atan2(P.hy/hm,P.hx/hm)+(rnd()-.5)*1.1;
-  const R=560;
+  const R=kal?KAL_R:560;
   g.gate={x:P.x+Math.cos(a)*R, y:P.y+Math.sin(a)*R, r:72, t:0, p:0, said:0};
-  flash(g, Z.door||"문이 열렸습니다 — 표시된 곳으로");
+  flash(g, kal?"문이 열렸습니다 — 뛰세요!":"문이 열렸습니다 — 표시된 곳으로", kal?2:1);
+  if(kal) kalStart(g,a);
   S("doorOpen"); g.flash=Math.max(g.flash,.7);
   g.fx.push({type:"ring",x:g.gate.x,y:g.gate.y,t:0,r0:20,r1:200,c:"#57d98a"});
 }
@@ -6253,10 +6337,11 @@ function stepLeave(g,dt,gd){
   const G=g.gate, last=(g.zone===ZONES.length-1);
   const need=last?LEAVE_LAST:LEAVE_T;
   if(gd < G.r){
+    kalHit(g);
     if(!G.p){ G.p=0.0001;
       flash(g, last?"정문 — 회전문을 밉니다":"퇴근 중 — 버티세요");
       S("place"); }
-    G.p += dt/need;
+    G.p += dt/need*(g.kal&&g.kal.done?1.35:1);              // 칼퇴면 문도 빨리 열린다
     /* 「잠깐만요」 — 문 앞에 서면 다들 이쪽으로 온다. 이게 없으면 너무 쉽다 */
     for(const f of g.foes){ if(f.boss) continue;
       const dx=G.x-f.x, dy=G.y-f.y, d=Math.hypot(dx,dy)||1;
@@ -6300,6 +6385,7 @@ function sayNear(g,x,y){
 /* 빠져나왔다 — 화면이 밝아지고 뒤엣것들이 밀려난다 */
 function leaveZone(g,last){
   const P=g.P;
+  kalLeave(g);
   if(last){ hfx(g,"gold",g.gate.x,g.gate.y,260,.4); hfx(g,"gold",P.x,P.y,170,.35); }
   g.flash=1; g.hitstop=Math.max(g.hitstop,last?0.30:0.18);
   g.fx.push({type:"ring",x:g.gate.x,y:g.gate.y,t:0,r0:24,r1:last?520:320,c:"#57d98a"});
@@ -6476,7 +6562,7 @@ function fireWeapons(g,dt){
   // 커피머신 곁이면 손이 빨라지고, 상사 곁이면 느려진다
   /* 퇴근 중엔 손이 빨라진다 — 마음이 이미 나갔다 */
   const leaving = (g.gate && g.gate.p>0) ? 0.42 : 1;
-  const haste = P.haste * (1-(g.baristaOn||0)) * (1 + MEDDLE_SLOW*(g.meddle||0)) * leaving;
+  const haste = P.haste * (1-(g.baristaOn||0)) * (1 + MEDDLE_SLOW*(g.meddle||0)) * leaving * (g.kalT>0?KAL_HASTE:1);
   for(const id in g.weapons){
     const W=WEAPONS[id], L=W.lv(g.weapons[id]);
     if(id==="clock"||id==="ontime"||id==="declare"||id==="overtime") continue;   // 지속형
@@ -6805,14 +6891,14 @@ const RIDE_KB = 340;                      // 밀어내는 힘
    빈 칸이 있으면 새 무기가 들어오고, 다 찼으면 있는 걸 올린다.
    한 번에 여러 개가 오르는 그 순간이 이 장르의 가장 큰 한 방이다. */
 const CHEST_FAVOR = 2;                   // 첫 N개는 내 줄(금테 = evoFocusKeys)에서 뽑는다
-function openChest(g){
+function openChest(g,plain){              // plain — 칼퇴 상자: 내 줄 우대 없이(우대하면 무작위로 골라도 진화가 6/12 로 샜다)
   const n=2+((rnd()*3)|0);                 // 2~4개
   const got={};                                    // 같은 걸 두 번 올리면 최종만 적는다
   let perkUp=false;
   for(let k=0;k<n;k++){
     /* 본부장 인수인계 상자는 내가 키우던 줄을 먼저 올려 준다 — 「해냈다」 바로 뒤에 「세졌다」.
        나머지는 지금처럼 무작위. 내 줄이 이미 꽉 찼으면(우대 키가 없으면) 무작위로 넘어간다 */
-    if(k<CHEST_FAVOR){
+    if(k<CHEST_FAVOR && !plain){
       const fav=[...evoFocusKeys(g)];
       if(fav.length){
         const key=fav[(rnd()*fav.length)|0], id=key.slice(1);
@@ -6882,7 +6968,7 @@ function takeDrop(g,d){
     g.fx.push({type:"ring",x:P.x,y:P.y,t:0,r0:14,r1:190,c:"#9ec8ff"});
     kick(g,0,-1,7); S("place"); flash(g,"바퀴 의자 — 밀고 지나갑니다",2);
   } else if(d.kind==="chest"){
-    openChest(g);
+    openChest(g,d.plain);
   } else {
     let n=0; for(const f of g.foes){ damage(g,f,240,P.x,P.y,24); n++; }
     g.fx.push({type:"quit",t:0});
@@ -7061,6 +7147,8 @@ function step(g,dt){
   g.t+=dt;
   g.zoneT+=dt;
   stepGate(g,dt);
+  kalStep(g,dt);
+  if(g.kalShow>0) g.kalShow-=dt;
   if(!g.ot){
     if(!g.warned && hourOf(g.t)>=17){
       g.warned=true;
@@ -7087,7 +7175,7 @@ function step(g,dt){
   if(g.shake>0) g.shake=Math.max(0,g.shake-dt*34);
   g.shakeX*=Math.max(0,1-dt*11); g.shakeY*=Math.max(0,1-dt*11);
   if(g.lvHold>0) g.lvHold-=dt;         // 보스 격파 띠가 도는 동안 레벨업 카드를 미룬다(8차 N8-1)
-  if(g.lvWait>0 && !(g.lvHold>0)){     // 불꽃이 끝나면 카드가 온다
+  if(g.lvWait>0 && !(g.lvHold>0) && !kalBusy(g)){     // 불꽃이 끝나면 카드가 온다
     g.lvWait-=dt;
     if(g.lvWait<=0){ g.lvWait=0; levelUp(g); }
   }
@@ -7103,7 +7191,7 @@ function step(g,dt){
   const m=Math.hypot(ix,iy)||1; ix/=m; iy/=m;
   if(TOUCH.on){ ix=TOUCH.dx; iy=TOUCH.dy; }      // 터치가 있으면 터치 우선
   /* 바퀴 의자 — 타고 있으면 빨라진다. 부딪치는 건 아래 적 루프에서 민다. */
-  const rideM = P.ride>0 ? RIDE_SPD : 1;
+  const rideM = P.ride>0 ? RIDE_SPD : g.kalT>0 ? KAL_SPD : 1;
   P.x+=ix*P.spd*rideM*(g.rndSlow||1)*dt; P.y+=iy*P.spd*rideM*(g.rndSlow||1)*dt;
   if(P.ride>0){
     P.ride-=dt;
@@ -7453,7 +7541,7 @@ function step(g,dt){
   for(let i=g.stains.length-1;i>=0;i--){ g.stains[i].t+=dt; if(g.stains[i].t>16) g.stains.splice(i,1); }
   for(let i=g.floats.length-1;i>=0;i--){ g.floats[i].t+=dt; if(g.floats[i].t>.45) g.floats.splice(i,1); }
   /* 띠가 떠 있는 동안은 메아리를 그리지 않으니 수명도 멈춘다 — 안 그리고 수명만 가면 한 번도 못 보이고 사라졌다(N3) */
-  if(!bandHold()) for(let i=g.echo.length-1;i>=0;i--){ g.echo[i].t+=dt; if(g.echo[i].t>ECHO_LIFE+(g.echo[i].dl||0)) g.echo.splice(i,1); }
+  if(!bandHold() && !kalBusy(g)) for(let i=g.echo.length-1;i>=0;i--){ g.echo[i].t+=dt; if(g.echo[i].t>ECHO_LIFE+(g.echo[i].dl||0)) g.echo.splice(i,1); }
 }
 
 /* 성장 메아리 — 카드를 고른 뒤 「무엇이 세졌나」, 연속 처치 100·200·300 첫 도달.
@@ -7541,7 +7629,7 @@ function maybeLevel(g){
   /* 재미 QA 261008 N1: 정문을 나서면 zone이 10이 되어 lvFrozen이 풀리고, finish 가 결과 카드를 그린 직후
      같은 프레임의 경험치 줍기가 레벨업을 한 번 더 일으켜 퇴근 도장 위에 「Lv N」이 떴다(결과 카드는 N−1).
      결과 카드(동결된 N−1)가 맞는 값이다 — 동결의 뜻이 「처치 뒤 레벨은 오르지 않는다」이므로. 끝난 판은 오르지 않는다 */
-  if(g.over || g.paused || g.lvWait>0 || lvBlocked(g) || g.lvHold>0 || lvFrozen(g)) return;
+  if(g.over || g.paused || g.lvWait>0 || kalBusy(g) || lvBlocked(g) || g.lvHold>0 || lvFrozen(g)) return;
   if(g.xp < g.next) return;
   g.xp-=g.next; g.lv++;
   g.next=Math.round(g.next*1.29+6);
@@ -8162,6 +8250,13 @@ function poseOf(f,g){
   return {a:"walk", p:(f.walk||0)%1, t:g.t};
 }
 function drawFoe(g,f,sx,sy){
+  if(f.chase && f.hp>0){                          // 쫓아오는 사람 — 발밑 붉은 원 + 느낌표
+    ctx.save(); ctx.fillStyle="rgba(255,70,60,.34)";
+    ctx.beginPath(); ctx.ellipse(sx,sy+18,19,8,0,0,7); ctx.fill();
+    ctx.font="400 20px 'Black Han Sans','Malgun Gothic',sans-serif"; ctx.textAlign="center"; ctx.lineWidth=4; ctx.lineJoin="round";
+    const hy=sy-38-Math.abs(Math.sin(g.t*9+f.x))*4;
+    ctx.strokeStyle="rgba(11,14,20,.9)"; ctx.strokeText("!",sx,hy); ctx.fillStyle="#ff5a4e"; ctx.fillText("!",sx,hy); ctx.restore();
+  }
   /* 상태가 몸에 보여야 반응이 우연으로 안 읽힌다.
      젖음은 발밑 웅덩이, 참조는 머리 위 점, 반응이 난 순간은 한 번 번쩍. */
   if(E[f.kind].spd>=140 && !f.boss && !E[f.kind].prop){
@@ -8721,6 +8816,46 @@ function drawBossBar(g){
   ctx.strokeText(hpS, x+w/2, y+6.5); ctx.fillStyle="#f2f5fb"; ctx.fillText(hpS, x+w/2, y+6.5);
   ctx.restore();
 }
+/* 칼퇴 초읽기·성공 도장·기세 — 화면 좌표계. true 면 콤보 숫자를 비켜 준다 */
+/* 초읽기 도장이 처음 뜰 때 글꼴이 늦지 않게 미리 부른다 */
+try{ document.fonts.load("50px 'Black Han Sans'","칼퇴"); document.fonts.load("800 14px 'Gothic A1'","칼퇴"); }catch(e){}
+function drawKal(g){
+  const cx=VW/2, y=VH*0.25, F="'Black Han Sans','Malgun Gothic',sans-serif";
+  if(g.kalShow>0){
+    const u=1.5-g.kalShow, k=clamp(u/.14,0,1), sc=1+(1-k)*1.5, al=clamp(g.kalShow/.3,0,1);
+    ctx.save(); ctx.translate(cx,y); ctx.rotate(-.10); ctx.scale(sc,sc); ctx.globalAlpha=k*al;
+    ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.font="400 50px "+F;
+    const tx=T("칼퇴!"), w=ctx.measureText(tx).width+40;
+    ctx.fillStyle="rgba(11,14,20,.72)"; ctx.fillRect(-w/2,-36,w,72);
+    ctx.lineWidth=5; ctx.strokeStyle="#ff5a4e"; ctx.strokeRect(-w/2,-36,w,72);
+    ctx.fillStyle="#ff5a4e"; ctx.fillText(tx,0,3);
+    if(g.kalS>1){ ctx.font="400 24px "+F; ctx.lineWidth=5; ctx.strokeStyle="rgba(11,14,20,.85)";
+      const t2=TF("{0}연속",g.kalS); ctx.strokeText(t2,0,56); ctx.fillStyle="#ffd978"; ctx.fillText(t2,0,56); }
+    ctx.restore(); return true;
+  }
+  if(kalRun(g)){
+    const K=g.kal, left=Math.max(0,K.lim-K.t), hot=left<2.5, p=hot?.5+.5*Math.sin(K.t*15):0;
+    /* 가장자리 붉은 압박 — 시간이 줄수록 두껍다. 그라디언트 대신 겹친 띠(420명 구간 프레임) */
+    const w=8+20*clamp(1-left/K.lim,0,1), al=.16+.22*p;
+    ctx.save(); ctx.fillStyle="rgba(255,70,60,"+al.toFixed(3)+")";
+    for(const m of [1,.45]){ const q=w*m; ctx.fillRect(0,0,VW,q); ctx.fillRect(0,VH-q,VW,q); ctx.fillRect(0,q,q,VH-q*2); ctx.fillRect(VW-q,q,q,VH-q*2); }
+    ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.lineJoin="round";
+    ctx.font="400 "+(44+p*8)+"px "+F; ctx.lineWidth=7; ctx.strokeStyle="rgba(11,14,20,.85)";
+    const tx=left.toFixed(1); ctx.strokeText(tx,cx,y); ctx.fillStyle=hot?"#ff6b5e":"#fff"; ctx.fillText(tx,cx,y);
+    ctx.font="800 14px 'Gothic A1','Malgun Gothic',sans-serif"; ctx.lineWidth=4;
+    const lb=g.kalS>0?TF("칼퇴까지 · {0}연속 중",g.kalS):T("칼퇴까지");
+    ctx.strokeText(lb,cx,y+34); ctx.fillStyle="#ffd978"; ctx.fillText(lb,cx,y+34);
+    const bw=130, r=left/K.lim; ctx.fillStyle="rgba(11,14,20,.8)"; ctx.fillRect(cx-bw/2-2,y+46,bw+4,9);
+    ctx.fillStyle=hot?"#ff6b5e":"#57d98a"; ctx.fillRect(cx-bw/2,y+48,bw*r,5);
+    ctx.restore(); return true;
+  }
+  if(g.kalT>0){ const y=VH*0.385;                 // 주인공 바로 위 — 구역 간판(위쪽)과 겹치지 않게
+    ctx.save(); ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.font="400 22px "+F; ctx.lineJoin="round";
+    ctx.globalAlpha=clamp(g.kalT,0,1); ctx.lineWidth=5; ctx.strokeStyle="rgba(11,14,20,.85)";
+    ctx.strokeText(T("칼퇴 기세"),cx,y); ctx.fillStyle="#ffd978"; ctx.fillText(T("칼퇴 기세"),cx,y); ctx.restore();
+  }
+  return false;
+}
 function drawCombo(g){
   if(g.flash>0){
     ctx.save(); ctx.globalCompositeOperation="lighter";
@@ -8730,7 +8865,7 @@ function drawCombo(g){
   /* 30 연속부터는 화면이 그 사실을 말해 준다. 숫자만 커지는 건
      「기록」이지 「지금 잘하고 있다」가 아니다. 테두리 네 겹이면 족하다 —
      그라디언트는 420명 구간에서 프레임을 먹는다. */
-  if(g.combo>=30){
+  if(g.combo>=30 && !kalRun(g)){
     const k=Math.min(1,(g.combo-30)/50), col=g.combo>=60?"240,172,64":"245,196,81";   // 60↑ 붉은 테두리 + 붉은 재킷 떼로 8·9구역이 분홍 화면이 됐다(QA N-8) — 더 밝은 금색으로
     const w=14+k*18, al=(0.2+k*0.2)*clamp(g.comboT/0.85,0,1);
     ctx.save(); ctx.globalCompositeOperation="lighter";
@@ -8742,6 +8877,7 @@ function drawCombo(g){
     ctx.fillRect(0,0,w*.35,VH); ctx.fillRect(VW-w*.35,0,w*.35,VH);
     ctx.restore();
   }
+  if(drawKal(g)) return;                       // 추격 중엔 초읽기가 이 자리를 쓴다
   if(g.combo<3) return;
   const a=clamp(g.comboT/0.85,0,1);
   const pop=1+g.comboPop*0.30;
@@ -9174,7 +9310,7 @@ function drawWorld(g){
   }
   /* 성장 메아리 — 주인공 머리 위, 천천히 솟으며 사라진다. 화면 너비에 맞춰 글자를 줄인다 */
   /* 띠(보스 컷인·결재 완료·이야기 띠)가 떠 있는 동안은 그리지 않는다 — 띠 위에 글자가 포개지면 둘 다 안 읽힌다 */
-  const bandOn=bandHold();
+  const bandOn=bandHold() || kalBusy(g);
   for(const e of g.echo){
     if(bandOn) continue;
     const te=e.t-(e.dl||0); if(te<0) continue;                // 시간차: 아직 안 뜬 글자
@@ -9876,7 +10012,7 @@ const CAREER={
   revive:{name:"비상금",    max:1, cost:l=>600,      desc:l=>"쓰러져도 한 번 일어난다", f:(M,l)=>M.revive+=l},
 };
 const BLANK_SAVE = () => ({career:0, lv:{}, best:0, days:0, cleared:false, rank:0, last:null,
-  score:0, clear:0, wins:0, unions:0, runs:0, zone:0, combo:0, opt:{}, ach:{},
+  score:0, clear:0, wins:0, unions:0, runs:0, zone:0, combo:0, kal:0, opt:{}, ach:{},
   char:"office", earned:0, goals:{}, rival:null, grudge:"", rankPick:null, rankBest:{},
   daily:{key:"",score:0,runs:0}, charStat:{}, att:{last:"",streak:0}, began:0});
 function volIn(v){ v=+v; return (v===v && v>=0) ? Math.min(1,v) : 1; }   // 음량 0~1, 이상하면 1
@@ -9888,7 +10024,7 @@ function loadSave(){
                /* 기록 — 「어제의 나를 이겼다」가 이 장르의 재플레이 동력이다.
                   그동안 최다 처리 하나만 남기고 나머지는 판이 끝나면 사라졌다 */
                score:+j.score||0, clear:+j.clear||0, wins:+j.wins||0, unions:+j.unions||0,
-               runs:+j.runs||0, zone:+j.zone||0, combo:+j.combo||0,
+               runs:+j.runs||0, zone:+j.zone||0, combo:+j.combo||0, kal:+j.kal||0,
                opt:j.opt&&typeof j.opt==="object"?j.opt:{},
                /* 음량(QA 재점검 260925 N-3) — 저장은 됐는데 여기 목록에 없어 읽을 때 버려졌다(직군 사고와 같은 유형) */
                vol:j.vol&&typeof j.vol==="object"?{bgm:volIn(j.vol.bgm),sfx:volIn(j.vol.sfx)}:undefined,
@@ -10021,7 +10157,7 @@ function careerEarned(g){
   /* 직급 배수 — 승진이 순수한 함정이면 그건 선택이 아니라 실수다.
      몫이 8% 늘면 하루가 남기는 것도 12% 늘어야 어려운 쪽을 고를 이유가 생긴다 */
   const dayEarn=(g.daily&&g.daily.rule&&g.daily.rule.earn)||1;   // 특근(토요일)
-  return Math.round((hours*12 + g.kills*0.22 + bonus)*(1+rankOf(g)*RANK_PAY)*loopPay(g)*dayEarn);
+  return Math.round((hours*12 + g.kills*0.22 + (g.kalN|0)*KAL_PAY + bonus)*(1+rankOf(g)*RANK_PAY)*loopPay(g)*dayEarn);
 }
 
 /* ── 이야기 ────────────────────────────────────────────────────
@@ -10660,7 +10796,7 @@ function renderStart(){
         공격은 자동입니다. 내가 하는 건 이동뿐입니다.</div></div>
       <div class="hw"><b>2</b><div><span>구역의 일을 끝내면 문이 열립니다</span>
         몰려오는 사람들을 처리하면 <b style="color:var(--bad)">미결</b>이 줄어듭니다.
-        0이 되면 출구가 나타납니다.</div></div>
+        0이 되면 출구가 나타납니다. <b>시간 안에 닿으면 칼퇴!</b></div></div>
       <div class="hw"><b>3</b><div><span>레벨업 카드가 전투 방식을 정합니다</span>
         복사기는 사방으로 서류를 뿌리고, 쏟은 커피는 바닥에 장판을 깝니다.
         조합해서 내 방식을 만듭니다.</div></div>
@@ -11157,6 +11293,7 @@ function renderEnd(g){
   if(isHi) SAVE.score=sc;
   if(g.kills>SAVE.best) SAVE.best=g.kills;
   if((g.comboBest|0)>(SAVE.combo|0)) SAVE.combo=g.comboBest|0;
+  const kalHi=(g.kalMax|0)>(SAVE.kal|0); if(kalHi) SAVE.kal=g.kalMax|0;
   if(Math.min(g.zone+1,ZONES.length)>(SAVE.zone|0)) SAVE.zone=Math.min(g.zone+1,ZONES.length);
   if(win||uni){ SAVE.wins=(SAVE.wins|0)+1;
                 if(!SAVE.clear || g.t<SAVE.clear) SAVE.clear=g.t; }   // 가장 빨리 나온 날
@@ -11188,7 +11325,8 @@ function renderEnd(g){
   const bossChip=g.zone>=ZONES.findIndex(z=>z.boss)
     ? `<span class="achip"${bossN===BOSS_IDS.length?' style="border-color:var(--good);color:var(--good)"':''}>${TF("보스 {0}/{1}", bossN, BOSS_IDS.length)}</span>` : "";
   /* 엔딩 날은 칩 줄도 엔딩 카드 바로 아래(숫자 칸 위)로 */
-  const achHTML=GOT.length||bossChip?`<div class="achrow"><span class="k">오늘 해낸 것</span><div class="achs">${bossChip}${
+  const kalChip=(g.kalN|0)>0?`<span class="achip" style="border-color:#ff5a4e;color:#ff8a80">${TF("칼퇴 {0}번 · 최고 {1}연속", g.kalN, g.kalMax)}${kalHi?" · "+T("신기록"):""}</span>`:"";
+  const achHTML=GOT.length||bossChip||kalChip?`<div class="achrow"><span class="k">오늘 해낸 것</span><div class="achs">${kalChip}${bossChip}${
       GOT.map((a,i)=>`<span class="achip${GOT.length>ACH_SHOW && i>=ACH_SHOW-1?" achx":""}">${esc(a.name)}${
         achReward(a)?'<b>'+esc(achReward(a))+' 해금</b>':''}</span>`).join("")}${
       GOT.length>ACH_SHOW?`<button class="achip achmore" aria-label="+${GOT.length-ACH_SHOW+1}">+${GOT.length-ACH_SHOW+1}</button>`:""}</div></div>`:"";
@@ -11396,7 +11534,7 @@ function start(grudge, seed){
       // 배경음 긴장도 — 시각이 갈수록 템포가 빨라진다
     /* 야근이면 얼마나 깊이 들어왔는지까지 넘긴다 — 18시 이후엔 음악이
        세지는 게 아니라 성격이 바뀐다(박자가 밀리고 패드가 빠진다) */
-    S("bgmTense", g.ot ? 1 : Math.min(1, g.t/DAY), g.ot ? Math.min(1, g.otT/90) : 0,
+    S("bgmTense", g.ot || kalRun(g) ? 1 : Math.min(1, g.t/DAY), g.ot ? Math.min(1, g.otT/90) : 0,
       g.foes.some(f=>f.boss), g.ot?1:0);
     draw(g); syncHud(g);
     raf=requestAnimationFrame(loop);
