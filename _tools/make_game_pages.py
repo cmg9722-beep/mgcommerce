@@ -40,7 +40,7 @@ G = [
       who=['틀린그림찾기·다른그림찾기·숨은그림찾기를 좋아하는 분', '눈 쉬며 짧게 머리 식히고 싶은 분', '가족과 한 폰으로 같이 할 게임을 찾는 분'],
       faq=[('도깨비 여행은 무료인가요?', '네, 무료입니다. 광고가 포함되어 있고 「광고 없이 즐기기」 상품이 있습니다. 확률형 아이템은 없습니다.'),
            ('어른도 할 만한가요?', '네. 처음엔 쉽게 시작해 갈수록 어려워지고, 보스 판과 시간 제한이 있어 어른도 충분히 집중해서 즐길 수 있습니다.')]),
- dict(slug='donggeul', pkg='com.mgcommerce.donggeul', name='동글분식', full='동글분식: 한식 머지 퍼즐 - 떡볶이 김밥 만들기', icon='donggeul.png',
+ dict(slug='donggeul', seo='동글분식 — 한국 음식 만들기 게임 (떡볶이·김밥 합치기 퍼즐) | 무료 모바일 게임', pkg='com.mgcommerce.donggeul', name='동글분식', full='동글분식: 한식 머지 퍼즐 - 떡볶이 김밥 만들기', icon='donggeul.png',
       genre='한식 머지(합치기) 물리 퍼즐', kw='동글분식, 머지 게임, 합치기 게임, 머지 퍼즐, 떡볶이 게임, 김밥 게임, 요리 퍼즐',
       lead='같은 음식을 맞대면 한 단계 큰 음식이 되는 한식 머지 퍼즐입니다. 꼬마김밥·호떡·떡볶이·비빔밥을 거쳐 큰 요리를 완성하며 할머니의 분식집을 다시 열어 보세요.',
       feats=['떨어뜨리고 굴리고 합치는 물리 퍼즐, 연쇄가 터질 때의 「팡! 팡! 팡!」', '분식·시장·잔치 한식 33가지',
@@ -79,7 +79,7 @@ def page(g):
     url = f'{SITE}/games/{g["slug"]}/'
     play = f'https://play.google.com/store/apps/details?id={g["pkg"]}&amp;referrer=utm_source%3Dmgcommerce_web%26utm_medium%3Dweb_ko%26utm_campaign%3D{g["slug"]}_2611'  # 261128 홍보팀 utm
     e = html.escape
-    title = f'{g["full"]} — 무료 모바일 게임 | 구글 플레이'
+    title = g.get('seo') or f'{g["full"]} — 무료 모바일 게임 | 구글 플레이'
     desc = f'{g["name"]} — {g["genre"]}. {g["lead"]} 구글 플레이에서 무료로 받으세요.'
     ld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": g["full"], "alternateName": g["name"],
           "operatingSystem": "ANDROID", "applicationCategory": "GameApplication", "genre": g["genre"], "inLanguage": ["ko", "en"],
