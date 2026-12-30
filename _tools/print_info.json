@@ -1,0 +1,134 @@
+{
+"s1_alley": {
+"n": 7,
+"ko": "한옥 골목",
+"en": "Hanok alley",
+"kb": 841
+},
+"s1_palace": {
+"n": 7,
+"ko": "궁궐 마당",
+"en": "Palace courtyard",
+"kb": 894
+},
+"s2_maru": {
+"n": 7,
+"ko": "대청마루",
+"en": "Hanok hall",
+"kb": 898
+},
+"s2_restyard": {
+"n": 7,
+"ko": "한옥 식당 마당",
+"en": "Restaurant yard",
+"kb": 981
+},
+"s2_stream": {
+"n": 7,
+"ko": "징검다리 저녁",
+"en": "Stepping stones",
+"kb": 933
+},
+"s3_beach": {
+"n": 7,
+"ko": "해수욕장",
+"en": "Beach day",
+"kb": 764
+},
+"s3_harbor": {
+"n": 7,
+"ko": "어시장 항구",
+"en": "Fish market",
+"kb": 1070
+},
+"s3_lighthouse": {
+"n": 7,
+"ko": "등대 방파제",
+"en": "Lighthouses",
+"kb": 718
+},
+"s3_village": {
+"n": 7,
+"ko": "산비탈 마을",
+"en": "Hillside village",
+"kb": 888
+},
+"s4_market": {
+"n": 7,
+"ko": "제주 오일장",
+"en": "Jeju market",
+"kb": 865
+},
+"s4_tangerine": {
+"n": 6,
+"ko": "귤밭",
+"en": "Tangerine farm",
+"kb": 1096
+},
+"s5_cafestreet": {
+"n": 7,
+"ko": "기와 골목",
+"en": "Tile-roof lane",
+"kb": 906
+},
+"s5_observatory": {
+"n": 7,
+"ko": "벚꽃 호숫길",
+"en": "Cherry blossom lakeside",
+"kb": 1255
+},
+"s5_tombpark": {
+"n": 7,
+"ko": "고분 공원",
+"en": "Royal tomb park",
+"kb": 916
+},
+"s5_village": {
+"n": 6,
+"ko": "기와마을",
+"en": "Tile-roof village",
+"kb": 829
+},
+"s6_snowvillage": {
+"n": 7,
+"ko": "눈마을",
+"en": "Snow village",
+"kb": 882
+},
+"w1_bukchon": {
+"n": 7,
+"ko": "눈 온 북촌",
+"en": "Snowy Bukchon",
+"kb": 817
+},
+"w2_palacejang": {
+"n": 7,
+"ko": "눈 내린 궁궐 장독대",
+"en": "Palace jars in snow",
+"kb": 895
+},
+"w3_wintermarket": {
+"n": 5,
+"ko": "겨울 시장",
+"en": "Winter market",
+"kb": 932
+},
+"w4_sled": {
+"n": 7,
+"ko": "눈썰매장",
+"en": "Sledding hill",
+"kb": 929
+},
+"w6_xmascafe": {
+"n": 5,
+"ko": "크리스마스 카페",
+"en": "Christmas cafe",
+"kb": 795
+},
+"w7_kimjang": {
+"n": 7,
+"ko": "김장하는 날",
+"en": "Kimchi-making day",
+"kb": 964
+}
+}
