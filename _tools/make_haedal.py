@@ -1,7 +1,7 @@
 # 261230 해와 달의 전장 「곧 출시」 소개 페이지(ko /games/haedal/, en /en/haedal/). 공개되면 LIVE=True 로 바꾸고 다시 실행
 import os, json, html, sys
 LIVE = False
-YT = {'ko': '3Gct5m9-dpA', 'en': '3Gct5m9-dpA'}   # 유튜브 영상 번호(올린 뒤 넣음)
+YT = {'ko': '3Gct5m9-dpA', 'en': '3Gct5m9-dpA', 'ja': '3Gct5m9-dpA'}   # 유튜브 영상 번호(올린 뒤 넣음)
 S = 'https://mgcommerce.net'; e = html.escape
 T = dict(
  ko=dict(path='games/haedal', title='해와 달의 전장 — 3분 진영 액션 게임', name='해와 달의 전장', lang='ko',
@@ -13,8 +13,13 @@ T = dict(
   desc='Two factions, three-minute wars. Pick one of six heroes and out-damage your rivals on the Guardian in this 3D action game. Coming soon to Google Play.',
   tag='Sunrise empowers Haesol. Moonrise empowers Dalgrim.', q='Which side will you fight for?', soon='Coming soon to Google Play', get='Get it free on Google Play', watch='Watch the trailer on YouTube',
   pts=[('About 3 minutes a match','From 3v3 to 6v6. Teammates and opponents are AI, so you start right away.'),('Hit harder to win','Get past the Tower Keepers and face the Sun-Moon Guardian. The last moment can still turn it.'),('Six classes, two factions','Swordsman, Warden, Shadow, Hunter, Sorcerer, Priestess. Each faction has its own look and story.'),('Gear that glows','Enhanced weapons, wings, capes, mounts and auras. Paid items are cosmetic or for convenience. We do not sell stats.')],
-  shots='Screenshots', foot='Android · Free (contains ads and in-app purchases) · English, Korean, Japanese', priv='Privacy policy', home='MG Commerce Games', homeu='/en/', other=('한국어','/games/haedal/')))
-CSS = """*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Malgun Gothic',sans-serif;background:#0b0d1c;color:#eef0fa;line-height:1.7;word-break:keep-all}a{color:#ffd277}
+  shots='Screenshots', foot='Android · Free (contains ads and in-app purchases) · English, Korean, Japanese', priv='Privacy policy', home='MG Commerce Games', homeu='/en/', other=('한국어','/games/haedal/')),
+ ja=dict(path='ja/haedal', title='日と月の戦場 — 3分で決着、陣営アクションゲーム', name='日と月の戦場', lang='ja',
+  desc='ヘソルとダルグリム、二つの陣営の3分間の戦い。6人の英雄から1人を選び、守護神により多くのダメージを与えた陣営が勝つ3Dアクションゲーム。Google Playで近日公開。',
+  tag='日が昇ればヘソルが、月が昇ればダルグリムが強くなる', q='あなたはどちらの陣営で戦いますか?', soon='Google Playで近日公開', get='Google Playで無料ダウンロード', watch='YouTubeで予告編を見る',
+  pts=[('1戦およそ3分','3対3から6対6まで。仲間も相手もAIなので、待たずにすぐ始められます。'),('より多く攻めた側の勝ち','塔の守護者を倒し、頂上で日月の守護神と決戦。最後まで逆転を狙えます。'),('6つの職業、2つの陣営','剣士、守護騎士、影、狩人、術士、巫女。陣営ごとに姿と物語が異なります。'),('強化するほど輝く','武器と鎧、翼、マント、馬、オーラ。有料アイテムは見た目と便利機能だけで、能力値は販売しません。')],
+  shots='ゲーム画面', foot='Android · 無料(広告とアプリ内課金あり) · 日本語・韓国語・英語対応', priv='プライバシーポリシー', home='1分性格診断', homeu='/ja/test/', other=('English','/en/haedal/')))
+CSS = """*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Malgun Gothic',sans-serif;background:#0b0d1c;color:#eef0fa;line-height:1.7;word-break:keep-all}:lang(ja){font-family:'Hiragino Sans','Yu Gothic','Noto Sans JP',Meiryo,sans-serif;word-break:normal;line-break:strict}a{color:#ffd277}
 .top{display:flex;justify-content:space-between;padding:12px 18px;font-size:14px}
 .hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:#0b0d1c url(/img/haedal/key.webp) center/cover}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -32,12 +37,12 @@ for k, t in T.items():
     u = f'{S}/{t["path"]}/'; ld = {"@context":"https://schema.org","@type":"VideoGame","name":t['name'],"description":t['desc'],"url":u,"image":f'{S}/img/haedal/key.webp',"gamePlatform":"Android","operatingSystem":"ANDROID","applicationCategory":"GameApplication","inLanguage":["ko","en","ja"],"publisher":{"@type":"Organization","name":"MG Commerce(앰지커머스)","url":S+'/'}}
     cta = f'<a class="btn" href="{e(play)}">{t["get"]}</a>' if LIVE else f'<span class="btn">{t["soon"]}</span>'
     if YT[k]: cta += f'<a class="btn b" href="https://www.youtube.com/watch?v={YT[k]}">▶ {t["watch"]}</a>'
-    cta += '<a class="btn b" href="/test/">나는 어떤 직업? 1분 테스트</a>' if k=='ko' else '<a class="btn b" href="/en/test/">Which hero are you? Take the quiz</a>'
+    cta += {'ko':'<a class="btn b" href="/test/">나는 어떤 직업? 1분 테스트</a>','en':'<a class="btn b" href="/en/test/">Which hero are you? Take the quiz</a>','ja':'<a class="btn b" href="/ja/test/">あなたはどの英雄?1分性格診断</a>'}[k]
     order = (1,3,2,4,7,8)
     h = f'''<!doctype html>
 <html lang="{t['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(t['title'])}</title><meta name="description" content="{e(t['desc'])}">
-<link rel="canonical" href="{u}"><link rel="alternate" hreflang="ko" href="{S}/games/haedal/"><link rel="alternate" hreflang="en" href="{S}/en/haedal/">
+<link rel="canonical" href="{u}"><link rel="alternate" hreflang="ko" href="{S}/games/haedal/"><link rel="alternate" hreflang="en" href="{S}/en/haedal/"><link rel="alternate" hreflang="ja" href="{S}/ja/haedal/">
 <meta property="og:type" content="website"><meta property="og:url" content="{u}"><meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:image" content="{S}/img/haedal/og_{k}.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/haedal/icon.png"><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{CSS}</style></head><body>
 <div class="top"><a href="{t['homeu']}">{t['home']}</a><a href="{t['other'][1]}">{t['other'][0]}</a></div>

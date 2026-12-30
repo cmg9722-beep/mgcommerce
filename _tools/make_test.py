@@ -56,7 +56,31 @@ en=dict(path='en/test', lang='en', title='Which hero are you? 1-minute personali
  same='Both %s! Same side, but who is stronger? Only one way to know.', ally='You are allies! Side by side, you are hard to beat.', foe='You are enemies! No mercy on the battlefield.', al='Ally score', fl='Rival score', pt='', me='You', yo='Friend',
  msg='I got the %s. Are you my ally or my enemy?', copied='Copied! Paste it into your chat.', card='Which hero are you?  mgcommerce.net/en/test',
  gt='Play as this hero', gd='<b>Sun &amp; Moon Battlefield</b> is a 3D action game where two factions clash for three minutes.', soon='Coming soon to Google Play', get='Get it free on Google Play', watch='Watch the trailer', yt='https://www.youtube.com/watch?v=3Gct5m9-dpA',
- more='Play now in your browser, no install', ml=[('/play/dokkaebi/','Dokkaebi'),('/play/fusionace/','FUSION ACE')], foot='Just for fun. Your answers are not stored or sent anywhere.', home='/en/', homel='MG Commerce Games', other=('한국어','/test/'), info='/en/haedal/', infol='About the game'))
+ more='Play now in your browser, no install', ml=[('/play/dokkaebi/','Dokkaebi'),('/play/fusionace/','FUSION ACE')], foot='Just for fun. Your answers are not stored or sent anywhere.', home='/en/', homel='MG Commerce Games', other=('한국어','/test/'), info='/en/haedal/', infol='About the game'),
+ja=dict(path='ja/test', lang='ja', title='あなたはどの英雄?1分性格診断', h='あなたはどの英雄?', desc='質問は8つ、1分で終わる無料の性格診断。6人の英雄からあなたに合う1人を診断し、友だちが味方か敵かもわかります。',
+ sub='8つの質問でわかる戦い方の性格。友だちは味方?それとも敵?', go='はじめる', fr='友だちは「%s」でした。あなたは味方?それとも敵?',
+ n=['剣士','守護騎士','影','狩人','術士','巫女'], side=['ダルグリム','ヘソル'],
+ tag=['まずぶつかる真っ向勝負タイプ','仲間を守る大黒柱タイプ','黙って片づける静かな仕事人タイプ','一つを狙い抜く集中タイプ','先を読んで動く戦略家タイプ','みんなを救うやさしい強者タイプ'],
+ d=['悩む時間があれば先に動く人です。素直で速く、行き詰まったこともあなたの手で道が開けます。一呼吸おける友だちがそばにいると、もっと強くなれます。',
+    'つらい場所に黙って立っている人です。約束を守り、最後まで残るので、みんなに信頼されています。たまには誰かの後ろで休んでも大丈夫です。',
+    '目立たないけれど、やるべきことはもう終わっています。人が気づかない道を見つける目があります。たまには「私がやった」と言ってもいいのです。',
+    '目標が決まると、ほかの音は聞こえません。待つことができ、いざという時は迷いません。近くの人のサインも時々見てあげてください。',
+    '動く前に、もう三手先が見えています。落ち着いて見えても、動けば流れが一気に変わります。準備は80%で十分です。',
+    'まず人の表情に気づく人です。やさしそうに見られますが、最後まで立っているのはあなたです。人を気づかう分、自分も大切に。'],
+ g=['大剣で敵陣を切り開く近接の英雄','盾で仲間を守り前線を支える英雄','背後に回り一瞬で決める暗殺の英雄','遠くから矢を放つ遠距離の英雄','氷と吹雪で戦場を止める魔法の英雄','癒やしと守りの光で戦いを覆す英雄'],
+ q=[('友だちが約束に30分遅刻。あなたは?',['「どうして遅れたの?」とすぐ聞く','先にお店に入って席を取っておく','「大丈夫、ごはん食べた?」']),
+    ('グループ作業の初日、あなたは?',['難しいところを黙って引き受ける','資料を集めて計画表から作る','途中で終わらないよう最後まで面倒を見る']),
+    ('いちばんしびれる勝ち方は?',['正面からぶつかって勝つ','誰も気づかないすきを見つける','一度も攻撃を受けずに勝つ']),
+    ('グループチャットでけんかが始まった。',['すぐ間に入って止める','一人ずつ個別に声をかける','見守って、決め手の一言を言う']),
+    ('急に一日まるごと空いた!',['とりあえず出かけて誰かに会う','行きたかった場所へ一人で行く','気になっていたことを一日中調べる']),
+    ('人気のお店に40人の行列。',['食べると決めたら待つ','路地裏の隠れた名店を探す','一緒に来た人が疲れていないか見る']),
+    ('どうしてもかなえたい目標ができたら?',['できるまでぶつかる','ほかは置いて、それだけを見る','準備を整えてから動く']),
+    ('友だちがあなたを呼ぶのはどんな時?',['心強い味方がほしい時','なぐさめてほしい時','正直な答えがほしい時'])],
+ mine='あなたは', sidel='%s陣営', best='最高の仲間', riv='宿命のライバル', ingame='ゲームでは', again='もう一度', share='友だちに送る', save='結果画像を保存',
+ same='二人とも%s!同じ陣営でも、どちらが強いかは戦ってみないとわかりません。', ally='味方です!並んで立てば簡単には負けない組み合わせです。', foe='敵です!戦場で会ったら手加減はなし。', al='仲間度', fl='ライバル度', pt='点', me='あなた', yo='友だち',
+ msg='私は「%s」でした。あなたは味方?それとも敵?', copied='コピーしました。チャットに貼り付けてください。', card='あなたはどの英雄?  mgcommerce.net/ja/test',
+ gt='この英雄で戦うゲーム', gd='<b>日と月の戦場</b>は、二つの陣営が3分間ぶつかり合う3Dアクションゲームです。', soon='Google Playで近日公開', get='Google Playで無料ダウンロード', watch='予告編を見る', yt='https://www.youtube.com/watch?v=3Gct5m9-dpA',
+ more='', ml=[], foot='楽しむための診断です。回答は保存も送信もしません。', home='/ja/haedal/', homel='日と月の戦場', other=('English','/en/test/'), info='/ja/haedal/', infol='ゲーム紹介'))
 
 def score(a):
     s=[0]*6
@@ -70,13 +94,16 @@ def riv(i): return max((j for j in range(6) if SUN[j]!=SUN[i]), key=lambda j:m(i
 X=[110,220,180,200,350,350]
 os.makedirs('img/test',exist_ok=True)
 F=lambda z,b=True: ImageFont.truetype('C:/Windows/Fonts/malgunbd.ttf' if b else 'C:/Windows/Fonts/malgun.ttf', z)
-def fit(d,t,w,z):
-    while d.textlength(t,font=F(z))>w: z-=2
-    return F(z)
+J=lambda z: ImageFont.truetype('C:/Windows/Fonts/YuGothB.ttc',z)
+def fit(d,t,w,z,G=None):
+    G=G or F
+    while d.textlength(t,font=G(z))>w: z-=2
+    return G(z)
 TOP=[520,430,180,480,650,560]
 for i in range(6):
     im=Image.open(H%i).convert('RGB'); im.crop((0,TOP[i],1080,TOP[i]+1080)).resize((760,760),Image.LANCZOS).save(f'img/test/h{i}.jpg',quality=84)
 for k,t in T.items():
+    G=J if k=='ja' else F
     for i in range(-1,6):
         o=Image.new('RGB',(1200,630),(11,13,28))
         if i<0:
@@ -87,15 +114,15 @@ for k,t in T.items():
             g=Image.linear_gradient('L').rotate(-90).resize((200,630)); o.paste((11,13,28),(570,0,770,630),g)
         d=ImageDraw.Draw(o)
         if i<0:
-            f=fit(d,t['h'],1100,92); d.text((600,490),t['h'],font=f,fill='#ffd277',anchor='mm'); f=fit(d,t['sub'],1080,34); d.text((600,575),t['sub'],font=f,fill='#eef0fa',anchor='mm')
+            f=fit(d,t['h'],1100,92,G); d.text((600,490),t['h'],font=f,fill='#ffd277',anchor='mm'); f=fit(d,t['sub'],1080,34,G); d.text((600,575),t['sub'],font=f,fill='#eef0fa',anchor='mm')
         else:
-            d.text((56,150),'친구가 나온 영웅' if k=='ko' else 'Your friend is the',font=F(40),fill='#c9cee6',anchor='lm')
-            d.text((56,250),t['n'][i],font=fit(d,t['n'][i],560,112),fill='#ffd277' if SUN[i] else '#a9b8ff',anchor='lm')
-            s1,s2=('너는 내 편일까,','적일까?') if k=='ko' else ('Ally or enemy?','Take the quiz')
-            d.text((56,400),s1,font=F(56),fill='#fff',anchor='lm'); d.text((56,475),s2,font=F(56),fill='#fff',anchor='lm')
+            d.text((56,150),dict(ko='친구가 나온 영웅',en='Your friend is the',ja='友だちの英雄は')[k],font=G(40),fill='#c9cee6',anchor='lm')
+            d.text((56,250),t['n'][i],font=fit(d,t['n'][i],560,112,G),fill='#ffd277' if SUN[i] else '#a9b8ff',anchor='lm')
+            s1,s2=dict(ko=('너는 내 편일까,','적일까?'),en=('Ally or enemy?','Take the quiz'),ja=('あなたは味方?','それとも敵?'))[k]
+            d.text((56,400),s1,font=G(56),fill='#fff',anchor='lm'); d.text((56,475),s2,font=G(56),fill='#fff',anchor='lm')
         o.save(f'img/test/og_{k}{"" if i<0 else i}.jpg',quality=86)
 
-CSS="""*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Malgun Gothic',sans-serif;background:#0b0d1c;color:#eef0fa;line-height:1.65;word-break:keep-all}a{color:#ffd277}[hidden]{display:none!important}
+CSS="""*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Malgun Gothic','Yu Gothic',sans-serif;background:#0b0d1c;color:#eef0fa;line-height:1.65;word-break:keep-all}:lang(ja){font-family:'Hiragino Sans','Yu Gothic','Noto Sans JP',Meiryo,sans-serif;word-break:normal;line-break:strict}a{color:#ffd277}[hidden]{display:none!important}
 .w{max-width:560px;margin:0 auto;padding:10px 18px 44px}.top{display:flex;justify-content:space-between;font-size:14px;padding:4px 0 12px}
 h1{font-size:clamp(32px,9vw,46px);line-height:1.2;margin:18px 0 8px;color:#ffd277;text-align:center}.sub{text-align:center;color:#c9cee6;margin:0 0 18px}
 .six{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.six img{width:100%;height:auto;display:block;border-radius:10px}
@@ -145,7 +172,7 @@ for k,t in T.items():
 <div class="vs" id="vs" hidden><span id="vt"></span><b id="vp"></b><span id="vd"></span></div><p class="ds" id="rd"></p>
 <button id="sh">{t['share']}</button><p id="cp" hidden>{t['copied']}</p><button class="b2" id="sv">{t['save']}</button>
 <div class="two"><div><img id="bi1" width="760" height="760" alt=""><span>{t['best']}</span><b id="bn"></b></div><div><img id="bi2" width="760" height="760" alt=""><span>{t['riv']}</span><b id="vn"></b></div></div>
-<div class="gm"><h2>{t['gt']}</h2><p>{t['ingame']}: <span id="rg"></span></p><p>{t['gd']}</p>{cta}<a class="b b2" href="{t['yt']}">▶ {t['watch']}</a><p class="ml">{t['more']}<br>{''.join(f'<a href="{x}">{y}</a>' for x,y in t['ml'])}</p></div><button class="o" style="text-align:center" id="ag">{t['again']}</button></div>
+<div class="gm"><h2>{t['gt']}</h2><p>{t['ingame']}: <span id="rg"></span></p><p>{t['gd']}</p>{cta}<a class="b b2" href="{t['yt']}">▶ {t['watch']}</a>{('<p class="ml">'+t['more']+'<br>'+''.join(f'<a href="{x}">{y}</a>' for x,y in t['ml'])+'</p>') if t['ml'] else ''}</div><button class="o" style="text-align:center" id="ag">{t['again']}</button></div>
 <footer>{t['foot']}<br><a href="{t['info']}">{t['infol']}</a> · <a href="mailto:contact@mgcommerce.net">contact@mgcommerce.net</a> · MG Commerce(앰지커머스)</footer></div>
 <script>var F={f},L='{k}',B='{u}',U={json.dumps(SUN)},P={json.dumps(P)},M={json.dumps({f"{x},{y}":v for (x,y),v in M.items()})},T={json.dumps(js,ensure_ascii=False)};
 {JS}</script></body></html>
