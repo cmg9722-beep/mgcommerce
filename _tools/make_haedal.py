@@ -32,6 +32,7 @@ for k, t in T.items():
     u = f'{S}/{t["path"]}/'; ld = {"@context":"https://schema.org","@type":"VideoGame","name":t['name'],"description":t['desc'],"url":u,"image":f'{S}/img/haedal/key.webp',"gamePlatform":"Android","operatingSystem":"ANDROID","applicationCategory":"GameApplication","inLanguage":["ko","en","ja"],"publisher":{"@type":"Organization","name":"MG Commerce(앰지커머스)","url":S+'/'}}
     cta = f'<a class="btn" href="{e(play)}">{t["get"]}</a>' if LIVE else f'<span class="btn">{t["soon"]}</span>'
     if YT[k]: cta += f'<a class="btn b" href="https://www.youtube.com/watch?v={YT[k]}">▶ {t["watch"]}</a>'
+    cta += '<a class="btn b" href="/test/">나는 어떤 직업? 1분 테스트</a>' if k=='ko' else '<a class="btn b" href="/en/test/">Which hero are you? Take the quiz</a>'
     order = (1,3,2,4,7,8)
     h = f'''<!doctype html>
 <html lang="{t['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
