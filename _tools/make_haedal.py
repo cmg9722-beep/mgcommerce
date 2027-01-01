@@ -1,7 +1,7 @@
 # 261230 해와 달의 전장 「곧 출시」 소개 페이지(ko /games/haedal/, en /en/haedal/). 공개되면 LIVE=True 로 바꾸고 다시 실행
 import os, json, html, sys
 LIVE = False
-YT = {'ko': '3Gct5m9-dpA', 'en': '3Gct5m9-dpA', 'ja': '3Gct5m9-dpA'}   # 유튜브 영상 번호(올린 뒤 넣음)
+YT = {'ko': '3Gct5m9-dpA', 'en': 'QAJGaJZij2g', 'ja': '3Gct5m9-dpA'}   # 유튜브 영상 번호(올린 뒤 넣음)
 S = 'https://mgcommerce.net'; e = html.escape
 T = dict(
  ko=dict(path='games/haedal', title='해와 달의 전장 — 3분 진영 액션 게임', name='해와 달의 전장', lang='ko',
