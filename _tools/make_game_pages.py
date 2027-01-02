@@ -1,3 +1,4 @@
+# ★ 다시 돌리지 말 것(27/1/2): games/ 의 손으로 넣은 운세·프린트 안내, 한국어 체험판 링크, 음식 순서가 지워짐. 해당 쪽을 직접 고칠 것
 # 261117 게임별 소개 페이지 /games/<slug>/ 생성 — 게임 이름·장르 검색에 우리 페이지가 걸리게(개인정보처리방침 페이지만 색인돼 있었다)
 # 사용: python _tools/make_game_pages.py  (mgcommerce_pages 폴더에서)
 import os, json, html
